@@ -19,41 +19,23 @@ padding:12px;
 margin-top:5px;
 border-radius:6px;
 border:1px solid #ccc;
-
-/* 🔥 elimină stil mobil */
+box-sizing:border-box;
 appearance:none;
 -webkit-appearance:none;
 }
-
 button{width:100%;padding:15px;margin-top:8px;border:none;border-radius:6px;font-weight:600;cursor:pointer;}
+button:disabled{opacity:.6;cursor:wait;}
 #quoteBtn{background:#0B4DBA;color:white;}
 #whatsappBtn{background:#25D366;color:white;}
 #emailBtn{background:#007bff;color:white;}
-
 .result{margin-top:25px;padding:20px;background:#eef5ff;border-radius:8px;white-space:pre-line;}
-
-.error-text{
-color:red;
-font-size:13px;
-margin-top:5px;
-display:none;
-}
-
-/* 🔥 forțare invalid */
-input.invalid{
-border:2px solid red !important;
-box-shadow:0 0 0 2px rgba(255,0,0,0.2);
-}
-
-input:focus:invalid{
-outline:none;
-box-shadow:0 0 0 2px red;
-}
+.error-text{color:red;font-size:13px;margin-top:5px;display:none;}
+input.invalid{border:2px solid red !important;box-shadow:0 0 0 2px rgba(255,0,0,0.2);}
+#emailStatus{font-size:13px;margin-top:12px;}
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
 <h1>Fast Any Moves Ltd</h1>
@@ -132,14 +114,14 @@ box-shadow:0 0 0 2px red;
 <textarea id="info"></textarea>
 
 <button type="submit" id="quoteBtn">Get My Instant Quote</button>
-
 </form>
 
 <div id="result" class="result"></div>
+<div id="emailStatus" aria-live="polite"></div>
 
 <div id="bookingButtons" style="display:none;">
-<button id="whatsappBtn">Book via WhatsApp</button>
-<button id="emailBtn">Book via Email</button>
+<button id="whatsappBtn" type="button">Book via WhatsApp</button>
+<button id="emailBtn" type="button">Book via Email</button>
 </div>
 
 </div>
@@ -148,178 +130,258 @@ box-shadow:0 0 0 2px red;
 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
 
 <script>
+/* EMAILJS IONOS SETTINGS */
+const EMAIL_SERVICE_ID = "service_r9auu6i";
+const EMAIL_TEMPLATE_ID = "template_0tbv6y9";
+const EMAIL_PUBLIC_KEY = "UTKviVTwg9BJjYixe";
 
-/* AUTOCOMPLETE */
-window.onload=function(){
-new google.maps.places.Autocomplete(document.getElementById("collection"));
-new google.maps.places.Autocomplete(document.getElementById("via"));
-new google.maps.places.Autocomplete(document.getElementById("delivery"));
-};
+emailjs.init(EMAIL_PUBLIC_KEY);
 
-emailjs.init("UTKviVTwg9BJjYixe");
+/* FORM ELEMENTS */
+const nameField = document.getElementById("name");
+const emailField = document.getElementById("email");
+const phoneField = document.getElementById("phone");
+const moveDateField = document.getElementById("moveDate");
+const vanField = document.getElementById("van");
+const helpField = document.getElementById("help");
+const collectionField = document.getElementById("collection");
+const viaField = document.getElementById("via");
+const deliveryField = document.getElementById("delivery");
+const stairsCollectionField = document.getElementById("stairsCollection");
+const stairsViaField = document.getElementById("stairsVia");
+const stairsDeliveryField = document.getElementById("stairsDelivery");
+const infoField = document.getElementById("info");
+
+let fullMessage = "";
+
+/* GOOGLE PLACES AUTOCOMPLETE */
+window.addEventListener("load",function(){
+    new google.maps.places.Autocomplete(collectionField);
+    new google.maps.places.Autocomplete(viaField);
+    new google.maps.places.Autocomplete(deliveryField);
+});
 
 /* FORMAT DATE */
 function formatDateUK(value){
-let d=new Date(value);
-return d.toLocaleString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+    let d = new Date(value);
+    return d.toLocaleString("en-GB",{
+        day:"2-digit",
+        month:"2-digit",
+        year:"numeric",
+        hour:"2-digit",
+        minute:"2-digit"
+    });
 }
 
-/* MIN DATE */
-let now=new Date();
+/* MINIMUM DATE */
+let now = new Date();
 now.setMinutes(now.getMinutes()-now.getTimezoneOffset());
-document.getElementById("moveDate").min=now.toISOString().slice(0,16);
+moveDateField.min = now.toISOString().slice(0,16);
 
+/* ORIGINAL RATES */
 function getRate(van,men){
-return {
-small:[35,40,60,90],
-medium:[35,40,60,90],
-large:[40,50,70,100],
-luton:[40,50,70,100]
-}[van][men];
+    return {
+        small:[35,40,60,90],
+        medium:[35,40,60,90],
+        large:[40,50,70,100],
+        luton:[40,50,70,100]
+    }[van][men];
 }
 
-/* 🔥 VALIDARE CU SCROLL REAL */
+/* VALIDATION */
 function validateAndScroll(){
 
-let fields=["name","email","phone","moveDate","van","help","collection","delivery"];
-let firstError=null;
+    let fields = [
+        "name","email","phone","moveDate",
+        "van","help","collection","delivery"
+    ];
 
-document.getElementById("dateError").style.display="none";
+    let firstError = null;
+    document.getElementById("dateError").style.display = "none";
 
-fields.forEach(id=>{
-let el=document.getElementById(id);
-el.classList.remove("invalid");
+    fields.forEach(function(id){
 
-/* VALIDARE DATĂ */
-if(id==="moveDate"){
+        let el = document.getElementById(id);
+        el.classList.remove("invalid");
 
-if(!el.value){
-el.classList.add("invalid");
-document.getElementById("dateError").style.display="block";
-if(!firstError) firstError=el;
-return;
+        if(id === "moveDate"){
+
+            if(!el.value){
+                el.classList.add("invalid");
+                document.getElementById("dateError").style.display = "block";
+                if(!firstError) firstError = el;
+                return;
+            }
+
+            let selected = new Date(el.value);
+            let current = new Date();
+
+            if(selected.getTime() <= current.getTime()){
+                el.classList.add("invalid");
+                document.getElementById("dateError").style.display = "block";
+                if(!firstError) firstError = el;
+                return;
+            }
+        }
+
+        if(!el.value.trim() && !firstError){
+            el.classList.add("invalid");
+            firstError = el;
+        }
+    });
+
+    if(firstError){
+        const y = firstError.getBoundingClientRect().top + window.pageYOffset - 120;
+        window.scrollTo({top:y,behavior:"smooth"});
+        setTimeout(function(){firstError.focus();},400);
+        return false;
+    }
+
+    return true;
 }
 
-let selected = new Date(el.value);
-let now = new Date();
+/* SEND AUTOMATIC QUOTE NOTIFICATION */
+function sendQuoteNotification(){
 
-if(selected.getTime() <= now.getTime()){
-el.classList.add("invalid");
-document.getElementById("dateError").style.display="block";
-if(!firstError) firstError=el;
-return;
-}
-}
+    const status = document.getElementById("emailStatus");
+    status.textContent = "Sending quote request...";
 
-/* VALIDARE NORMALĂ */
-if(!el.value && !firstError){
-el.classList.add("invalid");
-firstError=el;
-}
-});
-
-if(firstError){
-
-const y = firstError.getBoundingClientRect().top + window.pageYOffset - 120;
-
-window.scrollTo({
-top: y,
-behavior: "smooth"
-});
-
-setTimeout(()=>{
-firstError.focus();
-},400);
-
-return false;
+    return emailjs.send(
+        EMAIL_SERVICE_ID,
+        EMAIL_TEMPLATE_ID,
+        {
+            quote_breakdown: fullMessage,
+            email: emailField.value.trim()
+        }
+    )
+    .then(function(response){
+        console.log("IONOS email sent:",response.status);
+        status.textContent = "Your quote request has been sent successfully.";
+        return true;
+    })
+    .catch(function(error){
+        console.error("EmailJS error:",error);
+        status.textContent = "Your quote has been calculated, but the email notification could not be sent. Please contact us by WhatsApp.";
+        return false;
+    });
 }
 
-return true;
-}
-
-let fullMessage="";
-
+/* FORM SUBMISSION */
 document.getElementById("quoteForm").addEventListener("submit",function(e){
-e.preventDefault();
 
-if(!validateAndScroll()) return;
+    e.preventDefault();
 
-let nameValue=document.getElementById("name").value.trim() || "N/A";
-let phone=document.getElementById("phone").value;
-let email=document.getElementById("email").value;
+    if(!validateAndScroll()) return;
 
-let men=parseInt(help.value);
-let rate=getRate(van.value,men);
+    const quoteBtn = document.getElementById("quoteBtn");
+    quoteBtn.disabled = true;
+    quoteBtn.textContent = "Calculating...";
 
-let stairsTotal=parseInt(stairsCollection.value)+parseInt(stairsVia.value)+parseInt(stairsDelivery.value);
-let costStairs=men===0?0:stairsTotal*10*men;
+    let nameValue = nameField.value.trim() || "N/A";
+    let phone = phoneField.value.trim();
+    let email = emailField.value.trim();
 
-let service=new google.maps.DistanceMatrixService();
-let viaValue=document.getElementById("via").value;
+    let men = parseInt(helpField.value,10);
+    let rate = getRate(vanField.value,men);
 
-if(viaValue){
+    let stairsTotal =
+        parseInt(stairsCollectionField.value,10) +
+        parseInt(stairsViaField.value,10) +
+        parseInt(stairsDeliveryField.value,10);
 
-service.getDistanceMatrix({
-origins:[collection.value],
-destinations:[viaValue],
-travelMode:"DRIVING"
-},function(r1){
+    let costStairs = men === 0 ? 0 : stairsTotal * 10 * men;
 
-let el1=r1.rows[0].elements[0];
+    let service = new google.maps.DistanceMatrixService();
+    let viaValue = viaField.value.trim();
 
-service.getDistanceMatrix({
-origins:[viaValue],
-destinations:[delivery.value],
-travelMode:"DRIVING"
-},function(r2){
+    if(viaValue){
 
-calculate(el1, r2.rows[0].elements[0]);
+        service.getDistanceMatrix({
+            origins:[collectionField.value],
+            destinations:[viaValue],
+            travelMode:"DRIVING"
+        },function(r1,status1){
 
-});
-});
+            if(status1 !== "OK" || !r1.rows[0] ||
+               r1.rows[0].elements[0].status !== "OK"){
+                showCalculationError();
+                return;
+            }
 
-}else{
+            let el1 = r1.rows[0].elements[0];
 
-service.getDistanceMatrix({
-origins:[collection.value],
-destinations:[delivery.value],
-travelMode:"DRIVING"
-},function(r){
+            service.getDistanceMatrix({
+                origins:[viaValue],
+                destinations:[deliveryField.value],
+                travelMode:"DRIVING"
+            },function(r2,status2){
 
-calculate(r.rows[0].elements[0], null);
+                if(status2 !== "OK" || !r2.rows[0] ||
+                   r2.rows[0].elements[0].status !== "OK"){
+                    showCalculationError();
+                    return;
+                }
 
-});
-}
+                calculate(el1,r2.rows[0].elements[0]);
+            });
+        });
 
-function calculate(el1, el2){
+    }else{
 
-let distance=el1.distance.value;
-let duration=el1.duration.value;
+        service.getDistanceMatrix({
+            origins:[collectionField.value],
+            destinations:[deliveryField.value],
+            travelMode:"DRIVING"
+        },function(r,status){
 
-if(el2){
-distance+=el2.distance.value;
-duration+=el2.duration.value;
-}
+            if(status !== "OK" || !r.rows[0] ||
+               r.rows[0].elements[0].status !== "OK"){
+                showCalculationError();
+                return;
+            }
 
-let miles=distance/1609.34;
-let travelTime=duration;
+            calculate(r.rows[0].elements[0],null);
+        });
+    }
 
-let load=[40,30,20,15][men]*60;
-let stairsTime=stairsTotal*600;
+    function showCalculationError(){
+        document.getElementById("result").innerText =
+            "Sorry, we could not calculate the route. Please check the addresses and try again.";
+        quoteBtn.disabled = false;
+        quoteBtn.textContent = "Get My Instant Quote";
+    }
 
-let totalTime=travelTime+load+stairsTime;
+    function calculate(el1,el2){
 
-let hours=Math.ceil((totalTime/3600)*2)/2;
-if(hours<2)hours=2;
+        let distance = el1.distance.value;
+        let duration = el1.duration.value;
 
-let costHours=hours*rate;
-let costMiles=miles*1.5;
+        if(el2){
+            distance += el2.distance.value;
+            duration += el2.duration.value;
+        }
 
-let congestion=/(EC|WC|W1|SW1|SE1)/.test((collection.value+via.value+delivery.value).toUpperCase())?18:0;
+        let miles = distance / 1609.34;
+        let travelTime = duration;
 
-let total=costHours+costMiles+costStairs+congestion;
+        let load = [40,30,20,15][men] * 60;
+        let stairsTime = stairsTotal * 600;
+        let totalTime = travelTime + load + stairsTime;
 
-let quote=`FAST ANY MOVES LTD
+        let hours = Math.ceil((totalTime/3600)*2)/2;
+        if(hours < 2) hours = 2;
+
+        let costHours = hours * rate;
+        let costMiles = miles * 1.5;
+
+        let congestion =
+            /(EC|WC|W1|SW1|SE1)/.test(
+                (collectionField.value + viaField.value + deliveryField.value).toUpperCase()
+            ) ? 18 : 0;
+
+        let total = costHours + costMiles + costStairs + congestion;
+
+        let quote = `FAST ANY MOVES LTD
 
 Estimated working time: ${hours} hours
 Distance: ${miles.toFixed(2)} miles
@@ -335,53 +397,83 @@ This estimate is based on the details provided.
 
 Any additional time will be charged in 30-minute increments.`;
 
-fullMessage=`Fast Any Moves Booking
+        fullMessage = `Fast Any Moves Booking
 
 Name: ${nameValue}
 Phone: ${phone}
 Email: ${email}
 
-Move Date: ${formatDateUK(document.getElementById("moveDate").value)}
+Move Date: ${formatDateUK(moveDateField.value)}
 
-Van: ${van.options[van.selectedIndex].text}
-Help: ${help.options[help.selectedIndex].text}
+Van: ${vanField.options[vanField.selectedIndex].text}
+Help: ${helpField.options[helpField.selectedIndex].text}
 
-Collection: ${collection.value}
-Collection Stairs: ${stairsCollection.options[stairsCollection.selectedIndex].text}
+Collection: ${collectionField.value}
+Collection Stairs: ${stairsCollectionField.options[stairsCollectionField.selectedIndex].text}
 
-Via: ${via.value}
-Via Stairs: ${stairsVia.options[stairsVia.selectedIndex].text}
+Via: ${viaField.value}
+Via Stairs: ${stairsViaField.options[stairsViaField.selectedIndex].text}
 
-Delivery: ${delivery.value}
-Delivery Stairs: ${stairsDelivery.options[stairsDelivery.selectedIndex].text}
+Delivery: ${deliveryField.value}
+Delivery Stairs: ${stairsDeliveryField.options[stairsDeliveryField.selectedIndex].text}
 
 Additional Info:
-${info.value}
+${infoField.value}
 
 --------------------------------
 
 ${quote}`;
 
-document.getElementById("result").innerText=quote;
-document.getElementById("bookingButtons").style.display="block";
+        document.getElementById("result").innerText = quote;
+        document.getElementById("bookingButtons").style.display = "block";
 
-}
+        /* AUTOMATIC EMAIL TO BUSINESS */
+        sendQuoteNotification();
 
+        quoteBtn.disabled = false;
+        quoteBtn.textContent = "Get My Instant Quote";
+    }
 });
 
-document.getElementById("emailBtn").onclick=function(){
-emailjs.send("service_1e9jyk9","template_0tbv6y9",{
-quote_breakdown: fullMessage,
-email: document.getElementById("email").value
-})
-.then(()=>alert("Email sent ✔"));
+/* BOOK VIA EMAIL */
+document.getElementById("emailBtn").onclick = function(){
+
+    if(!fullMessage){
+        alert("Please calculate your quote first.");
+        return;
+    }
+
+    emailjs.send(
+        EMAIL_SERVICE_ID,
+        EMAIL_TEMPLATE_ID,
+        {
+            quote_breakdown:fullMessage,
+            email:emailField.value.trim()
+        }
+    )
+    .then(function(){
+        alert("Email sent successfully.");
+    })
+    .catch(function(error){
+        console.error("EmailJS error:",error);
+        alert("Email could not be sent. Please try again.");
+    });
 };
 
-document.getElementById("whatsappBtn").onclick=function(){
-window.open("https://wa.me/447846769519?text="+encodeURIComponent(fullMessage));
+/* WHATSAPP */
+document.getElementById("whatsappBtn").onclick = function(){
+
+    if(!fullMessage){
+        alert("Please calculate your quote first.");
+        return;
+    }
+
+    window.open(
+        "https://wa.me/447846769519?text="+encodeURIComponent(fullMessage),
+        "_blank"
+    );
 };
 
 </script>
-
 </body>
 </html>
