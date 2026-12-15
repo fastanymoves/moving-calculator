@@ -3,738 +3,469 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Fast Any Moves Ltd – professional UK removals and man and van services. Request your moving quote online.">
-<title>Fast Any Moves Ltd – Instant Moving Quote</title>
+<meta name="description" content="Get a premium instant removals quote from Fast Any Moves Ltd. Professional UK man and van and removals services.">
+<meta name="theme-color" content="#102d59">
+<title>Fast Any Moves Ltd | Premium Moving Quote</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{--navy:#102d59;--blue:#1764c0;--blue2:#0d4b9b;--ink:#17243a;--muted:#68758a;--line:#e1e7f0;--bg:#f3f6fb;--white:#fff;--green:#168653;--red:#c53030;--shadow:0 18px 55px rgba(16,45,89,.10)}
 *{box-sizing:border-box}
-body{font-family:Poppins,sans-serif;background:#f4f7fb;margin:0;color:#172033;line-height:1.55}
-.container{max-width:850px;margin:30px auto;background:#fff;padding:28px;border-radius:14px;box-shadow:0 8px 25px #00000012}
-h1{text-align:center;color:#0B4DBA;margin:0}
-h2{text-align:center;font-weight:500;color:#39445a;margin:4px 0 24px}
-h3{margin:22px 0 10px}
-p,li{font-size:14px}
-label{font-weight:600;display:block;margin-top:14px}
-input,select,textarea{width:100%;padding:12px;margin-top:5px;border:1px solid #cbd2df;border-radius:7px;font:inherit;background:#fff}
-textarea{min-height:90px}
-button{width:100%;padding:13px;margin-top:9px;border:0;border-radius:7px;font-weight:600;font-size:14px;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-#quoteBtn,#continueBooking{background:#0B4DBA;color:#fff}
-#whatsappBtn{background:#25D366;color:#fff}
-#emailBtn{background:#1677d2;color:#fff}
-.result{margin-top:22px;padding:20px;background:#eef5ff;border-radius:9px;white-space:pre-line}
-.error-text{color:#c62828;font-size:13px;margin-top:5px;display:none}
-input.invalid,select.invalid{border:2px solid #d32f2f!important}
-.panel{border:1px solid #dce2eb;border-radius:9px;padding:17px;margin:18px 0;background:#fbfcff}
-.policy-links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.policy-links button{background:#eaf1ff;color:#17427f;margin:0;padding:10px;font-size:13px;text-align:left}
-.consent{display:flex;align-items:flex-start;gap:10px;margin:16px 0}
-.consent input{width:19px;height:19px;flex:0 0 19px;margin-top:3px}
-.consent label{font-weight:400;margin:0;font-size:13px}
-.small{font-size:12px;color:#626b7b}
-.actions{display:none;margin-top:15px}
-#emailStatus{font-size:13px;margin-top:12px}
-footer{border-top:1px solid #e1e6ef;margin-top:30px;padding-top:20px}
-footer .policy-links button{background:transparent;color:#1753a6;text-decoration:underline;padding:5px}
-dialog{width:min(760px,calc(100% - 24px));max-height:85vh;border:0;border-radius:12px;padding:0;box-shadow:0 20px 70px #0005}
-dialog::backdrop{background:#0a1428a6}
-.dialog-head{position:sticky;top:0;background:#fff;padding:15px 20px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.dialog-body{padding:10px 22px 25px;overflow:auto}
-.dialog-close{width:auto;background:#edf2fa;color:#172033;padding:8px 14px;margin:0}
-@media(max-width:600px){
-.container{margin:10px;padding:18px}
-.policy-links{grid-template-columns:1fr}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.55}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.shell{max-width:980px;margin:28px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #e8edf4;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.hero{background:linear-gradient(125deg,#102d59,#174f91);color:#fff;padding:28px 34px 25px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:44px;height:44px;border-radius:13px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:23px;font-weight:800}
+.brand-name{font:800 17px Manrope,sans-serif;letter-spacing:.3px}
+.brand-sub{font-size:10px;letter-spacing:1.7px;color:#c8d9ef}
+.hero h1{font:800 clamp(25px,4vw,36px) Manrope,sans-serif;margin:23px 0 5px}
+.hero p{margin:0;color:#dbe8f7;font-size:14px}
+.content{padding:28px 34px 32px}
+.progress-wrap{margin-bottom:28px}
+.progress-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.progress-track{height:6px;background:#e8edf5;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress-fill{height:100%;width:25%;background:linear-gradient(90deg,#1764c0,#55a2f3);border-radius:20px;transition:width .25s}
+.step-dots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px}
+.step-dots span{font-size:11px;color:#8792a4}
+.step-dots span.active{color:var(--blue);font-weight:700}
+.step{display:none}.step.active{display:block}
+.section-head{margin-bottom:20px}
+.eyebrow{font-size:11px;color:var(--blue);font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
+h2{font:800 24px Manrope,sans-serif;margin:4px 0;color:var(--navy)}
+.section-head p{font-size:13px;color:var(--muted);margin:4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:700;margin:0 0 6px;color:#34445d}
+input,select,textarea{width:100%;border:1px solid #d5deea;border-radius:10px;padding:12px 13px;background:#fff;color:var(--ink);outline:none;transition:border .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:#4c91df;box-shadow:0 0 0 3px #1764c018}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.error{display:none;color:var(--red);font-size:11px;margin-top:5px}
+.invalid{border-color:#d33!important;box-shadow:0 0 0 3px #d3333312!important}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice{border:1px solid var(--line);border-radius:13px;padding:14px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;background:#fff;transition:.15s}
+.choice:has(input:checked){border-color:var(--blue);background:#f3f8ff;box-shadow:0 0 0 2px #1764c012}
+.choice input{width:17px;height:17px;margin:3px 0 0;accent-color:var(--blue);flex:0 0 auto}
+.choice strong{display:block;font-size:13px}.choice small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.panel{background:#f7f9fc;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:17px}
+.panel-title{font:700 14px Manrope,sans-serif;color:var(--navy);margin-bottom:10px}
+.inventory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.inventory-item{display:grid;grid-template-columns:1fr 82px;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.inventory-item span{font-size:12px;font-weight:600}
+.inventory-item input{padding:8px;text-align:center}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:25px}
+.btn{border:0;border-radius:10px;padding:13px 19px;font-weight:700;font-size:13px;min-height:46px}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 7px 17px #1764c02b}
+.btn-primary:hover{background:var(--blue2)}
+.btn-secondary{background:#edf2f8;color:#31415a}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.notice{font-size:12px;background:#fff8e8;border:1px solid #f0dda9;border-radius:10px;padding:12px;color:#71541b;margin-top:14px}
+.quote-box{background:linear-gradient(145deg,#102d59,#174f91);border-radius:16px;padding:22px;color:#fff;margin-top:16px}
+.quote-total{font:800 34px Manrope,sans-serif;margin:5px 0}
+.quote-meta{font-size:12px;color:#d7e5f6}
+.breakdown{background:#f7f9fc;border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:14px}
+.break-row{display:flex;justify-content:space-between;gap:15px;padding:7px 0;border-bottom:1px solid #e8edf4;font-size:13px}
+.break-row:last-child{border:0;font-weight:800;color:var(--navy)}
+.policy-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.policy-link{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;text-align:left;color:var(--blue);font-size:12px;font-weight:700}
+.policy-link:hover{background:#f3f8ff}
+.checkline{display:flex;align-items:flex-start;gap:10px;margin:13px 0}
+.checkline input{width:18px;height:18px;flex:0 0 18px;margin:2px 0 0;accent-color:var(--blue)}
+.checkline label{font-weight:500;font-size:12px;margin:0}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#emailStatus{font-size:12px;margin-top:12px;color:var(--muted)}
+footer{padding:20px 34px;border-top:1px solid var(--line);background:#fbfcfe}
+footer strong{font:800 13px Manrope,sans-serif;color:var(--navy)}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0}
+.footer-links button{border:0;background:none;padding:0;color:var(--blue);font-size:11px;text-decoration:underline}
+footer p{font-size:10px;color:var(--muted);margin:8px 0 0}
+dialog{width:min(720px,calc(100% - 24px));max-height:85vh;border:0;border-radius:16px;padding:0;box-shadow:0 20px 70px #0005}
+dialog::backdrop{background:#0b1930a8}
+.dialog-head{position:sticky;top:0;background:#fff;padding:15px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dialog-head strong{font:700 15px Manrope,sans-serif;color:var(--navy)}
+.dialog-head button{border:0;border-radius:8px;background:#edf2f8;padding:8px 13px}
+.dialog-body{padding:18px 22px 24px;overflow:auto;font-size:13px}
+.dialog-body h3{font:700 14px Manrope,sans-serif;color:var(--navy);margin:18px 0 5px}
+.dialog-body p,.dialog-body li{font-size:12px}
+.hidden{display:none!important}
+@media(max-width:650px){
+.shell{margin:10px auto;padding:0 9px}.card{border-radius:16px}.hero{padding:22px 20px}.content{padding:22px 18px 25px}
+.grid,.choice-grid,.inventory-grid,.policy-list{grid-template-columns:1fr}.field.full{grid-column:auto}
+.step-dots span{font-size:9px}.nav .btn{flex:1;padding:12px 8px}
+.result-actions{grid-template-columns:1fr}footer{padding:18px}
 }
 </style>
 </head>
 <body>
-<div class="container">
-<header>
-<h1>Fast Any Moves Ltd</h1>
-<h2>Professional Removals – UK Man & Van</h2>
-<p style="text-align:center">Tell us about your move and get an instant estimate. Your quote request is not a confirmed booking.</p>
+<div class="shell">
+<div class="card">
+<header class="hero">
+ <div class="brand"><div class="brand-mark">F</div><div><div class="brand-name">FAST ANY MOVES LTD</div><div class="brand-sub">PROFESSIONAL UK REMOVALS</div></div></div>
+ <h1>Your move, made easy.</h1>
+ <p>Tell us about your move and receive a clear, no-obligation estimate.</p>
 </header>
 
-<form id="quoteForm">
-<h3>Your Moving Details</h3>
+<main class="content">
+ <div class="progress-wrap">
+  <div class="progress-top"><span id="stepLabel">Step 1 of 4</span><span id="stepPercent">25% complete</span></div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="step-dots"><span class="active">Your details</span><span>Move details</span><span>Your service</span><span>Your quote</span></div>
+ </div>
 
-<label for="name">Name *</label>
-<input type="text" id="name" autocomplete="name" required>
+ <form id="quoteForm" novalidate>
+  <section class="step active" data-step="1">
+   <div class="section-head"><div class="eyebrow">Step 01 · Contact</div><h2>First, tell us about you</h2><p>We need a few details so we can prepare your moving estimate.</p></div>
+   <div class="grid">
+    <div class="field"><label for="name">Full name *</label><input id="name" autocomplete="name" placeholder="Your full name" required></div>
+    <div class="field"><label for="phone">Phone number *</label><input id="phone" type="tel" autocomplete="tel" placeholder="e.g. 07..." required></div>
+    <div class="field full"><label for="email">Email address *</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+    <div class="field"><label for="moveDate">Moving date *</label><input id="moveDate" type="date" required></div>
+    <div class="field"><label for="moveTime">Preferred start time *</label><input id="moveTime" type="time" required></div>
+   </div>
+   <div class="notice">Your online quote is an estimate, not a confirmed booking. We will confirm availability and the agreed arrangements separately.</div>
+   <div class="nav"><span></span><button type="button" class="btn btn-primary next">Continue to move details →</button></div>
+  </section>
 
-<label for="email">Email *</label>
-<input type="email" id="email" autocomplete="email" required>
+  <section class="step" data-step="2">
+   <div class="section-head"><div class="eyebrow">Step 02 · Addresses & inventory</div><h2>Tell us about your move</h2><p>Add your addresses and a helpful inventory so we can understand the size of your move.</p></div>
+   <div class="grid">
+    <div class="field"><label for="collectionPostcode">Enter collection postcode *</label><input id="collectionPostcode" placeholder="e.g. SN10 2RU — select the exact address" autocomplete="postal-code" required></div>
+    <div class="field"><label for="collection">Full collection address</label><input id="collection" placeholder="Full address appears here after selection" autocomplete="street-address" readonly required><small class="hint">After entering the postcode, select your exact property from the suggestions.</small></div>
+    <div class="field"><label for="collectionFloor">Collection floor *</label><select id="collectionFloor"><option value="0">Ground floor / Lift</option><option value="1">1 flight of stairs</option><option value="2">2 flights of stairs</option><option value="3">3 flights of stairs</option><option value="4">4 flights of stairs</option></select></div>
+    <div class="field"><label for="collectionAccess">Collection access</label><select id="collectionAccess"><option>Easy access</option><option>Long carry</option><option>Narrow access</option><option>Restricted parking</option><option>Other / explain below</option></select></div>
+    <div class="field"><label for="viaPostcode">Additional stop postcode (optional)</label><input id="viaPostcode" placeholder="Enter postcode and select address" autocomplete="postal-code"></div>
+    <div class="field"><label for="via">Full via address</label><input id="via" placeholder="Full address appears after selection" autocomplete="street-address" readonly></div>
+    <div class="field"><label for="viaFloor">Via stop stairs</label><select id="viaFloor"><option value="0">Ground floor / Lift</option><option value="1">1 flight of stairs</option><option value="2">2 flights of stairs</option><option value="3">3 flights of stairs</option><option value="4">4 flights of stairs</option></select></div>
+    <div class="field"><label for="viaAccess">Via stop access</label><select id="viaAccess"><option>Easy access</option><option>Long carry</option><option>Narrow access</option><option>Restricted parking</option></select></div>
+    <div class="field"><label for="deliveryPostcode">Enter delivery postcode *</label><input id="deliveryPostcode" placeholder="e.g. SN10 2RU — select the exact address" autocomplete="postal-code" required></div>
+    <div class="field"><label for="delivery">Full delivery address</label><input id="delivery" placeholder="Full address appears here after selection" autocomplete="street-address" readonly required><small class="hint">After entering the postcode, select your exact property from the suggestions.</small></div>
+    <div class="field"><label for="deliveryFloor">Delivery floor *</label><select id="deliveryFloor"><option value="0">Ground floor / Lift</option><option value="1">1 flight of stairs</option><option value="2">2 flights of stairs</option><option value="3">3 flights of stairs</option><option value="4">4 flights of stairs</option></select></div>
+    <div class="field"><label for="deliveryAccess">Delivery access</label><select id="deliveryAccess"><option>Easy access</option><option>Long carry</option><option>Narrow access</option><option>Restricted parking</option><option>Other / explain below</option></select></div>
+   </div>
 
-<label for="phone">Phone *</label>
-<input type="tel" id="phone" autocomplete="tel" required>
+   <div class="panel">
+    <div class="panel-title">Moving inventory · Approximate quantities</div>
+    <p class="hint">Enter the number of each item you need moved. Leave blank or zero if not applicable. This helps us review the job; it does not automatically change the quote calculation.</p>
+    <div class="inventory-grid" id="inventoryGrid"></div>
+   </div>
+   <div class="grid" style="margin-top:15px">
+    <div class="field"><label for="packing">Packing required?</label><select id="packing"><option value="No">No</option><option value="Yes - please quote">Yes - please quote</option></select></div>
+    <div class="field"><label for="dismantling">Dismantling / reassembly?</label><select id="dismantling"><option value="No">No</option><option value="Dismantling">Dismantling</option><option value="Reassembly">Reassembly</option><option value="Both">Both</option></select></div>
+    <div class="field full"><label for="specialItems">Special, heavy or fragile items</label><input id="specialItems" placeholder="e.g. piano, safe, large mirror, antiques"></div>
+    <div class="field full"><label for="info">Additional information</label><textarea id="info" placeholder="Parking permits, access codes, long carry, item details or anything else we should know."></textarea></div>
+   </div>
+   <div class="nav"><button type="button" class="btn btn-secondary back">← Back</button><button type="button" class="btn btn-primary next">Continue to services →</button></div>
+  </section>
 
-<label for="moveDate">Moving Date &amp; Time *</label>
-<input type="datetime-local" id="moveDate" required>
-<div id="dateError" class="error-text">Please select a future date and time.</div>
+  <section class="step" data-step="3">
+   <div class="section-head"><div class="eyebrow">Step 03 · Vehicle & team</div><h2>Choose your moving service</h2><p>Select the vehicle and level of help you need.</p></div>
+   <div class="panel" style="margin-top:0">
+    <div class="panel-title">Choose your vehicle</div>
+    <div class="choice-grid">
+     <label class="choice"><input type="radio" name="van" value="small" required><span><strong>Small Van</strong><small>Compact moves and smaller loads</small></span></label>
+     <label class="choice"><input type="radio" name="van" value="medium"><span><strong>Medium Van</strong><small>Everyday flat and house moves</small></span></label>
+     <label class="choice"><input type="radio" name="van" value="large"><span><strong>Large Van</strong><small>Larger loads and more belongings</small></span></label>
+     <label class="choice"><input type="radio" name="van" value="luton"><span><strong>Luton Van</strong><small>Large household moves</small></span></label>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="panel-title">How much help do you need?</div>
+    <div class="choice-grid">
+     <label class="choice"><input type="radio" name="help" value="0" required><span><strong>Van only</strong><small>No loading or unloading help</small></span></label>
+     <label class="choice"><input type="radio" name="help" value="1"><span><strong>Driver help</strong><small>Driver assists with the move</small></span></label>
+     <label class="choice"><input type="radio" name="help" value="2"><span><strong>Driver + 1 helper</strong><small>Two-person team</small></span></label>
+     <label class="choice"><input type="radio" name="help" value="3"><span><strong>Driver + 2 helpers</strong><small>Three-person team</small></span></label>
+    </div>
+   </div>
+   <div class="panel">
+    <div class="panel-title">Additional service preferences</div>
+    <div class="grid">
+     <div class="field"><label for="goodsDisposal">Furniture / item disposal</label><select id="goodsDisposal"><option>No</option><option>Yes - please contact me</option></select></div>
+     <div class="field"><label for="storage">Storage required?</label><select id="storage"><option>No</option><option>Yes - please contact me</option></select></div>
+    </div>
+   </div>
+   <div class="notice">The inventory and additional services help us review your requirements. They are not automatically included in the calculated price unless shown in the quote.</div>
+   <div class="nav"><button type="button" class="btn btn-secondary back">← Back</button><button type="button" class="btn btn-primary" id="calculateBtn">Calculate my quote →</button></div>
+  </section>
 
-<label for="van">Van *</label>
-<select id="van" required>
-<option value="">Select</option>
-<option value="small">Small Van</option>
-<option value="medium">Medium Van</option>
-<option value="large">Large Van</option>
-<option value="luton">Luton Van</option>
-</select>
-
-<label for="help">Help *</label>
-<select id="help" required>
-<option value="">Select</option>
-<option value="0">No help required</option>
-<option value="1">Driver help</option>
-<option value="2">Driver + 1 helper</option>
-<option value="3">Driver + 2 helpers</option>
-</select>
-
-<label for="collection">Collection Address *</label>
-<input type="text" id="collection" autocomplete="street-address" required>
-
-<label for="stairsCollection">Collection Stairs *</label>
-<select id="stairsCollection">
-<option value="0">Ground floor / Lift</option>
-<option value="1">1 Flight</option>
-<option value="2">2 Flights</option>
-<option value="3">3 Flights</option>
-<option value="4">4 Flights</option>
-</select>
-
-<label for="via">Via Address (optional)</label>
-<input type="text" id="via">
-
-<label for="stairsVia">Via Stairs</label>
-<select id="stairsVia">
-<option value="0">Ground floor / Lift</option>
-<option value="1">1 Flight</option>
-<option value="2">2 Flights</option>
-<option value="3">3 Flights</option>
-<option value="4">4 Flights</option>
-</select>
-
-<label for="delivery">Delivery Address *</label>
-<input type="text" id="delivery" required>
-
-<label for="stairsDelivery">Delivery Stairs *</label>
-<select id="stairsDelivery">
-<option value="0">Ground floor / Lift</option>
-<option value="1">1 Flight</option>
-<option value="2">2 Flights</option>
-<option value="3">3 Flights</option>
-<option value="4">4 Flights</option>
-</select>
-
-<label for="info">Additional Information</label>
-<textarea id="info" placeholder="Describe the items, access, parking or any special requirements."></textarea>
-
-<div class="panel">
-<strong>Before you request your quote</strong>
-<p class="small">Please review our customer policies. You can open each document below. The quote request does not create a booking or a contract for the move.</p>
-
-<div class="policy-links">
-<button type="button" data-policy="terms">Terms &amp; Conditions</button>
-<button type="button" data-policy="booking">Bookings &amp; Quotations</button>
-<button type="button" data-policy="cancellation">Cancellation &amp; Refunds</button>
-<button type="button" data-policy="payment">Prices &amp; Payments</button>
-<button type="button" data-policy="responsibilities">Customer Responsibilities</button>
-<button type="button" data-policy="packing">Packing, Access &amp; Parking</button>
-<button type="button" data-policy="damage">Damage, Loss &amp; Claims</button>
-<button type="button" data-policy="insurance">Insurance Information</button>
-<button type="button" data-policy="complaints">Complaints Procedure</button>
-<button type="button" data-policy="privacy">Privacy Policy</button>
-</div>
-
-<div class="consent">
-<input type="checkbox" id="privacyAccepted" required>
-<label for="privacyAccepted">I have read the Privacy Policy and understand that my information will be used to respond to this quote request and, if I proceed, to arrange the requested moving service. *</label>
-</div>
-
-<div class="consent">
-<input type="checkbox" id="quoteTermsAccepted" required>
-<label for="quoteTermsAccepted">I have read the customer information relevant to my quote. I understand that this is an estimate only and does not confirm a booking. *</label>
-</div>
-
-<p class="small">These acknowledgements are not marketing consent and do not remove your statutory consumer rights.</p>
-</div>
-
-<button type="submit" id="quoteBtn">Get My Instant Quote</button>
-</form>
-
-<div id="result" class="result" hidden></div>
-<div id="emailStatus" aria-live="polite"></div>
-
-<div id="bookingButtons" class="actions">
-<button type="button" id="whatsappBtn">Continue Booking Request via WhatsApp</button>
-<button type="button" id="emailBtn">Send Quote Details to Fast Any Moves Ltd</button>
-<p class="small">Your move is not booked until Fast Any Moves Ltd confirms availability and the agreed arrangements in writing.</p>
-</div>
+  <section class="step" data-step="4">
+   <div class="section-head"><div class="eyebrow">Step 04 · Your estimate</div><h2>Your moving estimate</h2><p>Review the estimated route, time and price below.</p></div>
+   <div id="quoteResult"></div>
+   <div class="panel">
+    <div class="panel-title">Customer information & policies</div>
+    <p class="hint">Please review the relevant information. Your quote request is not a confirmed booking.</p>
+    <div class="policy-list" id="policyList"></div>
+    <div class="checkline"><input type="checkbox" id="privacyAccepted"><label for="privacyAccepted">I have read the Privacy Policy and understand how my information will be used to respond to my enquiry. *</label></div>
+    <div class="checkline"><input type="checkbox" id="quoteAcknowledged"><label for="quoteAcknowledged">I understand this is an estimate based on the information supplied and does not confirm a booking. *</label></div>
+    <button type="button" class="btn btn-primary" id="sendQuoteBtn" style="width:100%">Send my quote request</button>
+    <div id="emailStatus" aria-live="polite"></div>
+   </div>
+   <div class="result-actions">
+    <button type="button" class="btn" id="whatsappBtn" style="background:#20bd67;color:#fff">Request booking via WhatsApp</button>
+    <button type="button" class="btn btn-secondary" id="emailBtn">Email quote details to us</button>
+   </div>
+   <p class="hint">A booking is only confirmed when Fast Any Moves Ltd accepts the job and sends written confirmation of the agreed service, date and price. Contract terms and cancellation information will be provided before confirmation.</p>
+   <div class="nav"><button type="button" class="btn btn-secondary back">← Back</button><button type="button" class="btn btn-secondary" id="startAgain">Start a new quote</button></div>
+  </section>
+ </form>
+</main>
 
 <footer>
-<strong>FAST ANY MOVES LTD</strong>
-<p class="small">Professional removals and man &amp; van services across the UK.</p>
-<div class="policy-links">
-<button type="button" data-policy="terms">Terms &amp; Conditions</button>
-<button type="button" data-policy="privacy">Privacy Policy</button>
-<button type="button" data-policy="cancellation">Cancellation Policy</button>
-<button type="button" data-policy="payment">Payment Policy</button>
-<button type="button" data-policy="damage">Damage &amp; Claims</button>
-<button type="button" data-policy="complaints">Complaints Procedure</button>
-</div>
-<p class="small">© <span id="year"></span> Fast Any Moves Ltd. All rights reserved.</p>
+ <strong>FAST ANY MOVES LTD</strong>
+ <div class="footer-links" id="footerPolicies"></div>
+ <p>Professional removals and man &amp; van services across the UK.</p>
+ <p>© <span id="year"></span> Fast Any Moves Ltd. All rights reserved.</p>
 </footer>
+</div>
 </div>
 
 <dialog id="policyDialog">
-<div class="dialog-head">
-<strong id="policyTitle">Customer Policy</strong>
-<button type="button" class="dialog-close" id="closePolicy">Close</button>
-</div>
-<div class="dialog-body" id="policyContent"></div>
+ <div class="dialog-head"><strong id="policyTitle">Customer information</strong><button type="button" id="closePolicy">Close</button></div>
+ <div class="dialog-body" id="policyContent"></div>
 </dialog>
 
 <dialog id="bookingDialog">
-<div class="dialog-head">
-<strong>Booking Request – Review &amp; Acknowledge</strong>
-<button type="button" class="dialog-close" id="closeBooking">Close</button>
-</div>
-<div class="dialog-body">
-<p>Please review the proposed move details and the Terms &amp; Conditions before sending a booking request. Sending this request does not itself confirm availability or create a confirmed booking.</p>
-<button type="button" data-policy="terms">Read Terms &amp; Conditions</button>
-<button type="button" data-policy="cancellation">Read Cancellation Policy</button>
-<div class="consent">
-<input type="checkbox" id="bookingAccepted">
-<label for="bookingAccepted">I have read and agree to the Terms &amp; Conditions for the proposed service. I understand that my booking is subject to written confirmation by Fast Any Moves Ltd. *</label>
-</div>
-<button type="button" id="continueBooking" disabled>Continue to WhatsApp Booking Request</button>
-</div>
+ <div class="dialog-head"><strong>Booking request – terms acknowledgement</strong><button type="button" id="closeBooking">Close</button></div>
+ <div class="dialog-body">
+  <p>Please review the Terms &amp; Conditions, Customer Responsibilities, Packing Policy and Cancellation Policy before sending your booking request. If you pack your own belongings, you are responsible for ensuring they are suitably protected and secured. Our customer-packing terms explain when we cannot accept responsibility for damage caused by inadequate packing. Your request is subject to availability and written confirmation.</p><p><strong>Minimum booking: 2 hours.</strong> Any applicable Congestion Charge, tolls, ferry fees and parking charges are payable by the customer in addition to the quoted service price.</p>
+  <button type="button" class="policy-link" data-policy="terms">Read Terms &amp; Conditions</button>
+  <button type="button" class="policy-link" data-policy="cancellation">Read Cancellation Policy</button>
+  <div class="checkline"><input type="checkbox" id="bookingAccepted"><label for="bookingAccepted">I have read and agree to the Terms &amp; Conditions, Customer Responsibilities and Packing Policy, understand the 2-hour minimum booking, and accept responsibility for any applicable Congestion Charge, tolls, ferry fees and parking charges. I understand the booking is not confirmed until Fast Any Moves Ltd confirms it in writing. *</label></div>
+  <button type="button" class="btn btn-primary" id="continueBooking" disabled style="width:100%">Continue to WhatsApp</button>
+ </div>
 </dialog>
 
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDex0iuSIdBsP21VWQJxws0dlpUj9heWac&libraries=places"></script>
 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-
 <script>
 "use strict";
+const EMAIL_SERVICE_ID="service_r9auu6i";
+const EMAIL_TEMPLATE_ID="template_0tbv6y9";
+const EMAIL_PUBLIC_KEY="UTKviVTwg9BJjYixe";
+const BUSINESS_EMAIL="info@fastanymoves.co.uk";
+const POLICY_VERSION="2026-12-15-premium-v1";
+const WHATSAPP_NUMBER="447846769519";
+const $=id=>document.getElementById(id);
+let currentStep=1,fullMessage="",quoteReady=false,emailBusy=false,lastQuote=null;
+if(window.emailjs)emailjs.init(EMAIL_PUBLIC_KEY);
+$("year").textContent=new Date().getFullYear();
 
-const EMAIL_SERVICE_ID = "service_r9auu6i";
-const EMAIL_TEMPLATE_ID = "template_0tbv6y9";
-const EMAIL_PUBLIC_KEY = "UTKviVTwg9BJjYixe";
-const POLICY_VERSION = "2026-12-15-v2";
-const BUSINESS_EMAIL = "info@fastanymoves.co.uk";
+const inventoryItems=["Sofa","Armchair","Dining table","Dining chairs","Bed frame","Mattress","Wardrobe","Chest of drawers","Desk","Bookcase","TV","Fridge / freezer","Washing machine","Tumble dryer","Dishwasher","Boxes","Suitcases","Bicycles","Garden furniture","Other items"];
+$("inventoryGrid").innerHTML=inventoryItems.map((item,i)=>`<label class="inventory-item"><span>${item}</span><input type="number" min="0" max="999" step="1" value="0" data-item="${item}" aria-label="${item} quantity"></label>`).join("");
 
-const $ = id => document.getElementById(id);
-
-let fullMessage = "";
-let quoteReady = false;
-let emailSendInProgress = false;
-
-if (window.emailjs) emailjs.init(EMAIL_PUBLIC_KEY);
-$("year").textContent = new Date().getFullYear();
-
-const policies = {
-
-terms:{
-title:"Terms & Conditions",
-html:`
-<h3>1. About Fast Any Moves Ltd</h3>
-<p>Fast Any Moves Ltd provides man and van, domestic removals, commercial removals and related transport services within the United Kingdom.</p>
-<h3>2. Scope of the service</h3>
-<p>The service, agreed price, date, collection and delivery addresses and any additional arrangements will be confirmed separately for each booking.</p>
-<h3>3. Reasonable care and skill</h3>
-<p>We aim to provide our services with reasonable care and skill and take reasonable precautions when handling, loading, transporting and unloading customers' belongings.</p>
-<h3>4. Customer information</h3>
-<p>Customers must provide accurate information about items, addresses, access, stairs, lifts, parking, special handling and other circumstances that may affect the service.</p>
-<h3>5. Changes</h3>
-<p>If the actual work differs from the information supplied, we may need to discuss a revised arrangement and any additional costs before carrying out the additional work, wherever reasonably practicable.</p>
-<h3>6. Services not automatically included</h3>
-<p>Packing materials, packing, dismantling, reassembly, disposal, storage, specialist lifting equipment, parking permits and other additional services are not included unless expressly agreed.</p>
-<h3>7. Safety</h3>
-<p>We may pause or refuse work where an item, access route, parking arrangement or working condition presents a health and safety risk.</p>
-<h3>8. Statutory rights</h3>
-<p>Nothing in these terms excludes or limits consumer rights or legal liability that cannot lawfully be excluded or limited, including rights under the Consumer Rights Act 2015.</p>
-<h3>9. Governing law</h3>
-<p>Applicable law and jurisdiction depend on the circumstances and mandatory consumer protections.</p>`
-},
-
-booking:{
-title:"Bookings & Quotations",
-html:`
-<h3>1. Online estimates</h3>
-<p>The online calculator provides an estimate based on the information entered. It is not a confirmed booking or a guarantee of vehicle or date availability.</p>
-<h3>2. Booking confirmation</h3>
-<p>A booking is confirmed only after Fast Any Moves Ltd has accepted the job and provided written confirmation of the agreed service, date, price and arrangements.</p>
-<h3>3. Inventory and access</h3>
-<p>Please provide an accurate description of the items, their quantity, size and weight, and disclose bulky, fragile or valuable items and any access restrictions.</p>
-<h3>4. Changes after quotation</h3>
-<p>Additional items, stops, address changes or service changes may affect the price and availability. Any additional charges will be explained and agreed before the additional work, wherever reasonably practicable.</p>
-<h3>5. Availability</h3>
-<p>Submitting an online request does not reserve a vehicle or time slot.</p>
-<h3>6. Written records</h3>
-<p>Please keep your booking confirmation and written changes to the agreed service.</p>`
-},
-
-cancellation:{
-title:"Cancellation, Rescheduling & Refunds",
-html:`
-<h3>1. Quote requests</h3>
-<p>A quote request alone is not a confirmed booking. You may tell us that you no longer wish to proceed with an enquiry.</p>
-<h3>2. Consumer cancellation rights</h3>
-<p>Where a consumer enters into a distance or off-premises service contract, statutory cancellation rights may apply. The Consumer Contracts Regulations 2013 may provide a 14-day cancellation period, subject to the contract type and applicable exceptions.</p>
-<h3>3. Early commencement</h3>
-<p>If you ask us to begin a service during an applicable cancellation period, we will obtain any legally required express request. If you cancel after the service has started, payment for services already supplied may be due where the law permits.</p>
-<h3>4. Cancelling a confirmed booking</h3>
-<p>Please contact us as soon as possible. Any amount that may lawfully be retained or charged depends on the agreement, timing, costs reasonably incurred, direct losses and applicable consumer law.</p>
-<h3>5. Deposits and advance payments</h3>
-<p>Any deposit or advance payment will be explained when the booking is confirmed. Refunds and deductions will follow the contract and applicable law. A deposit is not automatically non-refundable merely because it has been paid.</p>
-<h3>6. Rescheduling</h3>
-<p>Date and time changes are subject to availability and may require a revised quotation.</p>
-<h3>7. Cancellation by us</h3>
-<p>If we cannot carry out a confirmed booking, we will inform you as soon as reasonably practicable and explain the options and any refund due.</p>
-<h3>8. Contact</h3>
-<p>To cancel, email ${BUSINESS_EMAIL} with your name and booking details. A clear written statement that you wish to cancel is sufficient where the law allows it.</p>`
-},
-
-payment:{
-title:"Prices, Payments & Additional Charges",
-html:`
-<h3>1. Quotations</h3>
-<p>Prices are calculated using the selected vehicle, labour, distance, estimated working time and information supplied. The online price is an estimate until confirmed in writing.</p>
-<h3>2. Minimum booking</h3>
-<p>Any minimum booking period or minimum charge will be shown in the quotation or confirmed booking details.</p>
-<h3>3. Additional time</h3>
-<p>Additional time caused by extra work, waiting or access difficulties will be explained and agreed before it is incurred, wherever reasonably practicable.</p>
-<h3>4. Mileage and route</h3>
-<p>Distance charges use route information available when the estimate is calculated. Route changes and additional stops may affect the price.</p>
-<h3>5. Stairs and access</h3>
-<p>Any applicable stair charges are calculated according to the flights and team members, as shown in the quotation.</p>
-<h3>6. Congestion, parking and tolls</h3>
-<p>Congestion charges, tolls, parking fees, permits and third-party charges may apply where relevant. Applicable charges should be explained to the customer.</p>
-<h3>7. Payment arrangements</h3>
-<p>Accepted payment methods, any deposit, balance and payment deadline will be confirmed in writing before the booking is finalised.</p>
-<h3>8. Invoices</h3>
-<p>For an invoice or payment confirmation, contact ${BUSINESS_EMAIL}.</p>`
-},
-
-responsibilities:{
-title:"Customer Responsibilities",
-html:`
-<h3>1. Accurate information</h3>
-<ul>
-<li>Provide accurate addresses and contact details.</li>
-<li>Describe all items and disclose unusually heavy, bulky, fragile or valuable belongings.</li>
-<li>Tell us about stairs, lifts, long carries, restricted access and parking.</li>
-</ul>
-<h3>2. Preparing belongings</h3>
-<ul>
-<li>Pack and protect belongings if packing is not included.</li>
-<li>Secure loose contents and identify fragile boxes.</li>
-<li>Prepare appliances and remove personal items from furniture where appropriate.</li>
-<li>Keep cash, jewellery, important documents and personal valuables with you.</li>
-</ul>
-<h3>3. Access</h3>
-<p>Ensure the property is accessible at the agreed time and an authorised person is available to provide access and instructions.</p>
-<h3>4. Children and pets</h3>
-<p>Keep children and pets away from loading, unloading and vehicle movement areas.</p>
-<h3>5. Inspection</h3>
-<p>Check the property and delivered belongings at the end of the move and report concerns as soon as reasonably practicable.</p>`
-},
-
-packing:{
-title:"Packing, Access & Parking",
-html:`
-<h3>1. Packing</h3>
-<p>Packing is included only where specifically agreed. Otherwise, the customer is responsible for packing and protecting belongings before collection.</p>
-<h3>2. Fragile items</h3>
-<p>Glass, mirrors, artwork, electronics, antiques and other fragile items should be suitably protected and identified. Tell us in advance about items requiring special handling.</p>
-<h3>3. Furniture</h3>
-<p>Dismantling and reassembly are included only where expressly agreed. Identify furniture requiring this work before the move.</p>
-<h3>4. Appliances</h3>
-<p>Appliances should be disconnected, drained and prepared by a suitably qualified person where necessary. We do not undertake specialist electrical, gas or plumbing work unless separately arranged with an appropriately qualified provider.</p>
-<h3>5. Parking</h3>
-<p>The customer should arrange suitable parking and permits where this is their responsibility. Tell us about restrictions, loading rules, access codes and property rules.</p>
-<h3>6. Difficult or unsafe access</h3>
-<p>Tell us about narrow staircases, low ceilings, restricted doorways, lifts and long carries. We may pause or refuse work if conditions are unsafe.</p>`
-},
-
-damage:{
-title:"Damage, Loss & Claims Procedure",
-html:`
-<h3>1. Care</h3>
-<p>We aim to handle belongings with reasonable care and skill during collection, loading, transport and delivery.</p>
-<h3>2. Reporting</h3>
-<p>Contact ${BUSINESS_EMAIL} as soon as reasonably practicable if you believe an item has been lost or damaged.</p>
-<h3>3. Information</h3>
-<p>Please provide your name, moving date, booking reference if available, description of the item and damage, photographs if available, and relevant receipts or repair estimates.</p>
-<h3>4. Investigation</h3>
-<p>We will review the circumstances and may request further information from the customer or team members and may need to inspect the item.</p>
-<h3>5. Repairs or disposal</h3>
-<p>Contact us before disposing of a damaged item or arranging repairs, unless immediate action is necessary for safety or to prevent further damage.</p>
-<h3>6. Liability and rights</h3>
-<p>Claims are assessed according to the agreed service, evidence, applicable law and relevant insurance arrangements. Nothing here excludes liability where exclusion is prohibited by law or removes rights under the Consumer Rights Act 2015.</p>`
-},
-
-insurance:{
-title:"Insurance Information",
-html:`
-<h3>1. Insurance arrangements</h3>
-<p>Fast Any Moves Ltd maintains insurance arrangements relevant to its business activities. The precise cover, limits, excesses, exclusions and conditions depend on the policy in force at the time of service.</p>
-<h3>2. Goods in Transit</h3>
-<p>Goods in Transit insurance may cover certain goods during transport, subject to the actual policy wording, conditions, exclusions and limits.</p>
-<h3>3. Public Liability</h3>
-<p>Public Liability insurance may cover certain third-party injury or property damage claims, subject to the policy wording and conditions.</p>
-<h3>4. Enquiries</h3>
-<p>Customers requiring details of applicable insurance arrangements should contact us before confirming a booking.</p>
-<h3>5. Important</h3>
-<p>This notice does not guarantee that a particular item, loss or incident is insured. Claims are assessed under the actual policy and applicable law.</p>`
-},
-
-complaints:{
-title:"Complaints Procedure",
-html:`
-<h3>1. Contact</h3>
-<p>If you are unhappy with any part of our service, contact ${BUSINESS_EMAIL}.</p>
-<h3>2. Information</h3>
-<p>Include your name, booking reference if available, moving date, description of the problem and supporting photographs or documents.</p>
-<h3>3. Investigation</h3>
-<p>We will review the complaint and may contact the customer or team members involved to establish what happened.</p>
-<h3>4. Response</h3>
-<p>We aim to acknowledge complaints promptly and respond within a reasonable period. If further investigation is needed, we will explain this.</p>
-<h3>5. Resolution</h3>
-<p>Where appropriate, we will explain the outcome and any proposed resolution. This procedure does not affect statutory rights.</p>`
-},
-
-privacy:{
-title:"Privacy Policy & Data Protection",
-html:`
-<h3>1. Who we are</h3>
-<p>Fast Any Moves Ltd is responsible for personal information submitted through this quotation form. Contact: ${BUSINESS_EMAIL}.</p>
-<h3>2. Information collected</h3>
-<p>We may collect your name, email, telephone number, moving date, addresses, access information, service requirements and additional information you provide.</p>
-<h3>3. How we use information</h3>
-<p>We use information to calculate and respond to quotations, communicate with you, arrange requested services, manage bookings, process payments where applicable and handle complaints or claims.</p>
-<h3>4. Legal basis</h3>
-<p>Depending on the circumstances, processing may be necessary to take steps at your request before a contract, perform a contract, comply with legal obligations or pursue legitimate interests.</p>
-<h3>5. Service providers</h3>
-<p>Information may be processed by website hosting providers, Google Maps address and route services, EmailJS and email delivery providers. Providers may process information in other countries subject to applicable data protection requirements.</p>
-<h3>6. Sharing</h3>
-<p>We do not sell customer personal information. We may share relevant information with service providers or other parties where necessary to provide the requested service, handle a claim or comply with law.</p>
-<h3>7. Retention</h3>
-<p>We retain enquiry and booking information for as long as reasonably necessary for the purposes described, including business records, legal obligations and disputes.</p>
-<h3>8. Your rights</h3>
-<p>Depending on the circumstances, you may have rights to request access, correction, deletion or restriction, and to object to certain processing.</p>
-<h3>9. Contact and complaints</h3>
-<p>For privacy enquiries contact ${BUSINESS_EMAIL}. You can also contact the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk</a>.</p>
-<h3>10. Marketing</h3>
-<p>Agreeing to these terms is not consent to marketing. Marketing communications will be handled in accordance with applicable law.</p>`
-}
+const policies={
+terms:{title:"Terms & Conditions",html:`<h3>About Fast Any Moves Ltd</h3><p>Fast Any Moves Ltd provides man and van, domestic removals, commercial removals and related transport services within the United Kingdom.</p><h3>Quotations and contracts</h3><p>An online estimate is based on the details supplied and is not a confirmed booking. A booking is confirmed only when Fast Any Moves Ltd accepts the job and provides written confirmation of the agreed service, date, price and arrangements.</p><h3>Customer information</h3><p>Customers must provide accurate information about the items, addresses, access, stairs, lifts, parking and any special handling requirements.</p><h3>Changes and additional work</h3><p>Additional items, stops, address changes or access difficulties may affect availability and price. Any additional work and charges will be explained and agreed before the additional work is undertaken, wherever reasonably practicable.</p><h3>Reasonable care and skill</h3><p>We aim to provide services with reasonable care and skill. Nothing in these terms excludes or limits any consumer rights or legal liability that cannot lawfully be excluded or limited, including rights under the Consumer Rights Act 2015.</p><h3>Customer-packed items</h3><p>Where the customer packs any belongings, the customer is responsible for ensuring that items and their contents are suitably packed, protected, secured and clearly identified for normal handling and transport. We cannot accept responsibility for loss of or damage to an item or its contents to the extent that it is caused by inadequate, unsuitable or insufficient customer packing, including weak or damaged boxes, overfilled containers, insufficient protective materials or unsecured contents. This does not exclude or limit liability for damage caused by our negligence or any liability that cannot lawfully be excluded.</p><h3>Services not included unless agreed</h3><p>Packing, materials, dismantling, reassembly, disposal, storage, specialist lifting equipment and parking permits are not included unless expressly agreed.</p><h3>Safety</h3><p>We may pause or refuse work where an item, access route or working condition presents a health and safety risk.</p>`},
+booking:{title:"Bookings & Quotations",html:`<h3>Minimum booking</h3><p>All jobs are subject to a minimum booking of two hours.</p><h3>Third-party travel and parking charges</h3><p>Any applicable Congestion Charge, road tolls, ferry charges and parking fees are payable by the customer in addition to the quoted service price. These charges depend on the route, location and actual costs incurred. Where reasonably practicable, we will identify anticipated charges in the quotation or discuss them with the customer before the job.</p><h3>Online estimate</h3><p>The calculator provides an estimate based on the information entered. It does not reserve a vehicle or time slot.</p><h3>Confirmation</h3><p>A booking is confirmed only after written confirmation from Fast Any Moves Ltd setting out the agreed service, date, price and arrangements.</p><h3>Inventory</h3><p>Please provide an accurate inventory and disclose bulky, unusually heavy, fragile or valuable items. The inventory helps us review the job and may affect the confirmed quote.</p><h3>Changes</h3><p>Changes to inventory, addresses, stops, access or service requirements may affect the price and availability. Any additional charges will be discussed before additional work, wherever reasonably practicable.</p>`},
+cancellation:{title:"Cancellation, Rescheduling & Refunds",html:`<h3>Quote requests</h3><p>A quote request alone is not a confirmed booking. You may tell us that you no longer wish to proceed with an enquiry.</p><h3>Consumer cancellation rights</h3><p>Where a consumer enters into a distance or off-premises service contract, statutory cancellation rights may apply. The Consumer Contracts Regulations 2013 may provide a 14-day cancellation period, subject to the contract type and applicable exceptions.</p><h3>Early commencement</h3><p>If you ask us to begin a service during an applicable cancellation period, we will obtain any legally required express request. If you cancel after the service has started, payment for services already supplied may be due where the law permits.</p><h3>Confirmed bookings and deposits</h3><p>Please contact us as soon as possible to cancel or reschedule. Any amount retained or charged will depend on the agreement, timing, costs reasonably incurred, direct losses and applicable consumer law. A deposit is not automatically non-refundable merely because it has been paid.</p><h3>Cancellation by us</h3><p>If we cannot carry out a confirmed booking, we will inform you as soon as reasonably practicable and explain the available options and any refund due.</p><h3>Contact</h3><p>Email ${BUSINESS_EMAIL} with your name and booking details.</p>`},
+payment:{title:"Prices & Payments",html:`<h3>Estimates</h3><p>Prices are calculated using vehicle, labour, distance, estimated working time and the information supplied. The online price remains an estimate until confirmed in writing.</p><h3>Minimum booking and additional time</h3><p>All jobs have a minimum booking of two hours. Additional time is charged according to the hourly rate and the increments stated in the quotation. Additional time caused by extra work, waiting or access difficulties will be discussed and agreed before it is incurred, wherever reasonably practicable.</p><h3>Mileage, stairs and third-party charges</h3><p>Distance and stair charges are calculated as shown in the quotation. Any applicable Congestion Charge, road tolls, ferry fees and parking charges are payable by the customer in addition to the quoted service price. These third-party charges may vary according to the route, location and actual costs incurred.</p><h3>Payment</h3><p>Accepted payment methods, any deposit, balance and payment deadline will be confirmed in writing before the booking is finalised.</p>`},
+responsibilities:{title:"Customer Responsibilities",html:`<h3>Accurate information</h3><ul><li>Provide accurate addresses and contact details.</li><li>Describe all items and disclose unusually heavy, bulky, fragile or valuable belongings.</li><li>Tell us about stairs, lifts, long carries, restricted access and parking.</li></ul><h3>Preparing belongings</h3><ul><li>If you pack your own belongings, ensure they are suitably packed, protected and secured for handling and transport.</li><li>Use strong, suitable boxes; do not overfill them; protect fragile items individually and clearly label fragile boxes.</li><li>Secure loose contents and prepare appliances safely.</li><li>Keep cash, jewellery, important documents and other personal valuables with you.</li></ul><p>We are not responsible for damage to the extent it is caused by inadequate or unsuitable customer packing. This does not affect liability for our negligence or any rights that cannot legally be excluded.</p><h3>Access and safety</h3><p>Ensure the property is accessible at the agreed time and keep children and pets away from loading and vehicle movement areas.</p>`},
+packing:{title:"Packing, Access & Parking",html:`<h3>Packing and fragile items</h3><p>Packing is included only where specifically agreed in writing. If you pack your own belongings, you are responsible for ensuring that they are suitably packed, protected and secured for normal handling, loading, transport and unloading. Use strong boxes, avoid overfilling, protect fragile items individually and clearly label fragile packages. Tell us about items requiring special handling.</p><p>Fast Any Moves Ltd cannot accept responsibility for loss of or damage to an item or its contents to the extent that it is caused by inadequate, unsuitable or insufficient packing carried out by the customer or another person not acting on our behalf. We may refuse to handle or transport items that are unsafe or inadequately packed. Nothing in this clause excludes or limits liability for our negligence or any liability that cannot lawfully be excluded.</p><h3>Furniture and appliances</h3><p>Dismantling and reassembly are included only where expressly agreed. Appliances should be disconnected and prepared by a suitably qualified person where necessary. We do not undertake specialist gas, electrical or plumbing work unless separately arranged with an appropriately qualified provider.</p><h3>Parking and access</h3><p>The customer should arrange suitable parking and permits where this is their responsibility. Tell us about restrictions, access codes, narrow staircases, low ceilings, lifts and long carries.</p>`},
+damage:{title:"Damage, Loss & Claims",html:`<h3>Reporting a concern</h3><p>Contact ${BUSINESS_EMAIL} as soon as reasonably practicable if you believe an item has been lost or damaged.</p><h3>Information to provide</h3><p>Please provide your name, moving date, booking reference if available, description of the item and damage, photographs if available, and relevant receipts or repair estimates.</p><h3>Customer-packed items</h3><p>Where the customer or someone not acting on our behalf packed an item, we will consider whether any alleged loss or damage was caused by inadequate, unsuitable or insufficient packing, including weak or overfilled boxes, insufficient protective materials or unsecured contents. We cannot accept responsibility to the extent that the loss or damage was caused by such packing. This does not exclude or limit liability for our negligence or any liability that cannot lawfully be excluded.</p><h3>Investigation</h3><p>We will review the circumstances and may request further information or inspect the item where reasonably necessary. Please contact us before disposing of a damaged item or arranging repairs, unless immediate action is necessary for safety.</p><h3>Liability and rights</h3><p>Claims are assessed according to the agreed service, evidence, applicable law and relevant insurance arrangements. Nothing here excludes liability where exclusion is prohibited by law or removes statutory consumer rights.</p>`},
+insurance:{title:"Insurance Information",html:`<h3>Insurance arrangements</h3><p>Fast Any Moves Ltd maintains insurance arrangements relevant to its business activities. The precise cover, limits, excesses, exclusions and conditions depend on the policy in force at the time of service.</p><h3>Goods in Transit</h3><p>Goods in Transit insurance may cover certain goods during transport, subject to the actual policy wording, conditions, exclusions and limits.</p><h3>Public Liability</h3><p>Public Liability insurance may cover certain third-party injury or property damage claims, subject to the policy wording and conditions.</p><h3>Important</h3><p>This notice does not guarantee that a particular item, loss or incident is insured. Customers requiring details should contact us before confirming a booking.</p>`},
+complaints:{title:"Complaints Procedure",html:`<h3>Contact us</h3><p>If you are unhappy with any part of our service, contact ${BUSINESS_EMAIL}.</p><h3>What to include</h3><p>Include your name, booking reference if available, moving date, description of the problem and supporting photographs or documents.</p><h3>Investigation and response</h3><p>We will review the complaint and may contact the customer or team members involved. We aim to acknowledge complaints promptly and respond within a reasonable period. This procedure does not affect statutory rights.</p>`},
+privacy:{title:"Privacy Policy",html:`<h3>Who we are</h3><p>Fast Any Moves Ltd is responsible for personal information submitted through this quotation form. Contact: ${BUSINESS_EMAIL}.</p><h3>Information collected</h3><p>We may collect your name, email, telephone number, moving date and time, addresses, access information, inventory, service requirements and additional information you provide.</p><h3>How we use information</h3><p>We use information to calculate and respond to quotations, communicate with you, arrange requested services, manage bookings and handle complaints or claims.</p><h3>Legal basis</h3><p>Depending on the circumstances, processing may be necessary to take steps at your request before a contract, perform a contract, comply with legal obligations or pursue legitimate interests.</p><h3>Service providers and sharing</h3><p>Information may be processed by website hosting providers, Google Maps address and route services, EmailJS and email delivery providers. We do not sell customer personal information. We may share relevant information where necessary to provide the requested service or comply with law.</p><h3>Retention and rights</h3><p>We retain enquiry and booking information for as long as reasonably necessary, including for business records, legal obligations and disputes. Depending on the circumstances, you may have rights to request access, correction, deletion or restriction, and to object to certain processing.</p><h3>Contact and complaints</h3><p>For privacy enquiries contact ${BUSINESS_EMAIL}. You can also contact the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">ico.org.uk</a>.</p><h3>Marketing</h3><p>Submitting a quote request is not consent to marketing communications.</p>`}
 };
 
-/* Policy dialogs */
-function openPolicy(key){
-const p=policies[key];
-if(!p)return;
-$("policyTitle").textContent=p.title;
-$("policyContent").innerHTML=p.html;
-$("policyDialog").showModal();
-}
-
-document.querySelectorAll("[data-policy]").forEach(b=>{
-b.addEventListener("click",()=>openPolicy(b.dataset.policy));
-});
-
+function policyButton(key){return `<button type="button" class="policy-link" data-policy="${key}">${policies[key].title}</button>`;}
+const policyKeys=Object.keys(policies);
+$("policyList").innerHTML=policyKeys.map(policyButton).join("");
+$("footerPolicies").innerHTML=policyKeys.map(k=>`<button type="button" data-policy="${k}">${policies[k].title}</button>`).join("");
+function openPolicy(key){const p=policies[key];if(!p)return;$("policyTitle").textContent=p.title;$("policyContent").innerHTML=p.html;$("policyDialog").showModal();}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-policy]");if(b)openPolicy(b.dataset.policy);});
 $("closePolicy").addEventListener("click",()=>$("policyDialog").close());
-
-$("policyDialog").addEventListener("click",e=>{
-if(e.target===$("policyDialog"))$("policyDialog").close();
-});
-
-/* Booking acknowledgement */
-$("bookingAccepted").addEventListener("change",()=>{
-$("continueBooking").disabled=!$("bookingAccepted").checked;
-});
-
+$("policyDialog").addEventListener("click",e=>{if(e.target===$("policyDialog"))$("policyDialog").close();});
 $("closeBooking").addEventListener("click",()=>$("bookingDialog").close());
 
-$("whatsappBtn").addEventListener("click",()=>{
-if(!quoteReady)return;
-$("bookingAccepted").checked=false;
-$("continueBooking").disabled=true;
-$("bookingDialog").showModal();
-});
-
-$("continueBooking").addEventListener("click",()=>{
-if(!$("bookingAccepted").checked||!fullMessage)return;
-const bookingText=fullMessage+"\n\nBOOKING REQUEST\nThe customer confirms they have read and agree to the Terms & Conditions for the proposed service. This is a booking request only and is subject to written confirmation by Fast Any Moves Ltd.";
-window.open("https://wa.me/447846769519?text="+encodeURIComponent(bookingText),"_blank");
-$("bookingDialog").close();
-});
-
-/* Google Places autocomplete */
-window.addEventListener("load",()=>{
-if(window.google&&google.maps&&google.maps.places){
-["collection","via","delivery"].forEach(id=>{
-new google.maps.places.Autocomplete($(id));
-});
+function setStep(n){
+currentStep=n;
+document.querySelectorAll(".step").forEach(s=>s.classList.toggle("active",Number(s.dataset.step)===n));
+$("stepLabel").textContent=`Step ${n} of 4`;
+$("stepPercent").textContent=`${n*25}% complete`;
+$("progressFill").style.width=(n*25)+"%";
+document.querySelectorAll(".step-dots span").forEach((s,i)=>s.classList.toggle("active",i<n));
+window.scrollTo({top:0,behavior:"smooth"});
 }
-});
-
-/* Date format */
-function formatDateUK(value){
-return new Date(value).toLocaleString("en-GB",{
-day:"2-digit",month:"2-digit",year:"numeric",
-hour:"2-digit",minute:"2-digit"
-});
+function fieldValid(id){
+const el=$(id);el.classList.remove("invalid");
+let ok=!!el.value.trim();
+if(id==="email"&&ok)ok=el.checkValidity();
+if(id==="moveDate"&&ok)ok=el.value>=new Date().toISOString().slice(0,10);
+if(!ok)el.classList.add("invalid");
+return ok;
 }
-
-/* ORIGINAL RATES – UNCHANGED */
-function getRate(van,men){
-return {
-small:[35,40,60,90],
-medium:[35,40,60,90],
-large:[40,50,70,100],
-luton:[40,50,70,100]
-}[van][men];
-}
-
-/* Validation */
-function validateForm(){
-let fields=["name","email","phone","moveDate","van","help","collection","delivery"];
-let first=null;
-$("dateError").style.display="none";
-
-fields.forEach(id=>{
-const el=$(id);
-el.classList.remove("invalid");
-let invalid=!el.value.trim();
-
-if(id==="email"&&el.value&&!el.checkValidity())invalid=true;
-
-if(id==="moveDate"&&el.value&&new Date(el.value).getTime()<=Date.now()){
-invalid=true;
-$("dateError").style.display="block";
-}
-
-if(invalid){
-el.classList.add("invalid");
-if(!first)first=el;
-}
-});
-
-["privacyAccepted","quoteTermsAccepted"].forEach(id=>{
-if(!$(id).checked&&!first)first=$(id);
-});
-
-if(first){
-first.scrollIntoView({behavior:"smooth",block:"center"});
-first.focus();
-return false;
-}
+function validateStep(n){
+let ids=n===1?["name","phone","email","moveDate","moveTime"]:n===2?["collectionPostcode","collection","deliveryPostcode","delivery"]:[];
+let first=null;ids.forEach(id=>{if(!fieldValid(id)&&!first)first=$(id);});
+if(n===3&&!document.querySelector('input[name="van"]:checked')){alert("Please select a van.");return false;}
+if(n===3&&!document.querySelector('input[name="help"]:checked')){alert("Please select the level of help you need.");return false;}
+if(first){first.focus();first.scrollIntoView({behavior:"smooth",block:"center"});return false;}
 return true;
 }
+document.querySelectorAll(".next").forEach(b=>b.addEventListener("click",()=>{if(validateStep(currentStep))setStep(currentStep+1);}));
+document.querySelectorAll(".back").forEach(b=>b.addEventListener("click",()=>setStep(currentStep-1)));
 
-/* Email notification */
-function sendQuoteNotification(){
-if(!window.emailjs){
-$("emailStatus").textContent="Quote calculated, but email service is unavailable. Please contact us by WhatsApp.";
-return;
+window.addEventListener("load",()=>{
+ if(window.google&&google.maps&&google.maps.places){
+  [{search:"collectionPostcode",address:"collection"},{search:"viaPostcode",address:"via"},{search:"deliveryPostcode",address:"delivery"}].forEach(({search,address})=>{
+   const input=$(search);const ac=new google.maps.places.Autocomplete(input,{fields:["formatted_address","address_components","name"],componentRestrictions:{country:"gb"},types:["address"]});
+   ac.addListener("place_changed",()=>{
+    const p=ac.getPlace();
+    if(p.formatted_address)$(address).value=p.formatted_address;
+    const postcode=(p.address_components||[]).find(c=>c.types.includes("postal_code"));
+    if(postcode)input.value=postcode.long_name;
+   });
+  });
+ }
+});
+
+function getRate(van,men){
+ const rates={
+  small:[45,50,70,90],
+  medium:[45,50,70,90],
+  large:[60,65,80,100],
+  luton:[65,70,90,110]
+ };
+ return rates[van][men];
 }
-
-const acknowledgement=
-"\n\nCUSTOMER ACKNOWLEDGEMENTS\n"+
-"Privacy Policy acknowledged: Yes\n"+
-"Quote information acknowledged: Yes\n"+
-"Policy version: "+POLICY_VERSION+"\n"+
-"Date (UTC): "+new Date().toISOString();
-
-$("emailStatus").textContent="Sending your quote request...";
-
-emailjs.send(EMAIL_SERVICE_ID,EMAIL_TEMPLATE_ID,{
-quote_breakdown:fullMessage+acknowledgement,
-email:$("email").value.trim()
-})
-.then(()=>{
-$("emailStatus").textContent="Your quote request has been sent to Fast Any Moves Ltd.";
-})
-.catch(err=>{
-console.error("EmailJS error:",err);
-$("emailStatus").textContent="Your quote has been calculated, but the email notification failed. Please contact us by WhatsApp or email.";
+function inventorySummary(){
+return [...document.querySelectorAll("[data-item]")].map(i=>({name:i.dataset.item,qty:Number(i.value)||0})).filter(i=>i.qty>0).map(i=>`${i.name}: ${i.qty}`).join("\n")||"No inventory quantities supplied";
+}
+function getRoute(origin,destination){
+return new Promise((resolve,reject)=>{
+ if(!window.google||!google.maps||!google.maps.DistanceMatrixService)return reject(new Error("Google Maps route service unavailable"));
+ new google.maps.DistanceMatrixService().getDistanceMatrix({origins:[origin],destinations:[destination],travelMode:"DRIVING",unitSystem:google.maps.UnitSystem.IMPERIAL},(r,s)=>{
+  const el=r&&r.rows&&r.rows[0]&&r.rows[0].elements&&r.rows[0].elements[0];
+  if(s!=="OK"||!el||el.status!=="OK")return reject(new Error("Route could not be calculated"));
+  resolve(el);
+ });
 });
 }
+async function calculateQuote(){
+ if(!validateStep(3))return;
+ const btn=$("calculateBtn");btn.disabled=true;btn.textContent="Calculating your route...";
+ try{
+  const collection=$("collection").value.trim(),via=$("via").value.trim(),delivery=$("delivery").value.trim();
+  let legs=[];
+  if(via){legs.push(await getRoute(collection,via));legs.push(await getRoute(via,delivery));}
+  else legs.push(await getRoute(collection,delivery));
+  const metres=legs.reduce((a,l)=>a+l.distance.value,0);
+  const seconds=legs.reduce((a,l)=>a+l.duration.value,0);
+  const miles=metres/1609.344;
+  const men=Number(document.querySelector('input[name="help"]:checked').value);
+  const van=document.querySelector('input[name="van"]:checked').value;
+  const rate=getRate(van,men);
+  const stairs=Number($("collectionFloor").value)+Number($("viaFloor").value)+Number($("deliveryFloor").value);
+  const stairsCost=men===0?0:stairs*10*men;
+  const travelSeconds=seconds;
+  const loadingMinutes=[40,30,20,15][men]*60;
+  const stairsMinutes=stairs*600;
+  let hours=Math.max(2,Math.ceil(((travelSeconds+loadingMinutes+stairsMinutes)/3600)*2)/2);
+  const labour=hours*rate,mileage=miles*1.5;
+  const allAddresses=(collection+" "+via+" "+delivery).toUpperCase();
+  const congestion=/(EC|WC|W1|SW1|SE1)/.test(allAddresses)?18:0;
+  const total=labour+mileage+stairsCost+congestion;
+  const vanLabel={small:"Small Van",medium:"Medium Van",large:"Large Van",luton:"Luton Van"}[van];
+  const helpLabel=["No help required","Driver help","Driver + 1 helper","Driver + 2 helpers"][men];
+  lastQuote={miles,hours,rate,labour,mileage,stairsCost,congestion,total,vanLabel,helpLabel,men,stairs};
+  const dateText=new Date($("moveDate").value+"T"+$("moveTime").value).toLocaleString("en-GB");
+  $("quoteResult").innerHTML=`
+   <div class="quote-box"><div class="eyebrow" style="color:#bcd9fa">YOUR ESTIMATED MOVING PRICE</div><div class="quote-total">£${total.toFixed(2)}</div><div class="quote-meta">Estimated total · Subject to confirmation</div></div>
+   <div class="breakdown">
+    <div class="break-row"><span>Estimated working time</span><strong>${hours} hours</strong></div>
+    <div class="break-row"><span>Estimated driving distance</span><strong>${miles.toFixed(2)} miles</strong></div>
+    <div class="break-row"><span>Vehicle</span><strong>${vanLabel}</strong></div>
+    <div class="break-row"><span>Team</span><strong>${helpLabel}</strong></div>
+    <div class="break-row"><span>Labour (${hours}h × £${rate})</span><strong>£${labour.toFixed(2)}</strong></div>
+    <div class="break-row"><span>Mileage (${miles.toFixed(2)} × £1.50)</span><strong>£${mileage.toFixed(2)}</strong></div>
+    <div class="break-row"><span>Stairs (${stairs} flights)</span><strong>£${stairsCost.toFixed(2)}</strong></div>
+    <div class="break-row"><span>Congestion estimate</span><strong>£${congestion.toFixed(2)}</strong></div>
+    <div class="break-row"><span>Estimated total</span><strong>£${total.toFixed(2)}</strong></div>
+   </div>
+   <p class="hint">Move date: ${dateText}. This estimate uses the information supplied and an estimated route. Inventory, packing, dismantling, disposal, parking, tolls and other extras may require separate confirmation.</p>`;
+  fullMessage=`FAST ANY MOVES LTD – PREMIUM QUOTE REQUEST
 
-/* Quote calculator */
-$("quoteForm").addEventListener("submit",e=>{
-e.preventDefault();
-if(!validateForm())return;
+Customer: ${$("name").value}
+Phone: ${$("phone").value}
+Email: ${$("email").value}
+Moving date/time: ${dateText}
 
-const btn=$("quoteBtn");
-btn.disabled=true;
-btn.textContent="Calculating...";
+Collection postcode: ${$("collectionPostcode").value}
+Collection: ${collection}
+Collection floor: ${$("collectionFloor").selectedOptions[0].text}
+Collection access: ${$("collectionAccess").value}
+Via stop postcode: ${$("viaPostcode").value||"Not supplied"}
+Via stop: ${via||"None"}
+Via floor: ${$("viaFloor").selectedOptions[0].text}
+Via access: ${$("viaAccess").value}
+Delivery postcode: ${$("deliveryPostcode").value}
+Delivery: ${delivery}
+Delivery floor: ${$("deliveryFloor").selectedOptions[0].text}
+Delivery access: ${$("deliveryAccess").value}
 
-if(!window.google||!google.maps||!google.maps.DistanceMatrixService){
-$("result").hidden=false;
-$("result").textContent="The route service is unavailable. Please try again later or contact us.";
-btn.disabled=false;
-btn.textContent="Get My Instant Quote";
-return;
-}
+INVENTORY:
+${inventorySummary()}
 
-const nameValue=$("name").value.trim();
-const phone=$("phone").value.trim();
-const email=$("email").value.trim();
-const men=parseInt($("help").value,10);
-const rate=getRate($("van").value,men);
+Vehicle: ${vanLabel}
+Team: ${helpLabel}
+Packing: ${$("packing").value}
+Dismantling/reassembly: ${$("dismantling").value}
+Disposal: ${$("goodsDisposal").value}
+Storage: ${$("storage").value}
+Special items: ${$("specialItems").value||"None"}
+Additional information: ${$("info").value||"None"}
 
-const stairsTotal=
-parseInt($("stairsCollection").value,10)+
-parseInt($("stairsVia").value,10)+
-parseInt($("stairsDelivery").value,10);
-
-const costStairs=men===0?0:stairsTotal*10*men;
-const service=new google.maps.DistanceMatrixService();
-const viaValue=$("via").value.trim();
-
-function fail(){
-$("result").hidden=false;
-$("result").textContent="Sorry, we could not calculate the route. Please check the addresses and try again.";
-$("bookingButtons").style.display="none";
-btn.disabled=false;
-btn.textContent="Get My Instant Quote";
-}
-
-function calculate(el1,el2){
-let distance=el1.distance.value;
-let duration=el1.duration.value;
-
-if(el2){
-distance+=el2.distance.value;
-duration+=el2.duration.value;
-}
-
-const miles=distance/1609.34;
-const travelTime=duration;
-const load=[40,30,20,15][men]*60;
-const stairsTime=stairsTotal*600;
-
-let hours=Math.ceil(((travelTime+load+stairsTime)/3600)*2)/2;
-if(hours<2)hours=2;
-
-const costHours=hours*rate;
-const costMiles=miles*1.5;
-
-const congestion=/(EC|WC|W1|SW1|SE1)/.test(
-($("collection").value+$("via").value+$("delivery").value).toUpperCase()
-)?18:0;
-
-const total=costHours+costMiles+costStairs+congestion;
-
-const quote=`FAST ANY MOVES LTD
-
-Estimated working time: ${hours} hours
+ESTIMATE:
 Distance: ${miles.toFixed(2)} miles
+Estimated time: ${hours} hours
+Labour: £${labour.toFixed(2)}
+Mileage: £${mileage.toFixed(2)}
+Stairs: £${stairsCost.toFixed(2)}
+Congestion estimate: £${congestion.toFixed(2)}
+TOTAL ESTIMATE: £${total.toFixed(2)}
 
-TOTAL PRICE: £${total.toFixed(2)}
-
-Labour: ${hours}h × £${rate} = £${costHours.toFixed(2)}
-Distance: ${miles.toFixed(2)} × £1.50 = £${costMiles.toFixed(2)}
-Stairs: £${costStairs.toFixed(2)}
-Congestion: £${congestion.toFixed(2)}
-
-This estimate is based on the details provided.
-Any additional time will be discussed and agreed with the customer before it is carried out.`;
-
-fullMessage=`Fast Any Moves Quote Request
-
-Name: ${nameValue}
-Phone: ${phone}
-Email: ${email}
-Move Date: ${formatDateUK($("moveDate").value)}
-Van: ${$("van").selectedOptions[0].text}
-Help: ${$("help").selectedOptions[0].text}
-Collection: ${$("collection").value}
-Collection Stairs: ${$("stairsCollection").selectedOptions[0].text}
-Via: ${$("via").value}
-Via Stairs: ${$("stairsVia").selectedOptions[0].text}
-Delivery: ${$("delivery").value}
-Delivery Stairs: ${$("stairsDelivery").selectedOptions[0].text}
-Additional Information:
-${$("info").value}
-
---------------------------------
-${quote}`;
-
-$("result").hidden=false;
-$("result").textContent=quote;
-$("bookingButtons").style.display="block";
-
-quoteReady=true;
-btn.disabled=false;
-btn.textContent="Get My Instant Quote";
-
-sendQuoteNotification();
+This is an estimate only and not a confirmed booking.`;
+  quoteReady=true;setStep(4);
+ }catch(err){
+  console.error(err);alert("We could not calculate the route. Please check the addresses and try again, or contact us directly.");
+ }finally{btn.disabled=false;btn.textContent="Calculate my quote →";}
 }
+$("calculateBtn").addEventListener("click",calculateQuote);
 
-function validElement(r,s){
-return s==="OK"&&r.rows&&r.rows[0]&&r.rows[0].elements&&
-r.rows[0].elements[0]&&r.rows[0].elements[0].status==="OK";
+function sendBusinessEmail(extra=""){
+ if(!window.emailjs)return Promise.reject(new Error("EmailJS unavailable"));
+ return emailjs.send(EMAIL_SERVICE_ID,EMAIL_TEMPLATE_ID,{quote_breakdown:fullMessage+extra,email:$("email").value.trim()});
 }
-
-if(viaValue){
-service.getDistanceMatrix({
-origins:[$("collection").value],
-destinations:[viaValue],
-travelMode:"DRIVING"
-},(r1,s1)=>{
-if(!validElement(r1,s1)){fail();return;}
-
-service.getDistanceMatrix({
-origins:[viaValue],
-destinations:[$("delivery").value],
-travelMode:"DRIVING"
-},(r2,s2)=>{
-if(!validElement(r2,s2)){fail();return;}
-calculate(r1.rows[0].elements[0],r2.rows[0].elements[0]);
+$("sendQuoteBtn").addEventListener("click",async()=>{
+ if(!quoteReady||!lastQuote)return;
+ if(!$("privacyAccepted").checked||!$("quoteAcknowledged").checked){alert("Please tick both acknowledgement boxes before sending your quote request.");return;}
+ const b=$("sendQuoteBtn");b.disabled=true;b.textContent="Sending request...";
+ const log="\n\nCUSTOMER ACKNOWLEDGEMENTS\nPrivacy policy acknowledged: Yes\nEstimate acknowledged: Yes\nPolicy version: "+POLICY_VERSION+"\nUTC timestamp: "+new Date().toISOString();
+ try{await sendBusinessEmail(log);$("emailStatus").textContent="Thank you. Your quote request has been sent to Fast Any Moves Ltd.";}
+ catch(e){console.error(e);$("emailStatus").textContent="Your estimate is ready, but the email notification failed. Please use WhatsApp to contact us.";}
+ finally{b.disabled=false;b.textContent="Send my quote request";}
 });
+$("emailBtn").addEventListener("click",async()=>{
+ if(!quoteReady||emailBusy)return;
+ emailBusy=true;$("emailBtn").disabled=true;
+ try{await sendBusinessEmail("\n\nCustomer selected the email quote details option.");alert("Quote details sent to Fast Any Moves Ltd.");}
+ catch(e){console.error(e);alert("Email could not be sent. Please use WhatsApp or try again.");}
+ finally{emailBusy=false;$("emailBtn").disabled=false;}
 });
-}else{
-service.getDistanceMatrix({
-origins:[$("collection").value],
-destinations:[$("delivery").value],
-travelMode:"DRIVING"
-},(r,s)=>{
-if(!validElement(r,s)){fail();return;}
-calculate(r.rows[0].elements[0],null);
+$("whatsappBtn").addEventListener("click",()=>{
+ if(!quoteReady)return;
+ $("bookingAccepted").checked=false;$("continueBooking").disabled=true;$("bookingDialog").showModal();
 });
-}
+$("bookingAccepted").addEventListener("change",()=>{$("continueBooking").disabled=!$("bookingAccepted").checked;});
+$("continueBooking").addEventListener("click",()=>{
+ if(!$("bookingAccepted").checked||!fullMessage)return;
+ const message=fullMessage+"\n\nBOOKING REQUEST ACKNOWLEDGEMENT\nCustomer confirms they have read and agree to the Terms & Conditions, Customer Responsibilities and Packing Policy, and Cancellation Policy. This is a booking request only and is subject to written confirmation by Fast Any Moves Ltd. Customer acknowledges the 2-hour minimum booking and responsibility for any applicable Congestion Charge, tolls, ferry fees and parking charges.";
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+ $("bookingDialog").close();
 });
-
-/* Email button – sends quote details to business inbox */
-$("emailBtn").addEventListener("click",()=>{
-if(!quoteReady||!fullMessage)return;
-if(emailSendInProgress)return;
-
-if(!window.emailjs){
-alert("Email service is unavailable. Please contact us by WhatsApp.");
-return;
-}
-
-emailSendInProgress=true;
-$("emailBtn").disabled=true;
-
-emailjs.send(EMAIL_SERVICE_ID,EMAIL_TEMPLATE_ID,{
-quote_breakdown:fullMessage+"\n\nCustomer requested quote details to be sent to the business.",
-email:$("email").value.trim()
-})
-.then(()=>alert("Quote details sent to Fast Any Moves Ltd."))
-.catch(err=>{
-console.error(err);
-alert("Email could not be sent. Please try again or contact us by WhatsApp.");
-})
-.finally(()=>{
-emailSendInProgress=false;
-$("emailBtn").disabled=false;
-});
-});
+$("startAgain").addEventListener("click",()=>{if(!confirm("Start a new quote? The current quote details will be cleared."))return;$("quoteForm").reset();document.querySelectorAll("[data-item]").forEach(i=>i.value=0);$("quoteResult").innerHTML="";$("emailStatus").textContent="";$("bookingButtons");quoteReady=false;fullMessage="";lastQuote=null;$("privacyAccepted").checked=false;$("quoteAcknowledged").checked=false;setStep(1);});
 </script>
 </body>
 </html>
