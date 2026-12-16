@@ -35,6 +35,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .suggestion-list button{display:block;text-align:left;background:white;color:#243247;border-radius:0;padding:12px;margin:0;border-bottom:1px solid #eee;font-size:13px;font-weight:400}
 .suggestion-list button:hover{background:#eef5ff}
 .address-status{font-size:12px;color:#667085;margin-top:4px}
+#calculationStatus{margin-top:12px;font-size:13px;color:#52647c}
 dialog{width:min(720px,calc(100% - 24px));max-height:85vh;border:0;border-radius:12px;padding:22px;box-shadow:0 10px 40px #0004}
 dialog::backdrop{background:#0008}
 dialog h3{color:#0B4DBA}
@@ -157,6 +158,7 @@ I have read and agree to the
 <div id="termsError" class="error-text">Please read and accept the Terms &amp; Conditions before requesting a quote.</div>
 
 <button type="submit" id="quoteBtn">Get My Instant Quote</button>
+<p id="calculationStatus" aria-live="polite"></p>
 </form>
 
 <div id="result" class="result" aria-live="polite"></div>
@@ -226,8 +228,9 @@ Phone: 07846 769519.</p>
 <script>
 "use strict";
 
-/* BUSINESS SETTINGS */
-const GOOGLE_MAPS_API_KEY = "YOUR_GOOGLE_MAPS_API_KEY";
+/* GOOGLE MAPS API KEY FROM YOUR ORIGINAL CODE */
+const GOOGLE_MAPS_API_KEY = "AIzaSyDex0iuSIdBsP21VWQJxws0dlpUj9heWac";
+
 const EMAIL_SERVICE_ID = "service_1e9jyk9";
 const EMAIL_TEMPLATE_ID = "template_0tbv6y9";
 const EMAIL_PUBLIC_KEY = "UTKviVTwg9BJjYixe";
@@ -499,7 +502,7 @@ function formatDateUK(value) {
   });
 }
 
-/* EXISTING PRICES PRESERVED */
+/* PRICES PRESERVED */
 function getRate(van, men) {
   const rates = {
     small:[40,45,60,90],
@@ -588,29 +591,58 @@ function validateForm() {
   return true;
 }
 
-/* GOOGLE DISTANCE MATRIX */
+/* DISTANCE MATRIX WITH TIMEOUT */
 function getRoute(origin, destination) {
   return new Promise((resolve, reject) => {
     if (!window.google || !google.maps || !google.maps.DistanceMatrixService) {
-      reject(new Error("Google Maps route service unavailable"));
+      reject(new Error("Google Maps route service unavailable. Check that the Maps JavaScript API loaded."));
       return;
     }
 
-    new google.maps.DistanceMatrixService().getDistanceMatrix({
-      origins:[origin],
-      destinations:[destination],
-      travelMode:google.maps.TravelMode.DRIVING,
-      unitSystem:google.maps.UnitSystem.IMPERIAL
-    }, (response, status) => {
-      const element = response?.rows?.[0]?.elements?.[0];
+    let completed = false;
 
-      if (status !== "OK" || !element || element.status !== "OK") {
-        reject(new Error("Route could not be calculated"));
-        return;
+    const timeout = setTimeout(() => {
+      if (completed) return;
+      completed = true;
+      reject(new Error("Google Maps did not respond within 20 seconds. Please try again."));
+    }, 20000);
+
+    try {
+      const service = new google.maps.DistanceMatrixService();
+
+      service.getDistanceMatrix({
+        origins:[origin],
+        destinations:[destination],
+        travelMode:google.maps.TravelMode.DRIVING,
+        unitSystem:google.maps.UnitSystem.IMPERIAL
+      }, (response, status) => {
+        if (completed) return;
+
+        completed = true;
+        clearTimeout(timeout);
+
+        const element = response?.rows?.[0]?.elements?.[0];
+
+        if (status !== "OK") {
+          reject(new Error("Google Maps returned: " + status));
+          return;
+        }
+
+        if (!element || element.status !== "OK") {
+          reject(new Error("Google Maps could not find a driving route between these addresses."));
+          return;
+        }
+
+        resolve(element);
+      });
+
+    } catch (error) {
+      if (!completed) {
+        completed = true;
+        clearTimeout(timeout);
+        reject(error);
       }
-
-      resolve(element);
-    });
+    }
   });
 }
 
@@ -621,8 +653,14 @@ $("quoteForm").addEventListener("submit", async event => {
   if (!validateForm()) return;
 
   const button = $("quoteBtn");
+  const status = $("calculationStatus");
+
   button.disabled = true;
   button.textContent = "Calculating your quote...";
+  status.textContent = "Calculating the driving distance and estimated journey time...";
+  $("result").textContent = "";
+  $("bookingButtons").style.display = "none";
+  fullMessage = "";
 
   try {
     const collection = $("collection").value.trim();
@@ -632,7 +670,10 @@ $("quoteForm").addEventListener("submit", async event => {
     const legs = [];
 
     if (via) {
+      status.textContent = "Calculating route to the additional stop...";
       legs.push(await getRoute(collection, via));
+
+      status.textContent = "Calculating route from the additional stop to delivery...";
       legs.push(await getRoute(via, delivery));
     } else {
       legs.push(await getRoute(collection, delivery));
@@ -731,14 +772,20 @@ Customer accepted the Terms & Conditions link: Yes.`;
 
     $("result").textContent = quote;
     $("bookingButtons").style.display = "block";
+    status.textContent = "Your quote has been calculated successfully.";
     $("result").scrollIntoView({behavior:"smooth",block:"start"});
 
   } catch (error) {
-    console.error(error);
+    console.error("Quote calculation error:", error);
 
-    alert(
-      "We could not calculate the route. Please check the addresses and try again, or contact us directly."
-    );
+    status.textContent = "We could not calculate your quote.";
+
+    $("result").textContent =
+      "Sorry, we could not calculate your quote.\n\n" +
+      error.message +
+      "\n\nPlease check the addresses and try again. If the problem continues, contact Fast Any Moves Ltd.";
+
+    $("result").scrollIntoView({behavior:"smooth",block:"start"});
 
   } finally {
     button.disabled = false;
