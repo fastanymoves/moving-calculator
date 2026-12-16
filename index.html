@@ -18,166 +18,80 @@
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  padding:18px 10px;
-  background:#f2f5fa;
-  color:var(--text);
-  font-family:Poppins,sans-serif;
+  margin:0;padding:18px 10px;background:#f2f5fa;
+  color:var(--text);font-family:Poppins,sans-serif;
 }
 .container{
-  max-width:850px;
-  margin:15px auto;
-  background:white;
-  border-radius:18px;
-  overflow:hidden;
+  max-width:850px;margin:15px auto;background:white;
+  border-radius:18px;overflow:hidden;
   box-shadow:0 12px 40px rgba(16,46,89,.12);
 }
 .hero{
-  padding:32px 20px;
-  text-align:center;
-  color:white;
+  padding:32px 20px;text-align:center;color:white;
   background:linear-gradient(120deg,#102e59,#1254b8);
 }
 .hero h1{margin:0;font-size:27px}
 .hero p{margin:8px 0 0;color:#dceaff;font-size:13px}
 .content{padding:26px}
 .section{
-  margin:26px 0 12px;
-  padding-bottom:9px;
-  border-bottom:1px solid #e8eef6;
-  color:var(--navy);
-  font-size:17px;
+  margin:26px 0 12px;padding-bottom:9px;
+  border-bottom:1px solid #e8eef6;color:var(--navy);font-size:17px;
 }
-label{
-  display:block;
-  margin:14px 0 6px;
-  font-size:13px;
-  font-weight:600;
-}
+label{display:block;margin:14px 0 6px;font-size:13px;font-weight:600}
 input,select,textarea{
-  width:100%;
-  padding:13px;
-  border:1px solid var(--border);
-  border-radius:9px;
-  background:white;
-  color:var(--text);
-  font-family:inherit;
-  font-size:14px;
+  width:100%;padding:13px;border:1px solid var(--border);
+  border-radius:9px;background:white;color:var(--text);
+  font-family:inherit;font-size:14px;
 }
 textarea{min-height:90px;resize:vertical}
 input:focus,select:focus,textarea:focus{
-  outline:none;
-  border-color:var(--blue);
+  outline:none;border-color:var(--blue);
   box-shadow:0 0 0 3px rgba(18,84,184,.1);
 }
 .address-box{
-  margin:12px 0;
-  padding:15px;
-  background:#f7faff;
-  border:1px solid #e1eaf6;
-  border-radius:11px;
+  margin:12px 0;padding:15px;background:#f7faff;
+  border:1px solid #e1eaf6;border-radius:11px;
 }
 .postcode-row{
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:8px;
-  align-items:end;
+  display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;
 }
 button{
-  border:0;
-  border-radius:9px;
-  padding:14px;
-  font-family:inherit;
-  font-weight:700;
-  font-size:14px;
-  cursor:pointer;
+  border:0;border-radius:9px;padding:14px;font-family:inherit;
+  font-weight:700;font-size:14px;cursor:pointer;
 }
 button:disabled{opacity:.6;cursor:not-allowed}
-.find-btn{
-  background:#e4efff;
-  color:var(--blue);
-  white-space:nowrap;
-}
+.find-btn{background:#e4efff;color:var(--blue);white-space:nowrap}
 #quoteBtn{
-  width:100%;
-  margin-top:22px;
-  color:white;
+  width:100%;margin-top:22px;color:white;
   background:linear-gradient(110deg,#1254b8,#0c3471);
 }
 #whatsappBtn,#emailBtn{width:100%;margin-top:12px}
 #whatsappBtn{background:var(--green);color:#073b1d}
 #emailBtn{background:#1675d1;color:white}
-.status,.hint{
-  font-size:12px;
-  margin-top:7px;
-  color:#64748b;
-}
+.status,.hint{font-size:12px;margin-top:7px;color:#64748b}
 .status.error,.error-text{color:#c62828}
 .status.success{color:#168044}
 .invalid{border:2px solid #dc2626!important}
-.error-text{
-  display:none;
-  font-size:12px;
-  margin-top:7px;
-}
+.error-text{display:none;font-size:12px;margin-top:7px}
 .result{
-  display:none;
-  margin-top:22px;
-  padding:20px;
-  background:#f0f6ff;
-  border:1px solid #d6e5fb;
-  border-radius:12px;
-  white-space:pre-wrap;
-  line-height:1.75;
-  font-size:14px;
+  display:none;margin-top:22px;padding:20px;background:#f0f6ff;
+  border:1px solid #d6e5fb;border-radius:12px;
+  white-space:pre-wrap;line-height:1.75;font-size:14px;
 }
 #bookingButtons{display:none}
 .terms-panel{
-  margin-top:22px;
-  padding:16px;
-  border:1px solid var(--border);
-  border-radius:11px;
-  background:#fbfcff;
+  margin-top:22px;padding:16px;border:1px solid var(--border);
+  border-radius:11px;background:#fbfcff;
 }
-.terms-panel summary{
-  color:var(--blue);
-  font-size:13px;
-  font-weight:700;
-  cursor:pointer;
-}
+.terms-panel summary{color:var(--blue);font-size:13px;font-weight:700;cursor:pointer}
 .terms-copy{
-  max-height:320px;
-  overflow:auto;
-  padding:12px;
-  margin-top:10px;
-  background:white;
-  border:1px solid #e6ebf2;
-  border-radius:8px;
-  color:#536176;
-  font-size:12px;
-  line-height:1.65;
+  max-height:320px;overflow:auto;padding:12px;margin-top:10px;
+  background:white;border:1px solid #e6ebf2;border-radius:8px;
+  color:#536176;font-size:12px;line-height:1.65;
 }
-.accept{
-  display:flex;
-  gap:10px;
-  align-items:flex-start;
-  font-size:12px;
-  line-height:1.6;
-  margin-top:15px;
-}
-.accept input{
-  width:18px;
-  height:18px;
-  flex-shrink:0;
-  margin-top:2px;
-}
-.footer{
-  padding:18px;
-  text-align:center;
-  color:#77869a;
-  font-size:11px;
-  border-top:1px solid #edf1f6;
-}
+.accept{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.6;margin-top:15px}
+.accept input{width:18px;height:18px;flex-shrink:0;margin-top:2px}
+.footer{padding:18px;text-align:center;color:#77869a;font-size:11px;border-top:1px solid #edf1f6}
 @media(max-width:600px){
   .container{margin:0;border-radius:13px}
   .content{padding:18px 14px}
@@ -236,7 +150,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 </select>
 
 <h2 class="section">3. Collection Address</h2>
-
 <div class="address-box">
   <label for="collectionPostcode">Collection Postcode *</label>
   <div class="postcode-row">
@@ -246,7 +159,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <div id="collectionStatus" class="status">Enter your postcode first.</div>
 
   <label for="collection">Select Full Collection Address *</label>
-  <input id="collection" placeholder="Select an address from the suggestions" autocomplete="off" disabled required>
+  <input id="collection" placeholder="Type street or house number and select an address" autocomplete="off" disabled required>
 
   <label for="stairsCollection">Collection Stairs *</label>
   <select id="stairsCollection">
@@ -259,7 +172,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 </div>
 
 <h2 class="section">4. Via Address (Optional)</h2>
-
 <div class="address-box">
   <label for="viaPostcode">Via Postcode</label>
   <div class="postcode-row">
@@ -282,7 +194,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 </div>
 
 <h2 class="section">5. Delivery Address</h2>
-
 <div class="address-box">
   <label for="deliveryPostcode">Delivery Postcode *</label>
   <div class="postcode-row">
@@ -292,7 +203,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <div id="deliveryStatus" class="status">Enter your postcode first.</div>
 
   <label for="delivery">Select Full Delivery Address *</label>
-  <input id="delivery" placeholder="Select an address from the suggestions" autocomplete="off" disabled required>
+  <input id="delivery" placeholder="Type street or house number and select an address" autocomplete="off" disabled required>
 
   <label for="stairsDelivery">Delivery Stairs *</label>
   <select id="stairsDelivery">
@@ -309,12 +220,10 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <textarea id="info" placeholder="Furniture, parking, access, special requirements..."></textarea>
 
 <h2 class="section">7. Terms & Conditions</h2>
-
 <div class="terms-panel">
   <details>
     <summary>Read Full Terms & Conditions</summary>
     <div class="terms-copy">
-
       <h3>1. Quotes and bookings</h3>
       Quotes are estimates based on the information supplied. A quote request does not itself confirm a booking. A booking is confirmed only after Fast Any Moves Ltd accepts and confirms the arrangements.
 
@@ -375,11 +284,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
 </div>
 
 <button type="submit" id="quoteBtn">GET MY INSTANT QUOTE</button>
-
 </form>
 
 <div id="result" class="result" aria-live="polite"></div>
-
 <div id="bookingButtons">
   <button type="button" id="whatsappBtn">Continue via WhatsApp</button>
   <button type="button" id="emailBtn">Send Quote by Email</button>
@@ -391,7 +298,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
   Fast Any Moves Ltd | Company No. 16765370<br>
   info@fastanymoves.co.uk | 07846 769519
 </footer>
-
 </div>
 
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDex0iuSIdBsP21VWQJxws0dlpUj9heWac&libraries=places"></script>
@@ -416,9 +322,9 @@ const rates = {
 };
 
 const locations = {
-  collection:{place:null,autocomplete:null,verifiedPostcode:""},
-  via:{place:null,autocomplete:null,verifiedPostcode:""},
-  delivery:{place:null,autocomplete:null,verifiedPostcode:""}
+  collection:{place:null,autocomplete:null,verifiedPostcode:"",bounds:null},
+  via:{place:null,autocomplete:null,verifiedPostcode:"",bounds:null},
+  delivery:{place:null,autocomplete:null,verifiedPostcode:"",bounds:null}
 };
 
 let fullMessage = "";
@@ -452,11 +358,8 @@ function selectedText(id){
 
 function formatDateUK(value){
   return new Date(value).toLocaleString("en-GB",{
-    day:"2-digit",
-    month:"2-digit",
-    year:"numeric",
-    hour:"2-digit",
-    minute:"2-digit"
+    day:"2-digit",month:"2-digit",year:"numeric",
+    hour:"2-digit",minute:"2-digit"
   });
 }
 
@@ -467,16 +370,12 @@ function setMinimumDate(){
 }
 setMinimumDate();
 
-/*
-  Postcodes.io verifies that a postcode exists in the UK.
-  It does not provide a full property-level address list.
-*/
+/* Validate the postcode using Postcodes.io */
 async function lookupPostcode(postcode){
 
-  const url = "https://api.postcodes.io/postcodes/" +
-    encodeURIComponent(postcode);
-
-  const response = await fetch(url);
+  const response = await fetch(
+    "https://api.postcodes.io/postcodes/" + encodeURIComponent(postcode)
+  );
 
   if(!response.ok){
     throw new Error("Postcode lookup service is unavailable. Please try again.");
@@ -495,6 +394,24 @@ async function lookupPostcode(postcode){
   };
 }
 
+/*
+  IMPORTANT:
+  Strict geographic bounds replace the previous locationBias.
+  Predictions outside the postcode area are restricted.
+  The selected address is also checked against the exact postcode.
+*/
+function createStrictBounds(latitude,longitude){
+
+  const centre = new google.maps.LatLng(latitude,longitude);
+
+  const circle = new google.maps.Circle({
+    center:centre,
+    radius:2500
+  });
+
+  return circle.getBounds();
+}
+
 function setupAddress(key,postcodeId,addressId,statusId,buttonId){
 
   const postcodeInput = $(postcodeId);
@@ -505,11 +422,15 @@ function setupAddress(key,postcodeId,addressId,statusId,buttonId){
   postcodeInput.addEventListener("input",()=>{
     locations[key].place = null;
     locations[key].verifiedPostcode = "";
+    locations[key].bounds = null;
+
     addressInput.value = "";
     addressInput.disabled = true;
+
     setInvalid(postcodeId,false);
     setInvalid(addressId,false);
-    setStatus(statusId,"Enter the postcode and press Find addresses.","");
+
+    setStatus(statusId,"Postcode changed. Press Find addresses again.","");
   });
 
   addressInput.addEventListener("input",()=>{
@@ -518,17 +439,20 @@ function setupAddress(key,postcodeId,addressId,statusId,buttonId){
   });
 
   $(buttonId).addEventListener("click",()=>{
-    findAddresses(key,postcodeId,addressId,statusId);
+    findAddresses(key,postcodeId,addressId,statusId,buttonId);
   });
 }
 
-async function findAddresses(key,postcodeId,addressId,statusId){
+async function findAddresses(key,postcodeId,addressId,statusId,buttonId){
 
   const postcode = $(postcodeId).value.trim();
   const addressInput = $(addressId);
+  const button = $(buttonId);
 
   locations[key].place = null;
   locations[key].verifiedPostcode = "";
+  locations[key].bounds = null;
+
   addressInput.value = "";
   addressInput.disabled = true;
 
@@ -537,29 +461,24 @@ async function findAddresses(key,postcodeId,addressId,statusId){
     return;
   }
 
+  button.disabled = true;
+  button.textContent = "Checking...";
+
   setStatus(statusId,"Checking UK postcode...","");
 
   try{
 
     const result = await lookupPostcode(postcode);
+
     const verifiedPostcode = result.postcode;
+    const bounds = createStrictBounds(result.latitude,result.longitude);
 
     locations[key].verifiedPostcode = verifiedPostcode;
-
-    const location = new google.maps.LatLng(
-      result.latitude,
-      result.longitude
-    );
-
-    const bias = {
-      center:location,
-      radius:2500
-    };
-
-    addressInput.disabled = false;
+    locations[key].bounds = bounds;
 
     const options = {
-      locationBias:bias,
+      bounds:bounds,
+      strictBounds:true,
       componentRestrictions:{country:"gb"},
       types:["address"],
       fields:[
@@ -589,12 +508,19 @@ async function findAddresses(key,postcodeId,addressId,statusId){
 
         const selectedPostcode = getPlacePostcode(place);
 
-        if(!selectedPostcode ||
-          normalisePostcode(selectedPostcode) !== normalisePostcode(locations[key].verifiedPostcode)){
-
+        if(
+          !selectedPostcode ||
+          normalisePostcode(selectedPostcode) !==
+          normalisePostcode(locations[key].verifiedPostcode)
+        ){
           addressInput.value = "";
           locations[key].place = null;
-          setStatus(statusId,"Postcode mismatch. This address cannot be selected.","error");
+          setStatus(
+            statusId,
+            "Postcode mismatch. The selected address does not belong to " +
+            locations[key].verifiedPostcode + ". Please select another address.",
+            "error"
+          );
           return;
         }
 
@@ -606,21 +532,25 @@ async function findAddresses(key,postcodeId,addressId,statusId){
           postcode:selectedPostcode
         };
 
-        setStatus(statusId,"Address selected. Postcode verified successfully.","success");
+        setStatus(
+          statusId,
+          "Address selected. Postcode verified successfully.",
+          "success"
+        );
       });
 
     }else{
 
       locations[key].autocomplete.setOptions(options);
-
     }
 
+    addressInput.disabled = false;
     addressInput.focus();
 
     setStatus(
       statusId,
       "Postcode verified: " + verifiedPostcode +
-      ". Type the street or house number and select an address.",
+      ". Now type the street name or house number and select the correct address.",
       "success"
     );
 
@@ -628,6 +558,11 @@ async function findAddresses(key,postcodeId,addressId,statusId){
 
     console.error(error);
     setStatus(statusId,error.message || "Postcode lookup failed.","error");
+
+  }finally{
+
+    button.disabled = false;
+    button.textContent = "Find addresses";
   }
 }
 
@@ -646,9 +581,10 @@ function validateAddress(key,postcodeId,addressId,statusId,optional){
     return false;
   }
 
-  if(normalisePostcode(postcode) !== normalisePostcode(locations[key].verifiedPostcode) ||
-     normalisePostcode(place.postcode) !== normalisePostcode(locations[key].verifiedPostcode)){
-
+  if(
+    normalisePostcode(postcode) !== normalisePostcode(locations[key].verifiedPostcode) ||
+    normalisePostcode(place.postcode) !== normalisePostcode(locations[key].verifiedPostcode)
+  ){
     setStatus(statusId,"The postcode and selected address do not match.","error");
     setInvalid(postcodeId,true);
     setInvalid(addressId,true);
@@ -682,13 +618,8 @@ function validateForm(){
     const el = $(id);
     let valid = !!el.value.trim();
 
-    if(id === "email" && valid){
-      valid = el.checkValidity();
-    }
-
-    if(id === "moveDate"){
-      valid = validateDate();
-    }
+    if(id === "email" && valid) valid = el.checkValidity();
+    if(id === "moveDate") valid = validateDate();
 
     if(!valid){
       setInvalid(id,true);
@@ -784,16 +715,14 @@ async function calculateRoute(){
     legs = [await routeLeg(collection,delivery)];
   }
 
-  return legs.reduce((sum,leg)=>({
-    distance:sum.distance + leg.distance,
-    duration:sum.duration + leg.duration
-  }),{distance:0,duration:0});
+  return {
+    legs,
+    distance:legs.reduce((sum,leg)=>sum+leg.distance,0),
+    duration:legs.reduce((sum,leg)=>sum+leg.duration,0)
+  };
 }
 
-/*
-  This preserves the original postcode-prefix estimate.
-  It is not a live TfL congestion-zone check.
-*/
+/* Original postcode-prefix congestion estimate; not a live TfL check. */
 function congestionCharge(){
 
   const text = [
@@ -820,12 +749,12 @@ function calculateQuote(route){
   const miles = route.distance / 1609.344;
 
   const loadingMinutes = [40,30,20,15][men];
-  const loadingSeconds = loadingMinutes * 60;
-  const stairsSeconds = stairsTotal * 600;
+  const stairsMinutes = stairsTotal * 10;
+  const drivingMinutes = route.duration / 60;
 
-  const totalSeconds = route.duration + loadingSeconds + stairsSeconds;
+  const totalMinutes = drivingMinutes + loadingMinutes + stairsMinutes;
 
-  let hours = Math.ceil(totalSeconds / 1800) / 2;
+  let hours = Math.ceil(totalMinutes / 30) / 2;
   hours = Math.max(2,hours);
 
   const labour = hours * rate;
@@ -834,13 +763,32 @@ function calculateQuote(route){
 
   const total = labour + mileage + costStairs + congestion;
 
+  let routeBreakdown = "";
+
+  if(route.legs.length === 2){
+    routeBreakdown =
+      "Collection to Via: " +
+      (route.legs[0].distance/1609.344).toFixed(2) + " miles, " +
+      (route.legs[0].duration/60).toFixed(0) + " minutes\n" +
+      "Via to Delivery: " +
+      (route.legs[1].distance/1609.344).toFixed(2) + " miles, " +
+      (route.legs[1].duration/60).toFixed(0) + " minutes\n";
+  }else{
+    routeBreakdown =
+      "Collection to Delivery: " +
+      miles.toFixed(2) + " miles, " +
+      drivingMinutes.toFixed(0) + " minutes\n";
+  }
+
   const quote =
 `FAST ANY MOVES LTD
 INSTANT MOVING QUOTE
 
 Estimated working time: ${hours} hours
-Driving distance: ${miles.toFixed(2)} miles
+Total driving distance: ${miles.toFixed(2)} miles
 
+ROUTE DETAILS
+${routeBreakdown}
 PRICE BREAKDOWN
 
 Labour: ${hours} × £${rate.toFixed(2)} = £${labour.toFixed(2)}
@@ -851,9 +799,10 @@ Congestion estimate: £${congestion.toFixed(2)}
 TOTAL ESTIMATED PRICE: £${total.toFixed(2)}
 
 TIME CALCULATION
-Driving time: ${(route.duration/60).toFixed(0)} minutes
+Driving time: ${drivingMinutes.toFixed(0)} minutes
 Loading/handling allowance: ${loadingMinutes} minutes
-Stairs allowance: ${stairsTotal*10} minutes
+Stairs allowance: ${stairsMinutes} minutes
+Total estimated time: ${totalMinutes.toFixed(0)} minutes
 
 Minimum charge: 2 hours.
 Working time rounded up to 30-minute increments.
@@ -862,7 +811,8 @@ Additional time is charged in 30-minute increments.`;
   return {
     quote,total,miles,hours,rate,labour,mileage,
     costStairs,congestion,stairsTotal,loadingMinutes,
-    drivingMinutes:route.duration/60
+    stairsMinutes,drivingMinutes,totalMinutes,
+    routeBreakdown
   };
 }
 
@@ -915,6 +865,9 @@ Billable hours: ${details.hours}
 Labour cost: £${details.labour.toFixed(2)}
 Distance: ${details.miles.toFixed(2)} miles
 Mileage cost: £${details.mileage.toFixed(2)}
+Driving time: ${details.drivingMinutes.toFixed(0)} minutes
+Loading allowance: ${details.loadingMinutes} minutes
+Stairs allowance: ${details.stairsMinutes} minutes
 Total stairs: ${details.stairsTotal}
 Stairs cost: £${details.costStairs.toFixed(2)}
 Congestion estimate: £${details.congestion.toFixed(2)}
@@ -961,11 +914,10 @@ $("quoteForm").addEventListener("submit",async event=>{
 
     button.disabled = false;
     button.textContent = "GET MY INSTANT QUOTE";
-
   }
 });
 
-/* WhatsApp: all customer information and the complete quote */
+/* WhatsApp: sends the complete customer information and quote */
 $("whatsappBtn").addEventListener("click",()=>{
 
   if(!fullMessage) return;
@@ -974,10 +926,9 @@ $("whatsappBtn").addEventListener("click",()=>{
     "?text=" + encodeURIComponent(fullMessage);
 
   window.open(url,"_blank","noopener");
-
 });
 
-/* EmailJS: complete customer information and quote */
+/* EmailJS: sends the complete customer information and quote */
 $("emailBtn").addEventListener("click",async()=>{
 
   if(!fullMessage) return;
@@ -1011,15 +962,15 @@ $("emailBtn").addEventListener("click",async()=>{
 
     button.disabled = false;
     button.textContent = "Send Quote by Email";
-
   }
 });
 
-/* Initialise Google Maps and EmailJS */
+/* Initialise EmailJS */
 if(window.emailjs){
   emailjs.init(EMAILJS_PUBLIC_KEY);
 }
 
+/* Initialise Google Places */
 if(window.google && google.maps && google.maps.places){
 
   setupAddress(
@@ -1040,7 +991,6 @@ if(window.google && google.maps && google.maps.places){
 }else{
   alert("Google Maps could not load. Please check your API key and enabled APIs.");
 }
-
 </script>
 </body>
 </html>
