@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#102e59">
 <title>Fast Any Moves Ltd – Instant Moving Quote</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root{--blue:#1254b8;--navy:#102e59;--border:#dce5f0;--green:#25d366;--text:#24344b}
 *{box-sizing:border-box}
@@ -37,36 +38,58 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .result{display:none;margin-top:22px;padding:20px;background:#f0f6ff;border:1px solid #d6e5fb;border-radius:12px;white-space:pre-wrap;line-height:1.75;font-size:14px}
 #bookingButtons{display:none}
 .terms-panel{margin-top:22px;padding:16px;border:1px solid var(--border);border-radius:11px;background:#fbfcff}
-.terms-link{display:inline-block;margin-top:5px;color:var(--blue);font-size:14px;font-weight:700;text-decoration:underline}
 .terms-description{font-size:12px;color:#64748b;line-height:1.7;margin:8px 0}
-.accept{display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:1.6;margin-top:15px}
-.accept input{width:18px;height:18px;flex-shrink:0;margin-top:2px}
-.accept span{font-weight:500}
+.terms-open{display:inline-block;margin-top:8px;padding:12px 16px;background:#e4efff;color:var(--blue);border-radius:8px;font-weight:700;text-decoration:none;font-size:13px}
+.terms-status{font-size:12px;margin-top:10px;color:#168044;display:none}
 .footer{padding:18px;text-align:center;color:#77869a;font-size:11px;border-top:1px solid #edf1f6}
+
+/* Terms window */
+.terms-modal{display:none;position:fixed;inset:0;z-index:99999;background:rgba(7,22,45,.78);padding:12px;align-items:center;justify-content:center}
+.terms-modal.open{display:flex}
+.terms-dialog{background:white;width:100%;max-width:760px;max-height:94vh;border-radius:15px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 15px 50px rgba(0,0,0,.3)}
+.terms-header{background:linear-gradient(120deg,#102e59,#1254b8);color:white;padding:17px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.terms-header h2{font-size:17px;margin:0}
+.terms-close{background:transparent;color:white;font-size:25px;padding:2px 8px}
+.terms-content{padding:20px;overflow-y:auto;line-height:1.65;font-size:13px}
+.terms-content h3{color:#102e59;font-size:15px;margin:22px 0 6px}
+.terms-content h2{color:#102e59;font-size:18px}
+.terms-content p{margin:6px 0 12px}
+.terms-footer{padding:14px 18px;border-top:1px solid #e5eaf1;background:#fbfcff}
+.agree-button{width:100%;background:#168044;color:white;padding:16px}
+.terms-footer p{font-size:11px;text-align:center;color:#64748b;margin:8px 0 0}
 @media(max-width:600px){
 .container{margin:0;border-radius:13px}
 .content{padding:18px 14px}
 .hero h1{font-size:23px}
 .postcode-row{grid-template-columns:1fr}
 .find-btn{width:100%}
+.terms-modal{padding:6px}
+.terms-dialog{max-height:97vh}
+.terms-content{padding:15px;font-size:12px}
 }
 </style>
 </head>
+
 <body>
 <div class="container">
 <header class="hero">
 <h1>FAST ANY MOVES LTD</h1>
 <p>Professional Man & Van Removals | Instant Moving Quote</p>
 </header>
+
 <main class="content">
 <form id="quoteForm" novalidate>
+
 <h2 class="section">1. Customer Details</h2>
 <label for="name">Full Name *</label>
 <input id="name" type="text" autocomplete="name" required>
+
 <label for="email">Email Address *</label>
 <input id="email" type="email" autocomplete="email" required>
+
 <label for="phone">Phone Number *</label>
 <input id="phone" type="tel" autocomplete="tel" required>
+
 <label for="moveDate">Moving Date & Time *</label>
 <input id="moveDate" type="datetime-local" required>
 <div id="dateError" class="error-text">Please select a future date and time.</div>
@@ -80,6 +103,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <option value="large">Large Van</option>
 <option value="luton">Luton Van</option>
 </select>
+
 <label for="help">Help Required *</label>
 <select id="help" required>
 <option value="">Select team</option>
@@ -97,9 +121,11 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <button type="button" class="find-btn" id="findCollection">Verify postcode</button>
 </div>
 <div id="collectionStatus" class="status">Enter your postcode and verify it.</div>
+
 <label for="collection">Full Collection Address *</label>
 <input id="collection" placeholder="House number, street, town and county" autocomplete="street-address" required>
 <div class="hint">Enter the complete address manually, for example: 113 B Upminster Road South, Rainham, Essex.</div>
+
 <label for="stairsCollection">Collection Stairs *</label>
 <select id="stairsCollection">
 <option value="0">Ground floor / Lift</option>
@@ -157,24 +183,14 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <h2 class="section">7. Terms & Conditions</h2>
 <div class="terms-panel">
 <p class="terms-description">
-Please read our full Terms & Conditions before submitting your quote request.
-The terms will open in a new tab. When you finish reading, close that tab
-and return to your completed quote form. Your details will remain in the original tab.
+Please read our Terms & Conditions. The full document will open in a window here, without leaving your quote form. You must accept the terms before requesting your quote.
 </p>
-<a class="terms-link"
-href="https://fastanymoves.co.uk/terms-and-conditions"
-target="_blank"
-rel="noopener noreferrer">
-READ FULL TERMS & CONDITIONS
-</a>
-<label class="accept">
-<input type="checkbox" id="termsAccepted" required>
-<span>I confirm that I have read and agree to the Fast Any Moves Ltd Terms & Conditions. *</span>
-</label>
-<div id="termsError" class="error-text">
-Please read and accept the Terms & Conditions before continuing.
+<button type="button" class="terms-open" id="openTerms">READ TERMS & CONDITIONS</button>
+<div id="termsStatus" class="terms-status">You have accepted the Terms & Conditions.</div>
+<div id="termsError" class="error-text">Please read and accept the Terms & Conditions before continuing.</div>
+<input type="hidden" id="termsAccepted" value="no">
 </div>
-</div>
+
 <button type="submit" id="quoteBtn">GET MY INSTANT QUOTE</button>
 </form>
 
@@ -184,52 +200,160 @@ Please read and accept the Terms & Conditions before continuing.
 <button type="button" id="emailBtn">Send Quote by Email</button>
 </div>
 </main>
+
 <footer class="footer">
 Fast Any Moves Ltd | Company No. 16765370<br>
 info@fastanymoves.co.uk | 07846 769519
 </footer>
 </div>
 
+<!-- Terms and Conditions window inside the form -->
+<div class="terms-modal" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+<div class="terms-dialog">
+<div class="terms-header">
+<h2 id="termsTitle">FAST ANY MOVES LTD – TERMS & CONDITIONS</h2>
+<button type="button" class="terms-close" id="closeTerms" aria-label="Close terms">&times;</button>
+</div>
+
+<div class="terms-content" id="termsContent">
+<h2>Terms & Conditions</h2>
+<p><strong>Fast Any Moves Ltd</strong><br>
+Company number: 16765370<br>
+Website: https://fastanymoves.co.uk<br>
+Email: info@fastanymoves.co.uk<br>
+Telephone: 07846 769519</p>
+
+<h3>1. Definitions</h3>
+<p>“Company”, “we”, “us” or “our” means Fast Any Moves Ltd. “Customer”, “you” or “your” means the person or business booking our services.</p>
+
+<h3>2. Quotations and Estimates</h3>
+<p>All quotations are based on the information provided by the customer, including addresses, inventory, access conditions and requested services. If this information changes, the quotation may need to be revised. Any revised price will be explained before additional work is undertaken wherever reasonably possible.</p>
+
+<h3>3. Booking Confirmation</h3>
+<p>A booking is confirmed when we have accepted the booking details and any required deposit has been received. A quotation alone does not guarantee availability.</p>
+
+<h3>4. Deposits and Payments</h3>
+<p>A standard deposit is normally £50 for local or smaller moves. A different deposit may be agreed for larger or long-distance moves. The deposit is deducted from the agreed total price; it is not an additional charge. The remaining balance is payable on completion unless otherwise agreed in writing.</p>
+
+<h3>5. Customer Cancellations</h3>
+<p>If you cancel more than 24 hours before the scheduled move, your deposit will normally be refunded in full. For cancellations within 24 hours, reasonable and proportionate cancellation charges may apply to cover losses or costs directly incurred by the Company. For last-minute bookings made less than 24 hours before the move, reasonable and proportionate charges may apply if the booking is subsequently cancelled. We will take reasonable steps to minimise losses and will not recover the same loss twice. Your statutory consumer rights are not affected.</p>
+
+<h3>6. Changes and Rescheduling</h3>
+<p>Changes to the moving date, time, addresses, inventory or services are subject to availability and may affect the quotation. Deposits may be transferred to an alternative date agreed by the Company.</p>
+
+<h3>7. Minimum Booking and Working Time</h3>
+<p>The minimum booking is normally two hours. If the work is completed earlier, the minimum charge still applies. Additional time is charged in 30-minute increments at the agreed hourly rate. Working time normally starts when the team arrives at the collection address and ends when unloading at the delivery address is completed.</p>
+
+<h3>8. Additional Charges</h3>
+<p>Additional charges may apply for extra items, additional stops, waiting time, extra labour, stairs, difficult access, parking fees and applicable road charges. Where reasonably possible, additional work and charges will be explained and agreed with the customer before proceeding.</p>
+
+<h3>9. Customer Responsibilities</h3>
+<p>The customer must provide accurate addresses, postcodes, inventory details and information about access, parking, stairs and restrictions. The customer is responsible for arranging suitable parking permissions and ensuring that items are ready for collection unless packing has been included in the booking.</p>
+
+<h3>10. Packing and Preparation</h3>
+<p>Unless packing services have been booked, the customer is responsible for packing and securing their belongings safely. Fragile items should be properly protected and clearly labelled.</p>
+
+<h3>11. Furniture Dismantling and Assembly</h3>
+<p>Dismantling or reassembly is only included where agreed in the quotation. We cannot guarantee the condition or successful reassembly of furniture that is already damaged, defective, poorly constructed or unsuitable for dismantling.</p>
+
+<h3>12. Access, Parking and Property Conditions</h3>
+<p>The customer must ensure suitable access to the property and inform us of narrow entrances, restricted access, parking restrictions, lifts or other relevant conditions. We are not responsible for delays caused by inaccurate access information or circumstances outside our reasonable control.</p>
+
+<h3>13. Fragile, Valuable and Excluded Items</h3>
+<p>The customer must inform us in advance about fragile, unusually valuable, delicate or bulky items. Unless expressly agreed in writing, we may refuse to transport hazardous materials, illegal goods, cash, jewellery, important documents, live animals or other unsuitable items.</p>
+
+<h3>14. Insurance</h3>
+<p>Where applicable and in force, our services may be supported by Goods in Transit, Public Liability and commercial motor insurance, subject to the relevant policy terms, conditions, exclusions, limits and excesses. Insurance cover is not unlimited and does not automatically guarantee payment of every claim.</p>
+
+<h3>15. Damage, Loss and Claims</h3>
+<p>We will exercise reasonable care and skill when providing our services. If you discover damage or loss, please notify us as soon as reasonably possible and provide photographs, a description of the item, evidence of ownership and value, and details of the circumstances. Please retain damaged items and packaging where possible and take reasonable steps to prevent further damage. We will investigate any complaint or claim fairly. A claim or reported damage does not automatically mean that liability has been accepted. Any insurance claim is subject to the actual policy terms. Nothing in these terms excludes or limits liability where doing so would be unlawful, including rights under the Consumer Rights Act 2015.</p>
+
+<h3>16. Subcontractors</h3>
+<p>We may use suitably selected subcontractors to carry out some or all of the services. Where Fast Any Moves Ltd contracts with the customer, the Company remains responsible for its contractual obligations, subject to applicable law.</p>
+
+<h3>17. Delays and Unforeseen Circumstances</h3>
+<p>We will make reasonable efforts to provide services at the agreed time. We are not responsible for delays caused by traffic, accidents, severe weather, road closures, breakdowns or other circumstances beyond our reasonable control. We will keep the customer informed where reasonably possible.</p>
+
+<h3>18. Cancellation by the Company</h3>
+<p>If we need to cancel or reschedule a booking, we will inform the customer as soon as reasonably possible. Any deposit paid for a service that we cannot provide will normally be refunded, unless an alternative arrangement is agreed.</p>
+
+<h3>19. Complaints</h3>
+<p>Please contact us using the details below if you are unhappy with our service. We will acknowledge and investigate complaints fairly and aim to resolve them as quickly as reasonably possible.</p>
+
+<h3>20. Privacy and Data Protection</h3>
+<p>We use customer information to provide quotations, manage bookings, deliver services and communicate with customers. Personal information will be handled in accordance with applicable UK data protection law and our Privacy Policy.</p>
+
+<h3>21. Governing Law and Consumer Rights</h3>
+<p>These terms are governed by the laws of England and Wales. Nothing in these terms affects your statutory rights as a consumer.</p>
+
+<h3>22. Acceptance of Terms</h3>
+<p>By confirming a booking, paying a deposit or accepting our quotation, you acknowledge that you have had the opportunity to read these Terms & Conditions and agree to them, subject to your statutory rights.</p>
+
+<p><strong>Fast Any Moves Ltd</strong><br>
+Email: info@fastanymoves.co.uk<br>
+Telephone: 07846 769519<br>
+Website: https://fastanymoves.co.uk</p>
+</div>
+
+<div class="terms-footer">
+<button type="button" class="agree-button" id="agreeTerms">I HAVE READ AND AGREE</button>
+<p>By selecting this button, you confirm your acceptance of these Terms & Conditions.</p>
+</div>
+</div>
+</div>
+
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDex0iuSIdBsP21VWQJxws0dlpUj9heWac"></script>
 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
 <script>
 "use strict";
+
 const EMAILJS_PUBLIC_KEY="UTKviVTwg9BJjYixe";
 const EMAILJS_SERVICE_ID="service_1e9jyk9";
 const EMAILJS_TEMPLATE_ID="template_0tbv6y9";
 const COMPANY_EMAIL="info@fastanymoves.co.uk";
 const WHATSAPP_NUMBER="447846769519";
 const TERMS_URL="https://fastanymoves.co.uk/terms-and-conditions";
+const TERMS_VERSION="Fast Any Moves Ltd Terms & Conditions – version 1";
+
 const $=id=>document.getElementById(id);
+
 const rates={
   small:[45,50,70,90],
   medium:[45,50,70,90],
   large:[55,60,80,100],
   luton:[65,70,90,110]
 };
+
 const verified={collection:"",via:"",delivery:""};
 let fullMessage="";
+let termsAcceptedAt="";
 
 function normalisePostcode(value){
   return (value||"").toUpperCase().replace(/\s+/g,"").trim();
 }
+
 function setStatus(id,message,type){
   $(id).textContent=message;
   $(id).className="status"+(type?" "+type:"");
 }
+
 function setInvalid(id,value){
   $(id).classList.toggle("invalid",!!value);
 }
+
 function selectedText(id){
   const el=$(id);
   return el.options[el.selectedIndex].text;
 }
+
 function formatDateUK(value){
   return new Date(value).toLocaleString("en-GB",{
     day:"2-digit",month:"2-digit",year:"numeric",
     hour:"2-digit",minute:"2-digit"
   });
 }
+
 function setMinimumDate(){
   const now=new Date();
   now.setMinutes(now.getMinutes()-now.getTimezoneOffset());
@@ -237,23 +361,69 @@ function setMinimumDate(){
 }
 setMinimumDate();
 
+/* Terms window and acceptance */
+function openTerms(){
+  $("termsModal").classList.add("open");
+  document.body.style.overflow="hidden";
+  $("termsContent").scrollTop=0;
+}
+
+function closeTerms(){
+  $("termsModal").classList.remove("open");
+  document.body.style.overflow="";
+}
+
+$("openTerms").addEventListener("click",openTerms);
+$("closeTerms").addEventListener("click",closeTerms);
+
+$("agreeTerms").addEventListener("click",()=>{
+  termsAcceptedAt=new Date().toISOString();
+  $("termsAccepted").value="yes";
+  $("termsStatus").style.display="block";
+  $("termsError").style.display="none";
+  closeTerms();
+});
+
+$("termsModal").addEventListener("click",event=>{
+  if(event.target===$("termsModal")) closeTerms();
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"&&$("termsModal").classList.contains("open")){
+    closeTerms();
+  }
+});
+
 async function verifyPostcode(key,postcodeId,statusId,buttonId){
   const postcode=$(postcodeId).value.trim();
   const button=$(buttonId);
   verified[key]="";
+
   if(!postcode){
     setStatus(statusId,"Please enter a postcode first.","error");
     return;
   }
+
   button.disabled=true;
   button.textContent="Checking...";
+
   try{
-    const response=await fetch("https://api.postcodes.io/postcodes/"+encodeURIComponent(postcode));
+    const response=await fetch(
+      "https://api.postcodes.io/postcodes/"+encodeURIComponent(postcode)
+    );
     if(!response.ok) throw new Error("Postcode verification service is unavailable.");
+
     const data=await response.json();
-    if(data.status!==200||!data.result) throw new Error("Postcode not found. Please check it.");
+    if(data.status!==200||!data.result){
+      throw new Error("Postcode not found. Please check it.");
+    }
+
     verified[key]=normalisePostcode(data.result.postcode);
-    setStatus(statusId,"Postcode verified: "+data.result.postcode+". Please enter the complete address.","success");
+    setStatus(
+      statusId,
+      "Postcode verified: "+data.result.postcode+". Please enter the complete address.",
+      "success"
+    );
   }catch(error){
     setStatus(statusId,error.message||"Unable to verify postcode.","error");
   }finally{
@@ -261,25 +431,33 @@ async function verifyPostcode(key,postcodeId,statusId,buttonId){
     button.textContent="Verify postcode";
   }
 }
+
 function setupPostcodeVerification(){
   const settings=[
     ["collection","collectionPostcode","collectionStatus","findCollection"],
     ["via","viaPostcode","viaStatus","findVia"],
     ["delivery","deliveryPostcode","deliveryStatus","findDelivery"]
   ];
+
   settings.forEach(([key,postcodeId,statusId,buttonId])=>{
-    $(buttonId).addEventListener("click",()=>verifyPostcode(key,postcodeId,statusId,buttonId));
+    $(buttonId).addEventListener("click",()=>{
+      verifyPostcode(key,postcodeId,statusId,buttonId);
+    });
     $(postcodeId).addEventListener("input",()=>{
       verified[key]="";
       setStatus(statusId,"Postcode changed. Please verify it again.","");
     });
   });
 }
+
 function validateAddress(key,postcodeId,addressId,statusId,optional){
   const postcode=$(postcodeId).value.trim();
   const address=$(addressId).value.trim();
+
   if(optional&&!postcode&&!address) return true;
+
   let valid=true;
+
   if(!postcode||!address){
     setStatus(statusId,"Enter both the postcode and the complete address.","error");
     valid=false;
@@ -290,58 +468,72 @@ function validateAddress(key,postcodeId,addressId,statusId,optional){
     setStatus(statusId,"The postcode has changed. Verify it again.","error");
     valid=false;
   }
+
   setInvalid(postcodeId,!valid&&!postcode);
   setInvalid(addressId,!valid&&!address);
   return valid;
 }
+
 function validateDate(){
   if(!$("moveDate").value) return false;
   const date=new Date($("moveDate").value);
   return !isNaN(date.getTime())&&date>new Date();
 }
+
 function validateForm(){
   let firstError=null;
+
   document.querySelectorAll(".invalid").forEach(el=>el.classList.remove("invalid"));
   $("dateError").style.display="none";
   $("termsError").style.display="none";
+
   ["name","email","phone","moveDate","van","help"].forEach(id=>{
     const el=$(id);
     let valid=!!el.value.trim();
     if(id==="email"&&valid) valid=el.checkValidity();
     if(id==="moveDate") valid=validateDate();
+
     if(!valid){
       setInvalid(id,true);
       if(!firstError) firstError=el;
     }
   });
+
   if(!validateDate()){
     $("dateError").style.display="block";
     setInvalid("moveDate",true);
     if(!firstError) firstError=$("moveDate");
   }
+
   const c=validateAddress("collection","collectionPostcode","collection","collectionStatus",false);
   const d=validateAddress("delivery","deliveryPostcode","delivery","deliveryStatus",false);
   const v=validateAddress("via","viaPostcode","via","viaStatus",true);
+
   if(!c&&!firstError) firstError=$("collectionPostcode");
   if(!d&&!firstError) firstError=$("deliveryPostcode");
   if(!v&&!firstError) firstError=$("viaPostcode");
-  if(!$("termsAccepted").checked){
+
+  if($("termsAccepted").value!=="yes"){
     $("termsError").style.display="block";
-    if(!firstError) firstError=$("termsAccepted");
+    if(!firstError) firstError=$("openTerms");
   }
+
   if(firstError){
     firstError.scrollIntoView({behavior:"smooth",block:"center"});
-    if(firstError.type!=="checkbox") firstError.focus({preventScroll:true});
+    if(firstError.focus) firstError.focus({preventScroll:true});
     return false;
   }
   return true;
 }
+
 function fullAddress(addressId,postcodeId){
   return $(addressId).value.trim()+", "+$(postcodeId).value.trim()+", UK";
 }
+
 function routeLeg(origin,destination){
   return new Promise((resolve,reject)=>{
     const service=new google.maps.DistanceMatrixService();
+
     service.getDistanceMatrix({
       origins:[origin],
       destinations:[destination],
@@ -352,31 +544,44 @@ function routeLeg(origin,destination){
         reject(new Error("Google Maps route error: "+status));
         return;
       }
+
       const element=response.rows?.[0]?.elements?.[0];
       if(!element||element.status!=="OK"){
         reject(new Error("Google Maps could not find a route. Please check the full addresses and postcodes."));
         return;
       }
-      resolve({distance:element.distance.value,duration:element.duration.value});
+
+      resolve({
+        distance:element.distance.value,
+        duration:element.duration.value
+      });
     });
   });
 }
+
 async function calculateRoute(){
   const collection=fullAddress("collection","collectionPostcode");
   const delivery=fullAddress("delivery","deliveryPostcode");
   const hasVia=$("viaPostcode").value.trim()&&$("via").value.trim();
+
   let legs;
+
   if(hasVia){
     const via=fullAddress("via","viaPostcode");
-    legs=[await routeLeg(collection,via),await routeLeg(via,delivery)];
+    legs=[
+      await routeLeg(collection,via),
+      await routeLeg(via,delivery)
+    ];
   }else{
     legs=[await routeLeg(collection,delivery)];
   }
+
   return legs.reduce((sum,leg)=>({
     distance:sum.distance+leg.distance,
     duration:sum.duration+leg.duration
   }),{distance:0,duration:0});
 }
+
 /* Original postcode-prefix estimate, not a live TfL zone lookup. */
 function congestionCharge(){
   const text=[
@@ -384,26 +589,34 @@ function congestionCharge(){
     $("viaPostcode").value,
     $("deliveryPostcode").value
   ].join(" ").toUpperCase();
+
   return /\b(EC|WC|W1|SW1|SE1)/.test(text)?18:0;
 }
+
 function calculateQuote(route){
   const men=Number($("help").value);
   const rate=rates[$("van").value][men];
+
   const stairsC=Number($("stairsCollection").value);
   const stairsV=$("via").value.trim()?Number($("stairsVia").value):0;
   const stairsD=Number($("stairsDelivery").value);
+
   const stairsTotal=stairsC+stairsV+stairsD;
   const costStairs=men===0?0:stairsTotal*10*men;
   const miles=route.distance/1609.344;
+
   const loadingMinutes=[40,30,20,15][men];
   const stairsMinutes=stairsTotal*10;
   const drivingMinutes=route.duration/60;
   const totalMinutes=drivingMinutes+loadingMinutes+stairsMinutes;
+
   let hours=Math.max(2,Math.ceil(totalMinutes/30)/2);
+
   const labour=hours*rate;
   const mileage=miles*1.5;
   const congestion=congestionCharge();
   const total=labour+mileage+costStairs+congestion;
+
   const quote=
 `FAST ANY MOVES LTD
 INSTANT MOVING QUOTE
@@ -429,12 +642,14 @@ Total estimated time: ${totalMinutes.toFixed(0)} minutes
 Minimum charge: 2 hours.
 Working time rounded up to 30-minute increments.
 Additional time is charged in 30-minute increments.`;
+
   return{
     quote,total,miles,hours,rate,labour,mileage,
     costStairs,congestion,stairsTotal,loadingMinutes,
     stairsMinutes,drivingMinutes,totalMinutes
   };
 }
+
 function buildFullMessage(details){
   return `FAST ANY MOVES LTD
 COMPLETE CUSTOMER QUOTE REQUEST
@@ -471,7 +686,8 @@ ${$("info").value.trim()||"None"}
 
 TERMS & CONDITIONS
 Customer confirmed acceptance: YES
-Terms & Conditions URL: ${TERMS_URL}
+Acceptance date/time: ${termsAcceptedAt}
+Terms version: ${TERMS_VERSION}
 
 --------------------------------
 FULL QUOTE
@@ -494,18 +710,25 @@ TOTAL ESTIMATED PRICE: £${details.total.toFixed(2)}
 
 This is a quote request, not a confirmed booking.`;
 }
+
 $("quoteForm").addEventListener("submit",async event=>{
   event.preventDefault();
+
   if(!validateForm()) return;
+
   const button=$("quoteBtn");
   button.disabled=true;
   button.textContent="Calculating your quote...";
+
   $("result").style.display="none";
   $("bookingButtons").style.display="none";
+
   try{
     const route=await calculateRoute();
     const details=calculateQuote(route);
+
     fullMessage=buildFullMessage(details);
+
     $("result").textContent=details.quote;
     $("result").style.display="block";
     $("bookingButtons").style.display="block";
@@ -518,16 +741,21 @@ $("quoteForm").addEventListener("submit",async event=>{
     button.textContent="GET MY INSTANT QUOTE";
   }
 });
+
 $("whatsappBtn").addEventListener("click",()=>{
   if(!fullMessage) return;
+
   const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(fullMessage);
   window.open(url,"_blank","noopener");
 });
+
 $("emailBtn").addEventListener("click",async()=>{
   if(!fullMessage) return;
+
   const button=$("emailBtn");
   button.disabled=true;
   button.textContent="Sending email...";
+
   try{
     await emailjs.send(
       EMAILJS_SERVICE_ID,
@@ -549,9 +777,11 @@ $("emailBtn").addEventListener("click",async()=>{
     button.textContent="Send Quote by Email";
   }
 });
+
 if(window.emailjs){
   emailjs.init(EMAILJS_PUBLIC_KEY);
 }
+
 if(window.google&&google.maps){
   setupPostcodeVerification();
 }else{
