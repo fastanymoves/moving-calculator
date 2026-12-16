@@ -85,11 +85,12 @@ h1{font-size:24px}
 </select>
 
 <label for="collectionPostcode">Collection Postcode *</label>
-<input type="text" id="collectionPostcode" placeholder="Enter postcode or start typing an address" autocomplete="off" required>
-<p class="hint">Enter your postcode and choose your complete property address from Google's suggestions.</p>
+<input type="text" id="collectionPostcode" placeholder="Enter collection postcode" autocomplete="postal-code" required>
+<p class="hint">Enter the postcode first. Then enter the house number or street in the full address field below and select the correct Google suggestion.</p>
 
 <label for="collection">Full Collection Address *</label>
-<input type="text" id="collection" placeholder="Select a Google suggestion or type the full address manually" autocomplete="street-address" required>
+<input type="text" id="collection" placeholder="Start typing the full address and select a Google suggestion" autocomplete="off" required>
+<div id="collectionError" class="error-text"></div>
 
 <label for="stairsCollection">Collection Stairs *</label>
 <select id="stairsCollection">
@@ -101,10 +102,11 @@ h1{font-size:24px}
 </select>
 
 <label for="viaPostcode">Additional Stop Postcode (optional)</label>
-<input type="text" id="viaPostcode" placeholder="Enter postcode or address and select" autocomplete="off">
+<input type="text" id="viaPostcode" placeholder="Enter additional stop postcode" autocomplete="off">
 
 <label for="via">Full Via Address</label>
-<input type="text" id="via" placeholder="Optional – select a suggestion or type the full address manually" autocomplete="street-address">
+<input type="text" id="via" placeholder="Enter the full address and select a Google suggestion" autocomplete="off">
+<div id="viaError" class="error-text"></div>
 
 <label for="stairsVia">Via Stairs</label>
 <select id="stairsVia">
@@ -116,11 +118,12 @@ h1{font-size:24px}
 </select>
 
 <label for="deliveryPostcode">Delivery Postcode *</label>
-<input type="text" id="deliveryPostcode" placeholder="Enter postcode or start typing an address" autocomplete="off" required>
-<p class="hint">Enter your postcode and choose your complete property address from Google's suggestions.</p>
+<input type="text" id="deliveryPostcode" placeholder="Enter delivery postcode" autocomplete="postal-code" required>
+<p class="hint">Enter the postcode first. Then enter the house number or street in the full address field below and select the correct Google suggestion.</p>
 
 <label for="delivery">Full Delivery Address *</label>
-<input type="text" id="delivery" placeholder="Select a Google suggestion or type the full address manually" autocomplete="street-address" required>
+<input type="text" id="delivery" placeholder="Start typing the full address and select a Google suggestion" autocomplete="off" required>
+<div id="deliveryError" class="error-text"></div>
 
 <label for="stairsDelivery">Delivery Stairs *</label>
 <select id="stairsDelivery">
@@ -218,7 +221,7 @@ if(window.emailjs){
  emailjs.init(EMAIL_PUBLIC_KEY);
 }
 
-/* SET MINIMUM DATE/TIME */
+/* MINIMUM DATE/TIME */
 function setMinimumDate(){
  const now = new Date();
  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
@@ -237,23 +240,47 @@ $("closeTerms").addEventListener("click",()=>{
 });
 
 $("termsDialog").addEventListener("click",e=>{
- if(e.target === $("termsDialog")){
-  $("termsDialog").close();
- }
+ if(e.target === $("termsDialog")) $("termsDialog").close();
 });
 
 /* ADDRESS FIELD CONFIGURATION */
 const addressFields = [
- {postcode:"collectionPostcode",address:"collection",required:true},
- {postcode:"viaPostcode",address:"via",required:false},
- {postcode:"deliveryPostcode",address:"delivery",required:true}
+ {postcode:"collectionPostcode",address:"collection",error:"collectionError",required:true},
+ {postcode:"viaPostcode",address:"via",error:"viaError",required:false},
+ {postcode:"deliveryPostcode",address:"delivery",error:"deliveryError",required:true}
 ];
+
+function normalisePostcode(value){
+ return String(value || "").toUpperCase().replace(/[^A-Z0-9]/g,"");
+}
+
+function showAddressError(field,message){
+ const error = $(field.error);
+ error.textContent = message;
+ error.style.display = "block";
+ $(field.address).classList.add("invalid");
+ $(field.postcode).classList.add("invalid");
+}
+
+function clearAddressError(field){
+ $(field.error).textContent = "";
+ $(field.error).style.display = "none";
+ $(field.address).classList.remove("invalid");
+ $(field.postcode).classList.remove("invalid");
+}
+
+function getPostcodeFromComponents(components){
+ const component = (components || []).find(c =>
+  c.types && c.types.includes("postal_code")
+ );
+ return component ? component.long_name : "";
+}
 
 /*
  IMPORTANT:
- Define the callback BEFORE loading Google Maps.
- Google Maps is loaded dynamically at the bottom of this script.
- This avoids the callback running before the function exists.
+ Autocomplete is now attached to the FULL ADDRESS fields,
+ not the postcode fields.
+ The selected Google address is checked against the postcode.
 */
 
 window.initGooglePlaces = function(){
@@ -266,14 +293,14 @@ window.initGooglePlaces = function(){
  if(googlePlacesReady) return;
  googlePlacesReady = true;
 
- addressFields.forEach(({postcode,address})=>{
+ addressFields.forEach(field=>{
 
-  const search = $(postcode);
-  const full = $(address);
+  const postcodeInput = $(field.postcode);
+  const addressInput = $(field.address);
 
-  const autocomplete = new google.maps.places.Autocomplete(search,{
+  const autocomplete = new google.maps.places.Autocomplete(addressInput,{
    componentRestrictions:{country:"gb"},
-   fields:["formatted_address","address_components","place_id","name"],
+   fields:["formatted_address","address_components","place_id","geometry"],
    types:["address"]
   });
 
@@ -282,58 +309,75 @@ window.initGooglePlaces = function(){
    const place = autocomplete.getPlace();
 
    if(!place || !place.place_id || !place.formatted_address){
-
-    full.classList.add("invalid");
-    search.classList.add("invalid");
-
-    alert("Please select a complete address from the Google suggestions.");
-
+    showAddressError(field,"Please select a complete address from the Google suggestions.");
+    addressInput.dataset.placeId = "";
     return;
    }
 
-   full.value = place.formatted_address;
-   full.dataset.placeId = place.place_id;
-   search.dataset.placeId = place.place_id;
+   const selectedPostcode = getPostcodeFromComponents(place.address_components);
+   const enteredPostcode = postcodeInput.value.trim();
 
-   const postcodeComponent = (place.address_components || [])
-    .find(component => component.types.includes("postal_code"));
-
-   if(postcodeComponent){
-    search.value = postcodeComponent.long_name;
+   if(!selectedPostcode){
+    showAddressError(field,"Google could not identify a postcode for this address. Please choose another suggestion.");
+    addressInput.dataset.placeId = "";
+    return;
    }
 
-   search.classList.remove("invalid");
-   full.classList.remove("invalid");
+   if(enteredPostcode &&
+      normalisePostcode(enteredPostcode) !== normalisePostcode(selectedPostcode)){
 
-   search.dispatchEvent(new Event("change",{bubbles:true}));
-   full.dispatchEvent(new Event("change",{bubbles:true}));
+    showAddressError(
+     field,
+     "The selected address does not match the postcode entered. Please choose an address with postcode " + enteredPostcode + "."
+    );
+
+    addressInput.dataset.placeId = "";
+    return;
+   }
+
+   addressInput.value = place.formatted_address;
+   addressInput.dataset.placeId = place.place_id;
+   addressInput.dataset.verifiedPostcode = selectedPostcode;
+
+   /* Fill postcode automatically if customer left it blank. */
+   if(!enteredPostcode){
+    postcodeInput.value = selectedPostcode;
+   }
+
+   clearAddressError(field);
+   invalidateQuote();
+
   });
 
   /*
-  If the customer changes the postcode after selecting an address,
-  clear the previous full address so an incorrect address is not used.
+  Changing the postcode clears the previously selected address.
+  This prevents an old address being used with a new postcode.
   */
 
-  search.addEventListener("input",()=>{
-   search.dataset.placeId = "";
-   full.dataset.placeId = "";
-   full.value = "";
-   search.classList.remove("invalid");
-   full.classList.remove("invalid");
+  postcodeInput.addEventListener("input",()=>{
+   addressInput.value = "";
+   addressInput.dataset.placeId = "";
+   addressInput.dataset.verifiedPostcode = "";
+   clearAddressError(field);
+   invalidateQuote();
   });
 
   /*
-  Manual address entry is also permitted.
+  Typing manually in the full address field removes the old
+  Google selection. The address will be checked by geocoding
+  before a quote can be calculated.
   */
 
-  full.addEventListener("input",()=>{
-   full.dataset.placeId = "";
-   full.classList.remove("invalid");
+  addressInput.addEventListener("input",()=>{
+   addressInput.dataset.placeId = "";
+   addressInput.dataset.verifiedPostcode = "";
+   clearAddressError(field);
+   invalidateQuote();
   });
 
  });
 
- console.log("Google Places autocomplete initialised for all address fields.");
+ console.log("Google Places autocomplete initialised on full address fields.");
 };
 
 /* LOAD GOOGLE MAPS AFTER CALLBACK IS DEFINED */
@@ -348,18 +392,24 @@ window.initGooglePlaces = function(){
  script.defer = true;
 
  script.onerror = function(){
-  console.error("Google Maps script failed to load. Check API key, billing and Places API access.");
+  console.error("Google Maps failed to load. Check API key, billing and API restrictions.");
  };
 
  document.head.appendChild(script);
 
 })();
 
+/* CLEAR OLD QUOTE WHEN CUSTOMER CHANGES DETAILS */
+function invalidateQuote(){
+ fullMessage = "";
+ $("bookingButtons").style.display = "none";
+ $("result").textContent = "";
+ $("emailStatus").textContent = "";
+}
+
 /* DATE FORMAT */
 function formatDateUK(value){
-
  const date = new Date(value);
-
  return date.toLocaleString("en-GB",{
   day:"2-digit",
   month:"2-digit",
@@ -371,31 +421,106 @@ function formatDateUK(value){
 
 /* EXISTING PRICES PRESERVED */
 function getRate(van,men){
-
  const rates = {
   small:[40,45,60,90],
   medium:[45,55,75,95],
   large:[40,50,70,100],
   luton:[40,50,70,100]
  };
-
  return rates[van][men];
+}
+
+/*
+ VERIFY ADDRESS AGAINST POSTCODE.
+ If Google autocomplete was used, use its selected place ID.
+ If the customer typed manually, geocode the full address and
+ check that its actual postcode matches the supplied postcode.
+*/
+
+function geocodeAddress(address){
+ return new Promise((resolve,reject)=>{
+
+  if(!window.google || !google.maps || !google.maps.Geocoder){
+   reject(new Error("Google Geocoder is unavailable."));
+   return;
+  }
+
+  const geocoder = new google.maps.Geocoder();
+
+  geocoder.geocode({
+   address:address,
+   componentRestrictions:{country:"GB"}
+  },(results,status)=>{
+
+   if(status !== "OK" || !results || !results.length){
+    reject(new Error("Google could not find this address."));
+    return;
+   }
+
+   resolve(results[0]);
+
+  });
+
+ });
+}
+
+async function verifyAddress(field){
+
+ const postcode = $(field.postcode).value.trim();
+ const address = $(field.address).value.trim();
+
+ if(!field.required && !postcode && !address){
+  return null;
+ }
+
+ if(!postcode || !address){
+  throw new Error("Please enter both the postcode and the full address.");
+ }
+
+ let placeId = $(field.address).dataset.placeId || "";
+ let actualPostcode = $(field.address).dataset.verifiedPostcode || "";
+
+ if(!placeId){
+
+  const result = await geocodeAddress(address);
+
+  placeId = result.place_id;
+  actualPostcode = getPostcodeFromComponents(result.address_components);
+
+  if(!placeId || !actualPostcode){
+   throw new Error("Google could not verify the full address and postcode. Please select a Google address suggestion.");
+  }
+
+  $(field.address).dataset.placeId = placeId;
+  $(field.address).dataset.verifiedPostcode = actualPostcode;
+ }
+
+ if(normalisePostcode(postcode) !== normalisePostcode(actualPostcode)){
+
+  showAddressError(
+   field,
+   "Postcode mismatch: the full address belongs to " + actualPostcode + ", not " + postcode + ". Please correct the postcode or address."
+  );
+
+  throw new Error("The postcode does not match the selected full address.");
+ }
+
+ clearAddressError(field);
+
+ return {
+  address:address,
+  postcode:actualPostcode,
+  placeId:placeId
+ };
 }
 
 /* VALIDATION */
 function validateForm(){
 
  const ids = [
-  "name",
-  "email",
-  "phone",
-  "moveDate",
-  "van",
-  "help",
-  "collectionPostcode",
-  "collection",
-  "deliveryPostcode",
-  "delivery"
+  "name","email","phone","moveDate","van","help",
+  "collectionPostcode","collection",
+  "deliveryPostcode","delivery"
  ];
 
  let first = null;
@@ -415,14 +540,10 @@ function validateForm(){
   }
 
   if(id === "moveDate" && valid){
-
    const selected = new Date(el.value).getTime();
-
    valid = Number.isFinite(selected) && selected > Date.now();
 
-   if(!valid){
-    $("dateError").style.display = "block";
-   }
+   if(!valid) $("dateError").style.display = "block";
   }
 
   if(!valid){
@@ -437,58 +558,51 @@ function validateForm(){
   const postcode = $(field.postcode);
   const address = $(field.address);
 
-  if(field.required && !address.value.trim()){
-
+  if(field.required && (!postcode.value.trim() || !address.value.trim())){
+   postcode.classList.add("invalid");
    address.classList.add("invalid");
-
-   if(!first) first = address;
+   if(!first) first = !postcode.value.trim() ? postcode : address;
   }
 
-  if(!field.required && postcode.value.trim() && !address.value.trim()){
-
-   postcode.classList.add("invalid");
-
-   if(!first) first = postcode;
+  if(!field.required && (postcode.value.trim() || address.value.trim())){
+   if(!postcode.value.trim() || !address.value.trim()){
+    postcode.classList.add("invalid");
+    address.classList.add("invalid");
+    if(!first) first = !postcode.value.trim() ? postcode : address;
+   }
   }
 
  }
 
  if(!$("termsAccepted").checked){
-
   $("termsError").style.display = "block";
-
   if(!first) first = $("termsAccepted");
  }
 
  if(first){
-
   const y = first.getBoundingClientRect().top + window.pageYOffset - 110;
-
   window.scrollTo({top:y,behavior:"smooth"});
-
   setTimeout(()=>first.focus(),350);
-
   return false;
  }
 
  return true;
 }
 
-/* GOOGLE ROUTE CALCULATION */
-function getRoute(origin,destination){
+/* GOOGLE ROUTE CALCULATION USING VERIFIED PLACE IDS */
+function getRoute(originPlaceId,destinationPlaceId){
 
  return new Promise((resolve,reject)=>{
 
   if(!window.google || !google.maps || !google.maps.DistanceMatrixService){
-
-   reject(new Error("Google Maps route service unavailable"));
+   reject(new Error("Google Maps route service unavailable."));
    return;
   }
 
   new google.maps.DistanceMatrixService().getDistanceMatrix({
 
-   origins:[origin + ", United Kingdom"],
-   destinations:[destination + ", United Kingdom"],
+   origins:[{placeId:originPlaceId}],
+   destinations:[{placeId:destinationPlaceId}],
    travelMode:google.maps.TravelMode.DRIVING,
    unitSystem:google.maps.UnitSystem.IMPERIAL
 
@@ -497,8 +611,7 @@ function getRoute(origin,destination){
    const element = response?.rows?.[0]?.elements?.[0];
 
    if(status !== "OK" || !element || element.status !== "OK"){
-
-    reject(new Error("Route could not be calculated"));
+    reject(new Error("Google could not calculate the route between the verified addresses."));
     return;
    }
 
@@ -600,35 +713,43 @@ $("quoteForm").addEventListener("submit",async event=>{
 
  event.preventDefault();
 
+ invalidateQuote();
+
  if(!validateForm()) return;
 
  const button = $("quoteBtn");
-
  button.disabled = true;
- button.textContent = "Calculating your quote...";
+ button.textContent = "Verifying addresses...";
 
  try{
 
-  const collection = $("collection").value.trim();
-  const via = $("via").value.trim();
-  const delivery = $("delivery").value.trim();
+  /*
+  Verify every address before calculating any route.
+  The postcode must match the actual postcode returned by Google.
+  */
+
+  const verifiedCollection = await verifyAddress(addressFields[0]);
+  const verifiedVia = await verifyAddress(addressFields[1]);
+  const verifiedDelivery = await verifyAddress(addressFields[2]);
+
+  button.textContent = "Calculating your route...";
 
   const routeTimeout = new Promise((_,reject)=>{
-   setTimeout(()=>reject(new Error("Route request timed out")),20000);
+   setTimeout(()=>reject(new Error("Route request timed out. Please try again.")),25000);
   });
 
   const routeWork = (async()=>{
 
    const legs = [];
 
-   if(via){
+   if(verifiedVia){
 
-    legs.push(await getRoute(collection,via));
-    legs.push(await getRoute(via,delivery));
+    legs.push(await getRoute(verifiedCollection.placeId,verifiedVia.placeId));
+    legs.push(await getRoute(verifiedVia.placeId,verifiedDelivery.placeId));
 
    }else{
 
-    legs.push(await getRoute(collection,delivery));
+    legs.push(await getRoute(verifiedCollection.placeId,verifiedDelivery.placeId));
 
    }
 
@@ -665,7 +786,11 @@ $("quoteForm").addEventListener("submit",async event=>{
   const costHours = hours * rate;
   const costMiles = miles * 1.5;
 
-  const addresses = (collection + " " + via + " " + delivery).toUpperCase();
+  const addresses = (
+   verifiedCollection.address + " " +
+   (verifiedVia ? verifiedVia.address : "") + " " +
+   verifiedDelivery.address
+  ).toUpperCase();
 
   const congestion = /(EC|WC|W1|SW1|SE1)/.test(addresses) ? 18 : 0;
 
@@ -699,18 +824,18 @@ $("quoteForm").addEventListener("submit",async event=>{
    helpName,
    rate,
 
-   collectionPostcode:$("collectionPostcode").value.trim(),
-   collection,
+   collectionPostcode:verifiedCollection.postcode,
+   collection:verifiedCollection.address,
 
    collectionStairs:$("stairsCollection").selectedOptions[0].text,
 
-   viaPostcode:$("viaPostcode").value.trim() || "Not supplied",
-   via:via || "No additional stop",
+   viaPostcode:verifiedVia ? verifiedVia.postcode : "Not supplied",
+   via:verifiedVia ? verifiedVia.address : "No additional stop",
 
    viaStairs:$("stairsVia").selectedOptions[0].text,
 
-   deliveryPostcode:$("deliveryPostcode").value.trim(),
-   delivery,
+   deliveryPostcode:verifiedDelivery.postcode,
+   delivery:verifiedDelivery.address,
 
    deliveryStairs:$("stairsDelivery").selectedOptions[0].text,
 
@@ -741,13 +866,14 @@ Distance: ${miles.toFixed(2)} × £1.50 = £${costMiles.toFixed(2)}
 Stairs: £${costStairs.toFixed(2)}
 Congestion estimate: £${congestion.toFixed(2)}
 
+Addresses and postcodes have been checked against Google Maps.
+
 This is an estimate based on the information provided, not a confirmed booking.
 Minimum booking: 2 hours. Additional time is charged in 30-minute increments.`;
 
   fullMessage = createFullMessage(data);
 
   $("result").textContent = quote;
-
   $("bookingButtons").style.display = "block";
   $("emailStatus").textContent = "";
 
@@ -760,8 +886,12 @@ Minimum booking: 2 hours. Additional time is charged in 30-minute increments.`;
 
   console.error(error);
 
+  $("bookingButtons").style.display = "none";
+  fullMessage = "";
+
   alert(
-   "We could not calculate the route. Check that the full collection and delivery addresses are correct, then try again. If the problem continues, Google Maps API settings or billing may need checking."
+   error.message ||
+   "We could not verify the addresses or calculate the route. Please check the postcodes and full addresses."
   );
 
  }finally{
@@ -795,20 +925,6 @@ async function sendBusinessEmail(){
    quote_breakdown:fullMessage
   }
  );
-
-/*
- IMPORTANT:
- In your EmailJS template, set the recipient to:
- info@fastanymoves.co.uk
-
- The email body must contain:
- {{quote_breakdown}}
-
- The customer email can be used as Reply-To:
- {{email}}
-
- The full customer information is included in quote_breakdown.
-*/
 }
 
 /* EMAIL BUTTON */
@@ -819,7 +935,6 @@ $("emailBtn").addEventListener("click",async()=>{
  emailBusy = true;
 
  const button = $("emailBtn");
-
  button.disabled = true;
  button.textContent = "Sending email...";
 
@@ -866,6 +981,11 @@ $("whatsappBtn").addEventListener("click",()=>{
 
  window.open(whatsappURL,"_blank");
 
+});
+
+/* Any form change invalidates the previous quote */
+$("quoteForm").addEventListener("change",()=>{
+ invalidateQuote();
 });
 
 </script>
