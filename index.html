@@ -314,7 +314,7 @@ const EMAILJS_TEMPLATE_ID="template_0tbv6y9";
 const COMPANY_EMAIL="info@fastanymoves.co.uk";
 const WHATSAPP_NUMBER="447846769519";
 const TERMS_URL="https://fastanymoves.co.uk/terms-and-conditions";
-const TERMS_VERSION="Fast Any Moves Ltd Terms & Conditions – version 1";
+const TERMS_VERSION="Fast Any Moves Ltd Terms & Conditions – 22 sections – version 1";
 
 const $=id=>document.getElementById(id);
 
@@ -327,7 +327,7 @@ const rates={
 
 const verified={collection:"",via:"",delivery:""};
 let fullMessage="";
-let termsAcceptedAt="";
+let termsAcceptedAt=null;
 
 function normalisePostcode(value){
   return (value||"").toUpperCase().replace(/\s+/g,"").trim();
@@ -347,11 +347,22 @@ function selectedText(id){
   return el.options[el.selectedIndex].text;
 }
 
-function formatDateUK(value){
-  return new Date(value).toLocaleString("en-GB",{
-    day:"2-digit",month:"2-digit",year:"numeric",
-    hour:"2-digit",minute:"2-digit"
-  });
+/* Consistent UK date and time formatting */
+function formatDateUK(value,includeSeconds=false){
+  const date=value instanceof Date ? value : new Date(value);
+
+  if(isNaN(date.getTime())) return "Invalid date";
+
+  return new Intl.DateTimeFormat("en-GB",{
+    timeZone:"Europe/London",
+    day:"2-digit",
+    month:"long",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit",
+    ...(includeSeconds ? {second:"2-digit"} : {}),
+    hourCycle:"h23"
+  }).format(date).replace(" at ",", ");
 }
 
 function setMinimumDate(){
@@ -377,10 +388,15 @@ $("openTerms").addEventListener("click",openTerms);
 $("closeTerms").addEventListener("click",closeTerms);
 
 $("agreeTerms").addEventListener("click",()=>{
-  termsAcceptedAt=new Date().toISOString();
+  termsAcceptedAt=new Date();
+
   $("termsAccepted").value="yes";
+  $("termsStatus").textContent=
+    "You accepted the Terms & Conditions on "+
+    formatDateUK(termsAcceptedAt,true)+".";
   $("termsStatus").style.display="block";
   $("termsError").style.display="none";
+
   closeTerms();
 });
 
@@ -513,7 +529,7 @@ function validateForm(){
   if(!d&&!firstError) firstError=$("deliveryPostcode");
   if(!v&&!firstError) firstError=$("viaPostcode");
 
-  if($("termsAccepted").value!=="yes"){
+  if($("termsAccepted").value!=="yes"||!termsAcceptedAt){
     $("termsError").style.display="block";
     if(!firstError) firstError=$("openTerms");
   }
@@ -667,17 +683,17 @@ Van: ${selectedText("van")}
 Help: ${selectedText("help")}
 
 COLLECTION
-Postcode: ${$("collectionPostcode").value.trim()}
+Postcode: ${normalisePostcode($("collectionPostcode").value)}
 Full address: ${$("collection").value.trim()}
 Stairs: ${selectedText("stairsCollection")}
 
 VIA
-Postcode: ${$("viaPostcode").value.trim()||"Not applicable"}
+Postcode: ${$("viaPostcode").value.trim()?normalisePostcode($("viaPostcode").value):"Not applicable"}
 Full address: ${$("via").value.trim()||"Not applicable"}
 Stairs: ${$("via").value.trim()?selectedText("stairsVia"):"Not applicable"}
 
 DELIVERY
-Postcode: ${$("deliveryPostcode").value.trim()}
+Postcode: ${normalisePostcode($("deliveryPostcode").value)}
 Full address: ${$("delivery").value.trim()}
 Stairs: ${selectedText("stairsDelivery")}
 
@@ -686,8 +702,10 @@ ${$("info").value.trim()||"None"}
 
 TERMS & CONDITIONS
 Customer confirmed acceptance: YES
-Acceptance date/time: ${termsAcceptedAt}
+Acceptance date/time (UK): ${formatDateUK(termsAcceptedAt,true)}
 Terms version: ${TERMS_VERSION}
+Terms document: 22 sections
+Acceptance recorded: YES
 
 --------------------------------
 FULL QUOTE
