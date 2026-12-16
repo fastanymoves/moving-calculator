@@ -31,7 +31,7 @@ button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:6px;font-w
 #bookingButtons{display:none}
 .pac-container{z-index:100000!important;font-family:Poppins,sans-serif}
 .pac-item{padding:8px;font-size:13px}
-dialog{width:min(720px,calc(100% - 24px));max-height:85vh;border:0;border-radius:12px;padding:22px;box-shadow:0 10px 40px #0004}
+dialog{width:min(720px,calc(100% - 24px));max-height:85vh;overflow-y:auto;overscroll-behavior:contain;border:0;border-radius:12px;padding:22px;box-shadow:0 10px 40px #0004}
 dialog::backdrop{background:#0008}
 dialog h3{color:#0B4DBA}
 .dialog-close{background:#edf2f8}
@@ -135,6 +135,7 @@ dialog h3{color:#0B4DBA}
 </form>
 
 <div id="result" class="result" aria-live="polite"></div>
+
 <div id="bookingButtons">
 <button type="button" id="whatsappBtn">Request Booking via WhatsApp</button>
 <button type="button" id="emailBtn">Email Quote Details</button>
@@ -164,16 +165,16 @@ Packing, packing materials, dismantling, reassembly, disposal, storage and speci
 Please contact us as soon as possible to cancel or reschedule. Where statutory consumer cancellation rights apply, these are not affected by these terms. Any deposit, refund or charge will be assessed according to the agreement, applicable law and any reasonable costs or losses incurred. A deposit is not automatically non-refundable merely because it has been paid.</p>
 
 <p><strong>7. Damage, loss and complaints</strong><br>
-Please report any concern as soon as reasonably practicable to <a href="mailto:office@fastanymoves.co.uk">office@fastanymoves.co.uk</a>, with the moving date, item details and photographs where available. Claims are assessed on the evidence, agreed service, applicable law and relevant insurance terms. Nothing in these terms removes statutory consumer rights or excludes liability that cannot legally be excluded.</p>
+Please report any concern as soon as reasonably practicable to <a href="mailto:info@fastanymoves.co.uk">info@fastanymoves.co.uk</a>, with the moving date, item details and photographs where available. Claims are assessed on the evidence, agreed service, applicable law and relevant insurance terms. Nothing in these terms removes statutory consumer rights or excludes liability that cannot legally be excluded.</p>
 
 <p><strong>8. Insurance</strong><br>
 Any insurance response depends on the policy in force, its wording, limits, excesses, conditions and exclusions. This information does not guarantee that a particular item or incident is insured. Please contact us before booking if you require policy details.</p>
 
 <p><strong>9. Privacy</strong><br>
-We use the information you provide to calculate and respond to your quote, communicate with you and arrange requested services. Address information may be processed by Google Maps services; quote emails may be processed by EmailJS and email providers. We do not sell customer personal information. We retain information only as reasonably necessary for enquiries, bookings, legal obligations and disputes. For privacy enquiries contact <a href="mailto:office@fastanymoves.co.uk">office@fastanymoves.co.uk</a>. You may also contact the Information Commissioner's Office at <a href="https://ico.org.uk/" target="_blank" rel="noopener">ico.org.uk</a>.</p>
+We use the information you provide to calculate and respond to your quote, communicate with you and arrange requested services. Address information may be processed by Google Maps services; quote emails may be processed by EmailJS and email providers. We do not sell customer personal information. We retain information only as reasonably necessary for enquiries, bookings, legal obligations and disputes. For privacy enquiries contact <a href="mailto:info@fastanymoves.co.uk">info@fastanymoves.co.uk</a>. You may also contact the Information Commissioner's Office at <a href="https://ico.org.uk/" target="_blank" rel="noopener">ico.org.uk</a>.</p>
 
 <p><strong>10. Contact</strong><br>
-Fast Any Moves Ltd · Email: office@fastanymoves.co.uk · Phone: 07846 769519.</p>
+Fast Any Moves Ltd · Email: info@fastanymoves.co.uk · Phone: 07846 769519.</p>
 
 <button type="button" class="dialog-close" id="closeTerms">Close</button>
 </dialog>
@@ -200,7 +201,16 @@ const now=new Date();
 now.setMinutes(now.getMinutes()-now.getTimezoneOffset());
 $("moveDate").min=now.toISOString().slice(0,16);
 
-$("openTerms").addEventListener("click",()=>$("termsDialog").showModal());
+/* Open Terms & Conditions at the very beginning every time. */
+$("openTerms").addEventListener("click",()=>{
+ const dialog=$("termsDialog");
+ dialog.showModal();
+ dialog.scrollTop=0;
+ requestAnimationFrame(()=>{
+  dialog.scrollTop=0;
+ });
+});
+
 $("closeTerms").addEventListener("click",()=>$("termsDialog").close());
 
 $("termsDialog").addEventListener("click",e=>{
@@ -251,10 +261,12 @@ window.initGooglePlaces=function(){
 
   search.addEventListener("input",()=>{
    search.dataset.placeId="";
+
    if(full.dataset.placeId){
     full.value="";
     full.dataset.placeId="";
    }
+
    search.classList.remove("invalid");
   });
 
@@ -283,6 +295,7 @@ function getRate(van,men){
   large:[40,50,70,100],
   luton:[40,50,70,100]
  };
+
  return rates[van][men];
 }
 
@@ -304,16 +317,22 @@ function validateForm(){
 
   let ok=String(el.value||"").trim()!=="";
 
-  if(id==="email"&&ok)ok=el.validity.valid;
+  if(id==="email"&&ok){
+   ok=el.validity.valid;
+  }
 
   if(id==="moveDate"&&ok){
    const selected=new Date(el.value).getTime();
    ok=Number.isFinite(selected)&&selected>Date.now();
 
-   if(!ok)$("dateError").style.display="block";
+   if(!ok){
+    $("dateError").style.display="block";
+   }
   }
 
-  if(!ok&&!first)first=el;
+  if(!ok&&!first){
+   first=el;
+  }
  });
 
  for(const f of addressFields){
@@ -346,7 +365,7 @@ function validateForm(){
  return true;
 }
 
-/* Build an unambiguous UK address using both the full address and postcode. */
+/* Combine full address, postcode and country for accurate routing. */
 function buildUKRouteAddress(addressId,postcodeId){
  const address=$(addressId).value.trim();
  const postcode=$(postcodeId).value.trim();
@@ -404,7 +423,9 @@ $("quoteForm").addEventListener("submit",async e=>{
   const viaRoute=via?buildUKRouteAddress("via","viaPostcode"):"";
 
   const routeTimeout=new Promise((_,reject)=>{
-   setTimeout(()=>reject(new Error("Google Maps route request timed out. Please try again.")),20000);
+   setTimeout(()=>{
+    reject(new Error("Google Maps route request timed out. Please try again."));
+   },20000);
   });
 
   const routeWork=(async()=>{
@@ -426,7 +447,6 @@ $("quoteForm").addEventListener("submit",async e=>{
   const duration=legs.reduce((sum,x)=>sum+x.duration.value,0);
   const miles=distance/1609.344;
 
-  /* Reject implausible distances instead of showing an incorrect quote. */
   if(!Number.isFinite(miles)||miles<=0||miles>1000){
    throw new Error("The calculated route distance is outside the expected range for a UK journey. Please check the addresses and postcodes; no quote has been generated.");
   }
@@ -442,12 +462,33 @@ $("quoteForm").addEventListener("submit",async e=>{
 
   const costStairs=men===0?0:stairsTotal*10*men;
 
-  const loadingSeconds=[40,30,20,15][men]*60;
-  const stairsSeconds=stairsTotal*600;
+  /*
+   * Job duration estimate:
+   * Google driving duration
+   * + loading allowance
+   * + unloading allowance
+   * + stairs handling allowance
+   * + 15-minute buffer.
+   *
+   * Handling times are estimates because the form does not collect an inventory list.
+   */
+  const handlingMinutesPerEnd=[60,50,40,35][men];
+
+  const loadingSeconds=handlingMinutesPerEnd*60;
+  const unloadingSeconds=handlingMinutesPerEnd*60;
+  const stairsSeconds=stairsTotal*10*60;
+  const jobBufferSeconds=15*60;
+
+  const estimatedTotalSeconds=
+   duration+
+   loadingSeconds+
+   unloadingSeconds+
+   stairsSeconds+
+   jobBufferSeconds;
 
   let hours=Math.max(
    2,
-   Math.ceil((duration+loadingSeconds+stairsSeconds)/1800)*0.5
+   Math.ceil(estimatedTotalSeconds/1800)*0.5
   );
 
   const costHours=hours*rate;
@@ -477,6 +518,11 @@ $("quoteForm").addEventListener("submit",async e=>{
   const quote=`FAST ANY MOVES LTD
 
 Estimated working time: ${hours} hours
+Driving time (Google Maps): ${(duration/3600).toFixed(1)} hours
+Loading allowance: ${(loadingSeconds/60).toFixed(0)} minutes
+Unloading allowance: ${(unloadingSeconds/60).toFixed(0)} minutes
+Stairs handling allowance: ${(stairsSeconds/60).toFixed(0)} minutes
+Additional time buffer: 15 minutes
 Distance: ${miles.toFixed(2)} miles
 Vehicle: ${vanName}
 Team: ${helpName}
@@ -521,7 +567,11 @@ Customer accepted the Terms & Conditions link: Yes.`;
 
  }catch(error){
   console.error(error);
-  alert(error.message||"We could not calculate the route. Check that each full address is paired with the correct UK postcode, then try again. No quote has been generated.");
+
+  alert(
+   error.message||
+   "We could not calculate the route. Check that each full address is paired with the correct UK postcode, then try again. No quote has been generated."
+  );
 
  }finally{
   button.disabled=false;
@@ -533,7 +583,9 @@ $("emailBtn").addEventListener("click",async()=>{
  if(!fullMessage)return;
 
  try{
-  if(!window.emailjs)throw new Error("EmailJS unavailable");
+  if(!window.emailjs){
+   throw new Error("EmailJS unavailable");
+  }
 
   await emailjs.send(EMAIL_SERVICE_ID,EMAIL_TEMPLATE_ID,{
    quote_breakdown:fullMessage,
@@ -554,7 +606,7 @@ $("whatsappBtn").addEventListener("click",()=>{
  window.open(
   "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(fullMessage),
   "_blank"
-);
+ );
 });
 </script>
 </body>
