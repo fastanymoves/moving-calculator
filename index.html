@@ -8,19 +8,13 @@
 <title>Fast Any Moves Ltd – Instant Moving Quote</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{font-family:Poppins,sans-serif;background:#f4f7fb;margin:0;color:#243247}
+*{box-sizing:border-box}body{font-family:Poppins,sans-serif;background:#f4f7fb;margin:0;color:#243247}
 .container{max-width:800px;margin:30px auto;background:#fff;padding:28px;border-radius:14px;box-shadow:0 8px 25px rgba(0,0,0,.12)}
-h1{text-align:center;color:#0B4DBA;margin:0}
-h2{text-align:center;font-weight:400;color:#555;margin:5px 0 25px;font-size:17px}
+h1{text-align:center;color:#0B4DBA;margin:0}h2{text-align:center;font-weight:400;color:#555;margin:5px 0 25px;font-size:17px}
 label{font-weight:600;display:block;margin-top:15px;font-size:14px}
 input,select,textarea{width:100%;padding:12px;margin-top:5px;border-radius:6px;border:1px solid #ccc;font:inherit;background:white;color:#243247}
-textarea{min-height:90px}
-button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:6px;font-weight:600;font:inherit;cursor:pointer}
-button:disabled{opacity:.55;cursor:not-allowed}
-#quoteBtn{background:#0B4DBA;color:white}
-#whatsappBtn{background:#25D366;color:white}
-#emailBtn{background:#007bff;color:white}
+textarea{min-height:90px}button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:6px;font-weight:600;font:inherit;cursor:pointer}
+#quoteBtn{background:#0B4DBA;color:white}#whatsappBtn{background:#25D366;color:white}#emailBtn{background:#007bff;color:white}
 .result{margin-top:25px;padding:20px;background:#eef5ff;border-radius:8px;white-space:pre-line;line-height:1.7}
 .error-text{color:#c00;font-size:13px;margin-top:5px;display:none}
 .invalid{border:2px solid red!important;box-shadow:0 0 0 2px rgba(255,0,0,.12)}
@@ -30,139 +24,72 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .terms-row label{margin:0;font-weight:400}
 .terms-link{display:inline;width:auto;padding:0;margin:0;background:none;color:#0B4DBA;text-decoration:underline;font:inherit}
 #bookingButtons{display:none}
-.suggestions{position:relative}
-.suggestion-list{position:absolute;top:100%;left:0;right:0;background:white;border:1px solid #ccd3df;border-radius:6px;box-shadow:0 5px 15px #0002;z-index:1000;max-height:240px;overflow-y:auto}
-.suggestion-list button{display:block;text-align:left;background:white;color:#243247;border-radius:0;padding:12px;margin:0;border-bottom:1px solid #eee;font-size:13px;font-weight:400}
-.suggestion-list button:hover{background:#eef5ff}
-.address-status{font-size:12px;color:#667085;margin-top:4px}
-#calculationStatus{margin-top:12px;font-size:13px;color:#52647c}
+.pac-container{z-index:100000!important;font-family:Poppins,sans-serif}
+.pac-item{padding:8px;font-size:13px}
 dialog{width:min(720px,calc(100% - 24px));max-height:85vh;border:0;border-radius:12px;padding:22px;box-shadow:0 10px 40px #0004}
 dialog::backdrop{background:#0008}
 dialog h3{color:#0B4DBA}
 .dialog-close{background:#edf2f8}
-@media(max-width:600px){
-.container{margin:10px;padding:18px;border-radius:10px}
-h1{font-size:24px}
-}
+@media(max-width:600px){.container{margin:10px;padding:18px;border-radius:10px}h1{font-size:24px}}
 </style>
 </head>
 <body>
-
 <div class="container">
 <h1>Fast Any Moves Ltd</h1>
 <h2>Instant Moving Quote – UK Man &amp; Van</h2>
 
 <form id="quoteForm" novalidate>
-
-<label for="name">Name *</label>
-<input type="text" id="name" autocomplete="name" required>
-
-<label for="email">Email *</label>
-<input type="email" id="email" autocomplete="email" required>
-
-<label for="phone">Phone *</label>
-<input type="tel" id="phone" autocomplete="tel" required>
-
-<label for="moveDate">Moving Date &amp; Time *</label>
-<input type="datetime-local" id="moveDate" required>
+<label for="name">Name *</label><input type="text" id="name" autocomplete="name" required>
+<label for="email">Email *</label><input type="email" id="email" autocomplete="email" required>
+<label for="phone">Phone *</label><input type="tel" id="phone" autocomplete="tel" required>
+<label for="moveDate">Moving Date &amp; Time *</label><input type="datetime-local" id="moveDate" required>
 <div id="dateError" class="error-text">Please select a future date and time.</div>
 
 <label for="van">Van *</label>
 <select id="van" required>
-<option value="">Select</option>
-<option value="small">Small Van</option>
-<option value="medium">Medium Van</option>
-<option value="large">Large Van</option>
-<option value="luton">Luton Van</option>
+<option value="">Select</option><option value="small">Small Van</option><option value="medium">Medium Van</option><option value="large">Large Van</option><option value="luton">Luton Van</option>
 </select>
-
 <label for="help">Help *</label>
 <select id="help" required>
-<option value="">Select</option>
-<option value="0">No help required</option>
-<option value="1">Driver help</option>
-<option value="2">Driver + 1 helper</option>
-<option value="3">Driver + 2 helpers</option>
+<option value="">Select</option><option value="0">No help required</option><option value="1">Driver help</option><option value="2">Driver + 1 helper</option><option value="3">Driver + 2 helpers</option>
 </select>
 
 <label for="collectionPostcode">Collection Postcode *</label>
-<div class="suggestions">
 <input type="text" id="collectionPostcode" placeholder="Enter postcode or start typing an address" autocomplete="off" required>
-<div id="collectionSuggestions" class="suggestion-list" hidden></div>
-</div>
-<p class="hint">Choose an address suggestion or enter the postcode manually.</p>
-
+<p class="hint">Select the correct property from the Google address suggestions.</p>
 <label for="collection">Full Collection Address *</label>
-<input type="text" id="collection" placeholder="Enter the complete collection address" required>
-<p id="collectionStatus" class="address-status">You can enter the full address manually if needed.</p>
+<input type="text" id="collection" placeholder="Select a suggestion or type the full address manually" required>
 
 <label for="stairsCollection">Collection Stairs *</label>
-<select id="stairsCollection">
-<option value="0">Ground floor / Lift</option>
-<option value="1">1 Flight</option>
-<option value="2">2 Flights</option>
-<option value="3">3 Flights</option>
-<option value="4">4 Flights</option>
-</select>
+<select id="stairsCollection"><option value="0">Ground floor / Lift</option><option value="1">1 Flight</option><option value="2">2 Flights</option><option value="3">3 Flights</option><option value="4">4 Flights</option></select>
 
 <label for="viaPostcode">Additional Stop Postcode (optional)</label>
-<div class="suggestions">
-<input type="text" id="viaPostcode" placeholder="Enter postcode or start typing an address" autocomplete="off">
-<div id="viaSuggestions" class="suggestion-list" hidden></div>
-</div>
-
+<input type="text" id="viaPostcode" placeholder="Enter postcode or address and select" autocomplete="off">
 <label for="via">Full Via Address</label>
-<input type="text" id="via" placeholder="Optional – enter full address manually">
-<p id="viaStatus" class="address-status">Leave both fields empty if there is no additional stop.</p>
-
+<input type="text" id="via" placeholder="Optional – select a suggestion or type the full address manually">
 <label for="stairsVia">Via Stairs</label>
-<select id="stairsVia">
-<option value="0">Ground floor / Lift</option>
-<option value="1">1 Flight</option>
-<option value="2">2 Flights</option>
-<option value="3">3 Flights</option>
-<option value="4">4 Flights</option>
-</select>
+<select id="stairsVia"><option value="0">Ground floor / Lift</option><option value="1">1 Flight</option><option value="2">2 Flights</option><option value="3">3 Flights</option><option value="4">4 Flights</option></select>
 
 <label for="deliveryPostcode">Delivery Postcode *</label>
-<div class="suggestions">
 <input type="text" id="deliveryPostcode" placeholder="Enter postcode or start typing an address" autocomplete="off" required>
-<div id="deliverySuggestions" class="suggestion-list" hidden></div>
-</div>
-<p class="hint">Choose an address suggestion or enter the postcode manually.</p>
-
+<p class="hint">Select the correct property from the Google address suggestions.</p>
 <label for="delivery">Full Delivery Address *</label>
-<input type="text" id="delivery" placeholder="Enter the complete delivery address" required>
-<p id="deliveryStatus" class="address-status">You can enter the full address manually if needed.</p>
-
+<input type="text" id="delivery" placeholder="Select a suggestion or type the full address manually" required>
 <label for="stairsDelivery">Delivery Stairs *</label>
-<select id="stairsDelivery">
-<option value="0">Ground floor / Lift</option>
-<option value="1">1 Flight</option>
-<option value="2">2 Flights</option>
-<option value="3">3 Flights</option>
-<option value="4">4 Flights</option>
-</select>
+<select id="stairsDelivery"><option value="0">Ground floor / Lift</option><option value="1">1 Flight</option><option value="2">2 Flights</option><option value="3">3 Flights</option><option value="4">4 Flights</option></select>
 
-<label for="info">Additional Information</label>
-<textarea id="info" placeholder="Parking, access, inventory, heavy or fragile items..."></textarea>
+<label for="info">Additional Information</label><textarea id="info" placeholder="Parking, access, inventory, heavy or fragile items..."></textarea>
 
 <div class="terms-row">
 <input type="checkbox" id="termsAccepted" required>
-<label for="termsAccepted">
-I have read and agree to the
-<button type="button" class="terms-link" id="openTerms">Terms &amp; Conditions and Service Information</button>. *
-</label>
+<label for="termsAccepted">I have read and agree to the <button type="button" class="terms-link" id="openTerms">Terms &amp; Conditions and Service Information</button>. *</label>
 </div>
-
 <div id="termsError" class="error-text">Please read and accept the Terms &amp; Conditions before requesting a quote.</div>
 
 <button type="submit" id="quoteBtn">Get My Instant Quote</button>
-<p id="calculationStatus" aria-live="polite"></p>
 </form>
 
 <div id="result" class="result" aria-live="polite"></div>
-
 <div id="bookingButtons">
 <button type="button" id="whatsappBtn">Request Booking via WhatsApp</button>
 <button type="button" id="emailBtn">Email Quote Details</button>
@@ -172,561 +99,195 @@ I have read and agree to the
 
 <dialog id="termsDialog">
 <h3>Fast Any Moves Ltd – Terms &amp; Conditions and Service Information</h3>
-
-<p><strong>1. Quotations and bookings</strong><br>
-An online quote is an estimate based on the information supplied and does not reserve a vehicle or time slot. A booking is confirmed only when Fast Any Moves Ltd accepts the job and sends written confirmation of the agreed date, service and price.</p>
-
-<p><strong>2. Prices and minimum booking</strong><br>
-All jobs are subject to a minimum booking of 2 hours. Additional time is charged in 30-minute increments at the applicable hourly rate. Mileage is charged at £1.50 per mile. Stair charges are £10 per flight per assisting team member where applicable. Any applicable Congestion Charge, tolls, ferry fees and parking charges are additional and will be confirmed where reasonably practicable.</p>
-
-<p><strong>3. Customer information and access</strong><br>
-You must provide accurate addresses, postcodes, inventory, access details, stairs, parking restrictions and information about unusually heavy, bulky, fragile or valuable items. Changes to the job may affect the price and availability. Any additional work or charges will be discussed before the work is undertaken wherever reasonably practicable.</p>
-
-<p><strong>4. Customer responsibilities and packing</strong><br>
-If you pack your own belongings, you must ensure they are suitably packed, protected and secured for normal handling and transport. Use strong boxes, avoid overfilling and protect fragile items individually. We cannot accept responsibility to the extent that loss or damage is caused by inadequate or unsuitable packing by the customer or someone not acting on our behalf. This does not exclude liability for our negligence or any liability that cannot legally be excluded.</p>
-
-<p><strong>5. Services and safety</strong><br>
-Packing, packing materials, dismantling, reassembly, disposal, storage and specialist handling are not included unless agreed in writing. Appliances must be safely disconnected where required. We may pause or refuse work where an item or access condition presents a safety risk.</p>
-
-<p><strong>6. Cancellation and rescheduling</strong><br>
-Please contact us as soon as possible to cancel or reschedule. Where statutory consumer cancellation rights apply, these are not affected by these terms. Any deposit, refund or charge will be assessed according to the agreement, applicable law and any reasonable costs or losses incurred. A deposit is not automatically non-refundable merely because it has been paid.</p>
-
-<p><strong>7. Damage, loss and complaints</strong><br>
-Please report any concern as soon as reasonably practicable to <a href="mailto:office@fastanymoves.co.uk">office@fastanymoves.co.uk</a>, with the moving date, item details and photographs where available. Claims are assessed on the evidence, agreed service, applicable law and relevant insurance terms. Nothing in these terms removes statutory consumer rights or excludes liability that cannot legally be excluded.</p>
-
-<p><strong>8. Insurance</strong><br>
-Any insurance response depends on the policy in force, its wording, limits, excesses, conditions and exclusions. This information does not guarantee that a particular item or incident is insured. Please contact us before booking if you require policy details.</p>
-
-<p><strong>9. Subcontractors</strong><br>
-Where services are carried out by subcontractors or other service providers engaged by Fast Any Moves Ltd, we will take reasonable steps to communicate the agreed job requirements. The customer will be informed where relevant arrangements affect the service. Nothing in this section removes any legal responsibility that Fast Any Moves Ltd may have.</p>
-
-<p><strong>10. Delays and circumstances outside our control</strong><br>
-We will make reasonable efforts to carry out the service at the agreed time. Traffic, road closures, weather, access restrictions, vehicle breakdowns and other circumstances outside our reasonable control may cause delays. We will communicate significant delays as soon as reasonably practicable.</p>
-
-<p><strong>11. Excluded and restricted items</strong><br>
-Customers must tell us in advance about dangerous, illegal, hazardous, unusually valuable or specialist items. We may refuse to transport items that cannot safely or lawfully be carried or that have not been agreed in advance.</p>
-
-<p><strong>12. Property and access</strong><br>
-Customers should ensure that suitable parking and access are available at collection and delivery addresses. Any parking permits, restrictions, access arrangements or building requirements should be communicated before the move. Additional costs arising from unavailability of access or parking will be discussed with the customer.</p>
-
-<p><strong>13. Privacy</strong><br>
-We use the information you provide to calculate and respond to your quote, communicate with you and arrange requested services. Address information may be processed by Google Maps services; quote emails may be processed by EmailJS and email providers. We do not sell customer personal information. We retain information only as reasonably necessary for enquiries, bookings, legal obligations and disputes. For privacy enquiries contact <a href="mailto:office@fastanymoves.co.uk">office@fastanymoves.co.uk</a>.</p>
-
-<p><strong>14. Applicable law and consumer rights</strong><br>
-These terms are intended to operate alongside applicable UK law. Nothing in these terms excludes or limits any consumer rights or legal liability that cannot lawfully be excluded or limited, including rights under the Consumer Rights Act 2015.</p>
-
-<p><strong>15. Contact</strong><br>
-Fast Any Moves Ltd<br>
-Email: office@fastanymoves.co.uk<br>
-Phone: 07846 769519.</p>
-
+<p><strong>1. Quotations and bookings</strong><br>An online quote is an estimate based on the information supplied and does not reserve a vehicle or time slot. A booking is confirmed only when Fast Any Moves Ltd accepts the job and sends written confirmation of the agreed date, service and price.</p>
+<p><strong>2. Prices and minimum booking</strong><br>All jobs are subject to a minimum booking of 2 hours. Additional time is charged in 30-minute increments at the applicable hourly rate. Mileage is charged at £1.50 per mile. Stair charges are £10 per flight per assisting team member where applicable. Any applicable Congestion Charge, tolls, ferry fees and parking charges are additional and will be confirmed where reasonably practicable.</p>
+<p><strong>3. Customer information and access</strong><br>You must provide accurate addresses, postcodes, inventory, access details, stairs, parking restrictions and information about unusually heavy, bulky, fragile or valuable items. Changes to the job may affect the price and availability. Any additional work or charges will be discussed before the work is undertaken wherever reasonably practicable.</p>
+<p><strong>4. Customer responsibilities and packing</strong><br>If you pack your own belongings, you must ensure they are suitably packed, protected and secured for normal handling and transport. Use strong boxes, avoid overfilling and protect fragile items individually. We cannot accept responsibility to the extent that loss or damage is caused by inadequate or unsuitable packing by the customer or someone not acting on our behalf. This does not exclude liability for our negligence or any liability that cannot legally be excluded.</p>
+<p><strong>5. Services and safety</strong><br>Packing, packing materials, dismantling, reassembly, disposal, storage and specialist handling are not included unless agreed in writing. Appliances must be safely disconnected where required. We may pause or refuse work where an item or access condition presents a safety risk.</p>
+<p><strong>6. Cancellation and rescheduling</strong><br>Please contact us as soon as possible to cancel or reschedule. Where statutory consumer cancellation rights apply, these are not affected by these terms. Any deposit, refund or charge will be assessed according to the agreement, applicable law and any reasonable costs or losses incurred. A deposit is not automatically non-refundable merely because it has been paid.</p>
+<p><strong>7. Damage, loss and complaints</strong><br>Please report any concern as soon as reasonably practicable to <a href="mailto:office@fastanymoves.co.uk">office@fastanymoves.co.uk</a>, with the moving date, item details and photographs where available. Claims are assessed on the evidence, agreed service, applicable law and relevant insurance terms. Nothing in these terms removes statutory consumer rights or excludes liability that cannot legally be excluded.</p>
+<p><strong>8. Insurance</strong><br>Any insurance response depends on the policy in force, its wording, limits, excesses, conditions and exclusions. This information does not guarantee that a particular item or incident is insured. Please contact us before booking if you require policy details.</p>
+<p><strong>9. Privacy</strong><br>We use the information you provide to calculate and respond to your quote, communicate with you and arrange requested services. Address information may be processed by Google Maps services; quote emails may be processed by EmailJS and email providers. We do not sell customer personal information. We retain information only as reasonably necessary for enquiries, bookings, legal obligations and disputes. For privacy enquiries contact <a href="mailto:office@fastanymoves.co.uk">office@fastanymoves.co.uk</a>. You may also contact the Information Commissioner's Office at <a href="https://ico.org.uk/" target="_blank" rel="noopener">ico.org.uk</a>.</p>
+<p><strong>10. Contact</strong><br>Fast Any Moves Ltd · Email: office@fastanymoves.co.uk · Phone: 07846 769519.</p>
 <button type="button" class="dialog-close" id="closeTerms">Close</button>
 </dialog>
 
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDex0iuSIdBsP21VWQJxws0dlpUj9heWac&libraries=places&callback=initGooglePlaces"></script>
 <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-
 <script>
 "use strict";
+const EMAIL_SERVICE_ID="service_1e9jyk9";
+const EMAIL_TEMPLATE_ID="template_0tbv6y9";
+const EMAIL_PUBLIC_KEY="UTKviVTwg9BJjYixe";
+const WHATSAPP_NUMBER="447846769519";
+const $=id=>document.getElementById(id);
+let fullMessage="";
 
-/* GOOGLE MAPS API KEY FROM YOUR ORIGINAL CODE */
-const GOOGLE_MAPS_API_KEY = "AIzaSyDex0iuSIdBsP21VWQJxws0dlpUj9heWac";
+if(window.emailjs){emailjs.init(EMAIL_PUBLIC_KEY);}
 
-const EMAIL_SERVICE_ID = "service_1e9jyk9";
-const EMAIL_TEMPLATE_ID = "template_0tbv6y9";
-const EMAIL_PUBLIC_KEY = "UTKviVTwg9BJjYixe";
-const WHATSAPP_NUMBER = "447846769519";
+const now=new Date();
+now.setMinutes(now.getMinutes()-now.getTimezoneOffset());
+$("moveDate").min=now.toISOString().slice(0,16);
 
-const $ = id => document.getElementById(id);
+$("openTerms").addEventListener("click",()=>$("termsDialog").showModal());
+$("closeTerms").addEventListener("click",()=>$("termsDialog").close());
+$("termsDialog").addEventListener("click",e=>{if(e.target===$("termsDialog"))$("termsDialog").close();});
 
-let fullMessage = "";
-let placesLibrary = null;
-let autocompleteReady = false;
-let emailBusy = false;
-
-if (window.emailjs) {
-  emailjs.init(EMAIL_PUBLIC_KEY);
-}
-
-/* MINIMUM DATE/TIME */
-const now = new Date();
-now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-$("moveDate").min = now.toISOString().slice(0,16);
-
-/* TERMS DIALOG */
-$("openTerms").addEventListener("click", () => $("termsDialog").showModal());
-$("closeTerms").addEventListener("click", () => $("termsDialog").close());
-
-$("termsDialog").addEventListener("click", e => {
-  if (e.target === $("termsDialog")) $("termsDialog").close();
-});
-
-/* ADDRESS FIELD CONFIGURATION */
-const addressFields = [
-  {
-    postcode:"collectionPostcode",
-    address:"collection",
-    suggestions:"collectionSuggestions",
-    status:"collectionStatus",
-    required:true
-  },
-  {
-    postcode:"viaPostcode",
-    address:"via",
-    suggestions:"viaSuggestions",
-    status:"viaStatus",
-    required:false
-  },
-  {
-    postcode:"deliveryPostcode",
-    address:"delivery",
-    suggestions:"deliverySuggestions",
-    status:"deliveryStatus",
-    required:true
-  }
+const addressFields=[
+ {postcode:"collectionPostcode",address:"collection",required:true},
+ {postcode:"viaPostcode",address:"via",required:false},
+ {postcode:"deliveryPostcode",address:"delivery",required:true}
 ];
 
-function extractPostcode(place) {
-  const components = place.addressComponents || [];
-  const postcode = components.find(component =>
-    component.types.includes("postal_code")
-  );
-  return postcode ? (postcode.longText || postcode.shortText || "") : "";
-}
-
-function hideSuggestions(field) {
-  $(field.suggestions).hidden = true;
-  $(field.suggestions).innerHTML = "";
-}
-
-function showAddressStatus(field, message) {
-  $(field.status).textContent = message;
-}
-
-/* GOOGLE PLACES API NEW */
-async function initialiseAddressAutocomplete() {
-  try {
-    if (!window.google || !google.maps || !google.maps.importLibrary) {
-      throw new Error("Google Maps JavaScript API did not load.");
-    }
-
-    placesLibrary = await google.maps.importLibrary("places");
-    autocompleteReady = true;
-
-    addressFields.forEach(field => {
-      const search = $(field.postcode);
-      const full = $(field.address);
-
-      search.addEventListener("input", () => {
-        hideSuggestions(field);
-
-        if (full.dataset.googleSelected === "true") {
-          full.value = "";
-        }
-
-        full.dataset.googleSelected = "false";
-        full.dataset.placeId = "";
-
-        if (search.value.trim().length < 3) return;
-
-        getAddressSuggestions(field);
-      });
-
-      full.addEventListener("input", () => {
-        full.dataset.googleSelected = "false";
-        full.dataset.placeId = "";
-      });
-
-      search.addEventListener("keydown", e => {
-        if (e.key === "Escape") hideSuggestions(field);
-      });
-    });
-
-  } catch (error) {
-    console.error("Google Places initialisation error:", error);
-    autocompleteReady = false;
-
-    addressFields.forEach(field => {
-      showAddressStatus(
-        field,
-        "Google suggestions are unavailable. Please enter the full address manually."
-      );
-    });
-  }
-}
-
-async function getAddressSuggestions(field) {
-  if (!autocompleteReady || !placesLibrary) return;
-
-  const search = $(field.postcode);
-  const query = search.value.trim();
-
-  if (query.length < 3) return;
-
-  try {
-    const request = {
-      input: query,
-      includedRegionCodes: ["gb"],
-      language: "en-GB"
-    };
-
-    const response =
-      await placesLibrary.AutocompleteSuggestion.fetchAutocompleteSuggestions(request);
-
-    if (search.value.trim() !== query) return;
-
-    const container = $(field.suggestions);
-    container.innerHTML = "";
-
-    const suggestions = response.suggestions || [];
-
-    if (!suggestions.length) {
-      hideSuggestions(field);
-      showAddressStatus(field, "No suggestions found. You can enter the full address manually.");
-      return;
-    }
-
-    suggestions.forEach(suggestion => {
-      const prediction = suggestion.placePrediction;
-      if (!prediction) return;
-
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = prediction.text.toString();
-
-      button.addEventListener("click", async () => {
-        await selectGoogleAddress(field, prediction);
-      });
-
-      container.appendChild(button);
-    });
-
-    container.hidden = false;
-    showAddressStatus(field, "Select the correct address from the suggestions.");
-
-  } catch (error) {
-    console.error("Address suggestions error:", error);
-    hideSuggestions(field);
-    showAddressStatus(field, "Enter the full address manually if suggestions are unavailable.");
-  }
-}
-
-async function selectGoogleAddress(field, prediction) {
-  const search = $(field.postcode);
-  const full = $(field.address);
-
-  try {
-    const place = prediction.toPlace();
-
-    await place.fetchFields({
-      fields: ["formattedAddress", "addressComponents", "id"]
-    });
-
-    if (!place.formattedAddress) {
-      throw new Error("The selected address could not be retrieved.");
-    }
-
-    full.value = place.formattedAddress;
-    full.dataset.googleSelected = "true";
-    full.dataset.placeId = place.id || "";
-
-    const postcode = extractPostcode(place);
-
-    if (postcode) {
-      search.value = postcode;
-    } else {
-      search.value = prediction.text.toString();
-    }
-
-    search.classList.remove("invalid");
-    full.classList.remove("invalid");
-
-    hideSuggestions(field);
-    showAddressStatus(field, "Address selected successfully.");
-
-  } catch (error) {
-    console.error("Selected address error:", error);
-    hideSuggestions(field);
-    showAddressStatus(field, "Please enter the full address manually.");
-    full.focus();
-  }
-}
-
-/* CLOSE SUGGESTIONS WHEN CLICKING OUTSIDE */
-document.addEventListener("click", event => {
-  addressFields.forEach(field => {
-    const search = $(field.postcode);
-    const list = $(field.suggestions);
-
-    if (!search.contains(event.target) && !list.contains(event.target)) {
-      hideSuggestions(field);
-    }
+window.initGooglePlaces=function(){
+ if(!window.google||!google.maps||!google.maps.places){
+  console.error("Google Places did not load. Check API key, billing and Places API access.");
+  return;
+ }
+ addressFields.forEach(({postcode,address})=>{
+  const search=$(postcode),full=$(address);
+  const autocomplete=new google.maps.places.Autocomplete(search,{
+   componentRestrictions:{country:["gb"]},
+   fields:["formatted_address","address_components","place_id"],
+   types:["address"]
   });
-});
-
-/* LOAD GOOGLE MAPS */
-window.initGoogle = initialiseAddressAutocomplete;
-
-(function loadGoogleMaps() {
-  const script = document.createElement("script");
-
-  script.src =
-    "https://maps.googleapis.com/maps/api/js?key=" +
-    encodeURIComponent(GOOGLE_MAPS_API_KEY) +
-    "&loading=async&callback=initGoogle&v=weekly";
-
-  script.async = true;
-  script.defer = true;
-
-  script.onerror = () => {
-    console.error("Google Maps script failed to load.");
-
-    addressFields.forEach(field => {
-      showAddressStatus(
-        field,
-        "Google suggestions are unavailable. Please enter the full address manually."
-      );
-    });
-  };
-
-  document.head.appendChild(script);
-})();
-
-/* DATE FORMAT */
-function formatDateUK(value) {
-  return new Date(value).toLocaleString("en-GB", {
-    day:"2-digit",
-    month:"2-digit",
-    year:"numeric",
-    hour:"2-digit",
-    minute:"2-digit"
+  autocomplete.addListener("place_changed",()=>{
+   const place=autocomplete.getPlace();
+   if(!place.place_id||!place.formatted_address){
+    search.classList.add("invalid");
+    return;
+   }
+   full.value=place.formatted_address;
+   full.dataset.placeId=place.place_id;
+   search.dataset.placeId=place.place_id;
+   const pc=(place.address_components||[]).find(c=>c.types.includes("postal_code"));
+   if(pc)search.value=pc.long_name;
+   search.classList.remove("invalid");full.classList.remove("invalid");
   });
+  search.addEventListener("input",()=>{
+   search.dataset.placeId="";
+   if(full.dataset.placeId){full.value="";full.dataset.placeId="";}
+   search.classList.remove("invalid");
+  });
+  full.addEventListener("input",()=>{full.dataset.placeId="";full.classList.remove("invalid");});
+ });
+};
+
+function formatDateUK(value){
+ return new Date(value).toLocaleString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
 }
 
-/* PRICES PRESERVED */
-function getRate(van, men) {
-  const rates = {
-    small:[40,45,60,90],
-    medium:[45,55,75,95],
-    large:[40,50,70,100],
-    luton:[40,50,70,100]
-  };
-
-  return rates[van][men];
+/* Current confirmed Small and Medium rates; existing Large and Luton rates retained from the supplied code. */
+function getRate(van,men){
+ const rates={
+  small:[40,45,60,90],
+  medium:[45,55,75,95],
+  large:[40,50,70,100],
+  luton:[40,50,70,100]
+ };
+ return rates[van][men];
 }
 
-/* VALIDATION */
-function validateForm() {
-  const ids = [
-    "name",
-    "email",
-    "phone",
-    "moveDate",
-    "van",
-    "help",
-    "collectionPostcode",
-    "collection",
-    "deliveryPostcode",
-    "delivery"
-  ];
-
-  let first = null;
-
-  $("dateError").style.display = "none";
-  $("termsError").style.display = "none";
-
-  ids.forEach(id => {
-    const element = $(id);
-    element.classList.remove("invalid");
-
-    let valid = String(element.value || "").trim() !== "";
-
-    if (id === "email" && valid) {
-      valid = element.validity.valid;
-    }
-
-    if (id === "moveDate" && valid) {
-      const selected = new Date(element.value).getTime();
-      valid = Number.isFinite(selected) && selected > Date.now();
-
-      if (!valid) $("dateError").style.display = "block";
-    }
-
-    if (!valid) {
-      element.classList.add("invalid");
-      if (!first) first = element;
-    }
-  });
-
-  addressFields.forEach(field => {
-    const postcode = $(field.postcode).value.trim();
-    const address = $(field.address).value.trim();
-
-    if (field.required && (!postcode || !address)) {
-      $(field.postcode).classList.add("invalid");
-      $(field.address).classList.add("invalid");
-
-      if (!first) first = !postcode ? $(field.postcode) : $(field.address);
-    }
-
-    if (!field.required && (postcode || address) && (!postcode || !address)) {
-      $(field.postcode).classList.add("invalid");
-      $(field.address).classList.add("invalid");
-
-      if (!first) first = !postcode ? $(field.postcode) : $(field.address);
-    }
-  });
-
-  if (!$("termsAccepted").checked) {
-    $("termsError").style.display = "block";
-    if (!first) first = $("termsAccepted");
+function validateForm(){
+ const ids=["name","email","phone","moveDate","van","help","collectionPostcode","collection","deliveryPostcode","delivery"];
+ let first=null;
+ $("dateError").style.display="none";
+ $("termsError").style.display="none";
+ ids.forEach(id=>{
+  const el=$(id);el.classList.remove("invalid");
+  let ok=String(el.value||"").trim()!=="";
+  if(id==="email"&&ok)ok=el.validity.valid;
+  if(id==="moveDate"&&ok){
+   const selected=new Date(el.value).getTime();
+   ok=Number.isFinite(selected)&&selected>Date.now();
+   if(!ok)$("dateError").style.display="block";
   }
-
-  if (first) {
-    const y = first.getBoundingClientRect().top + window.pageYOffset - 110;
-    window.scrollTo({top:y,behavior:"smooth"});
-    setTimeout(() => first.focus(), 350);
-    return false;
+  if(!ok&&!first)first=el;
+ });
+ // Full addresses can be selected from Google suggestions or entered manually.
+ for(const f of addressFields){
+  const postcode=$(f.postcode),address=$(f.address);
+  if(f.required&&!address.value.trim()){
+   address.classList.add("invalid");
+   if(!first)first=address;
   }
-
-  return true;
+  if(!f.required&&postcode.value.trim()&&!address.value.trim()){
+   postcode.classList.add("invalid");
+   if(!first)first=postcode;
+  }
+ }
+ if(!$("termsAccepted").checked){
+  $("termsError").style.display="block";
+  if(!first)first=$("termsAccepted");
+ }
+ if(first){
+  const y=first.getBoundingClientRect().top+window.pageYOffset-110;
+  window.scrollTo({top:y,behavior:"smooth"});
+  setTimeout(()=>first.focus(),350);
+  return false;
+ }
+ return true;
 }
 
-/* DISTANCE MATRIX WITH TIMEOUT */
-function getRoute(origin, destination) {
-  return new Promise((resolve, reject) => {
-    if (!window.google || !google.maps || !google.maps.DistanceMatrixService) {
-      reject(new Error("Google Maps route service unavailable. Check that the Maps JavaScript API loaded."));
-      return;
-    }
-
-    let completed = false;
-
-    const timeout = setTimeout(() => {
-      if (completed) return;
-      completed = true;
-      reject(new Error("Google Maps did not respond within 20 seconds. Please try again."));
-    }, 20000);
-
-    try {
-      const service = new google.maps.DistanceMatrixService();
-
-      service.getDistanceMatrix({
-        origins:[origin],
-        destinations:[destination],
-        travelMode:google.maps.TravelMode.DRIVING,
-        unitSystem:google.maps.UnitSystem.IMPERIAL
-      }, (response, status) => {
-        if (completed) return;
-
-        completed = true;
-        clearTimeout(timeout);
-
-        const element = response?.rows?.[0]?.elements?.[0];
-
-        if (status !== "OK") {
-          reject(new Error("Google Maps returned: " + status));
-          return;
-        }
-
-        if (!element || element.status !== "OK") {
-          reject(new Error("Google Maps could not find a driving route between these addresses."));
-          return;
-        }
-
-        resolve(element);
-      });
-
-    } catch (error) {
-      if (!completed) {
-        completed = true;
-        clearTimeout(timeout);
-        reject(error);
-      }
-    }
+function getRoute(origin,destination){
+ return new Promise((resolve,reject)=>{
+  if(!window.google||!google.maps||!google.maps.DistanceMatrixService){
+   reject(new Error("Google Maps route service unavailable"));return;
+  }
+  new google.maps.DistanceMatrixService().getDistanceMatrix({
+   origins:[origin],destinations:[destination],
+   travelMode:google.maps.TravelMode.DRIVING,
+   unitSystem:google.maps.UnitSystem.IMPERIAL
+  },(response,status)=>{
+   const el=response?.rows?.[0]?.elements?.[0];
+   if(status!=="OK"||!el||el.status!=="OK"){
+    reject(new Error("Route could not be calculated"));return;
+   }
+   resolve(el);
   });
+ });
 }
 
-/* QUOTE CALCULATION */
-$("quoteForm").addEventListener("submit", async event => {
-  event.preventDefault();
+$("quoteForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!validateForm())return;
 
-  if (!validateForm()) return;
+ const button=$("quoteBtn");
+ button.disabled=true;button.textContent="Calculating your quote...";
+ try{
+  const collection=$("collection").value.trim();
+  const via=$("via").value.trim();
+  const delivery=$("delivery").value.trim();
+  const routeTimeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("Route request timed out")),20000));
+  const routeWork=(async()=>{
+   const legs=[];
+   if(via){legs.push(await getRoute(collection,via));legs.push(await getRoute(via,delivery));}
+   else{legs.push(await getRoute(collection,delivery));}
+   return legs;
+  })();
+  const legs=await Promise.race([routeWork,routeTimeout]);
 
-  const button = $("quoteBtn");
-  const status = $("calculationStatus");
+  const distance=legs.reduce((sum,x)=>sum+x.distance.value,0);
+  const duration=legs.reduce((sum,x)=>sum+x.duration.value,0);
+  const miles=distance/1609.344;
+  const men=Number($("help").value);
+  const van=$("van").value;
+  const rate=getRate(van,men);
+  const stairsTotal=Number($("stairsCollection").value)+Number($("stairsVia").value)+Number($("stairsDelivery").value);
+  const costStairs=men===0?0:stairsTotal*10*men;
+  const loadingSeconds=[40,30,20,15][men]*60;
+  const stairsSeconds=stairsTotal*600;
+  let hours=Math.max(2,Math.ceil(((duration+loadingSeconds+stairsSeconds)/1800))*0.5);
+  const costHours=hours*rate;
+  const costMiles=miles*1.5;
+  const addresses=(collection+" "+via+" "+delivery).toUpperCase();
+  const congestion=/(EC|WC|W1|SW1|SE1)/.test(addresses)?18:0;
+  const total=costHours+costMiles+costStairs+congestion;
 
-  button.disabled = true;
-  button.textContent = "Calculating your quote...";
-  status.textContent = "Calculating the driving distance and estimated journey time...";
-  $("result").textContent = "";
-  $("bookingButtons").style.display = "none";
-  fullMessage = "";
-
-  try {
-    const collection = $("collection").value.trim();
-    const via = $("via").value.trim();
-    const delivery = $("delivery").value.trim();
-
-    const legs = [];
-
-    if (via) {
-      status.textContent = "Calculating route to the additional stop...";
-      legs.push(await getRoute(collection, via));
-
-      status.textContent = "Calculating route from the additional stop to delivery...";
-      legs.push(await getRoute(via, delivery));
-    } else {
-      legs.push(await getRoute(collection, delivery));
-    }
-
-    const distance = legs.reduce((sum, item) => sum + item.distance.value, 0);
-    const duration = legs.reduce((sum, item) => sum + item.duration.value, 0);
-
-    const miles = distance / 1609.344;
-    const men = Number($("help").value);
-    const van = $("van").value;
-    const rate = getRate(van, men);
-
-    const stairsTotal =
-      Number($("stairsCollection").value) +
-      Number($("stairsVia").value) +
-      Number($("stairsDelivery").value);
-
-    const costStairs = men === 0 ? 0 : stairsTotal * 10 * men;
-
-    const loadingSeconds = [40,30,20,15][men] * 60;
-    const stairsSeconds = stairsTotal * 600;
-
-    const hours = Math.max(
-      2,
-      Math.ceil((duration + loadingSeconds + stairsSeconds) / 1800) * 0.5
-    );
-
-    const costHours = hours * rate;
-    const costMiles = miles * 1.5;
-
-    const addresses = (collection + " " + via + " " + delivery).toUpperCase();
-    const congestion = /(EC|WC|W1|SW1|SE1)/.test(addresses) ? 18 : 0;
-
-    const total = costHours + costMiles + costStairs + congestion;
-
-    const vanName = {
-      small:"Small Van",
-      medium:"Medium Van",
-      large:"Large Van",
-      luton:"Luton Van"
-    }[van];
-
-    const helpName = [
-      "No help required",
-      "Driver help",
-      "Driver + 1 helper",
-      "Driver + 2 helpers"
-    ][men];
-
-    const dateText = formatDateUK($("moveDate").value);
-
-    const quote = `FAST ANY MOVES LTD
+  const vanName={small:"Small Van",medium:"Medium Van",large:"Large Van",luton:"Luton Van"}[van];
+  const helpName=["No help required","Driver help","Driver + 1 helper","Driver + 2 helpers"][men];
+  const dateText=formatDateUK($("moveDate").value);
+  const quote=`FAST ANY MOVES LTD
 
 Estimated working time: ${hours} hours
 Distance: ${miles.toFixed(2)} miles
@@ -743,7 +304,7 @@ Congestion estimate: £${congestion.toFixed(2)}
 This is an estimate based on the information provided, not a confirmed booking.
 Minimum booking: 2 hours. Additional time is charged in 30-minute increments.`;
 
-    fullMessage = `FAST ANY MOVES LTD – QUOTE REQUEST
+  fullMessage=`FAST ANY MOVES LTD – QUOTE REQUEST
 
 Name: ${$("name").value.trim()}
 Email: ${$("email").value.trim()}
@@ -755,81 +316,47 @@ Help: ${helpName}
 Collection postcode: ${$("collectionPostcode").value}
 Collection address: ${collection}
 Collection stairs: ${$("stairsCollection").selectedOptions[0].text}
-
-Via postcode: ${$("viaPostcode").value || "Not supplied"}
-Via address: ${via || "None"}
+Via postcode: ${$("viaPostcode").value||"Not supplied"}
+Via address: ${via||"None"}
 Via stairs: ${$("stairsVia").selectedOptions[0].text}
-
 Delivery postcode: ${$("deliveryPostcode").value}
 Delivery address: ${delivery}
 Delivery stairs: ${$("stairsDelivery").selectedOptions[0].text}
-
-Additional information: ${$("info").value || "None"}
+Additional information: ${$("info").value||"None"}
 
 ${quote}
 
 Customer accepted the Terms & Conditions link: Yes.`;
 
-    $("result").textContent = quote;
-    $("bookingButtons").style.display = "block";
-    status.textContent = "Your quote has been calculated successfully.";
-    $("result").scrollIntoView({behavior:"smooth",block:"start"});
-
-  } catch (error) {
-    console.error("Quote calculation error:", error);
-
-    status.textContent = "We could not calculate your quote.";
-
-    $("result").textContent =
-      "Sorry, we could not calculate your quote.\n\n" +
-      error.message +
-      "\n\nPlease check the addresses and try again. If the problem continues, contact Fast Any Moves Ltd.";
-
-    $("result").scrollIntoView({behavior:"smooth",block:"start"});
-
-  } finally {
-    button.disabled = false;
-    button.textContent = "Get My Instant Quote";
-  }
+  $("result").textContent=quote;
+  $("bookingButtons").style.display="block";
+  $("result").scrollIntoView({behavior:"smooth",block:"start"});
+ }catch(error){
+  console.error(error);
+  alert("We could not calculate the route. Check that the full collection and delivery addresses are correct, then try again. You can also contact us directly. If the problem continues, the Google Maps API settings or billing may need checking.");
+ }finally{
+  button.disabled=false;button.textContent="Get My Instant Quote";
+ }
 });
 
-/* EMAIL */
-$("emailBtn").addEventListener("click", async () => {
-  if (!fullMessage || emailBusy) return;
-
-  emailBusy = true;
-  $("emailBtn").disabled = true;
-
-  try {
-    if (!window.emailjs) throw new Error("EmailJS unavailable");
-
-    await emailjs.send(EMAIL_SERVICE_ID, EMAIL_TEMPLATE_ID, {
-      quote_breakdown:fullMessage,
-      email:$("email").value.trim()
-    });
-
-    alert("Quote details sent to Fast Any Moves Ltd.");
-
-  } catch (error) {
-    console.error(error);
-    alert("Email could not be sent. Please use WhatsApp instead.");
-
-  } finally {
-    emailBusy = false;
-    $("emailBtn").disabled = false;
-  }
+$("emailBtn").addEventListener("click",async()=>{
+ if(!fullMessage)return;
+ try{
+  if(!window.emailjs)throw new Error("EmailJS unavailable");
+  await emailjs.send(EMAIL_SERVICE_ID,EMAIL_TEMPLATE_ID,{
+   quote_breakdown:fullMessage,
+   email:$("email").value.trim()
+  });
+  alert("Quote details sent to Fast Any Moves Ltd.");
+ }catch(error){
+  console.error(error);alert("Email could not be sent. Please use WhatsApp instead.");
+ }
 });
 
-/* WHATSAPP */
-$("whatsappBtn").addEventListener("click", () => {
-  if (!fullMessage) return;
-
-  window.open(
-    "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(fullMessage),
-    "_blank"
-  );
+$("whatsappBtn").addEventListener("click",()=>{
+ if(!fullMessage)return;
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(fullMessage),"_blank");
 });
 </script>
-
 </body>
 </html>
