@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#0B4DBA">
 <title>Fast Any Moves Ltd – Instant Moving Quote</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
 *{box-sizing:border-box}
 body{font-family:Poppins,sans-serif;background:#f4f7fb;margin:0;color:#243247}
@@ -41,12 +42,14 @@ h1{font-size:24px}
 }
 </style>
 </head>
+
 <body>
 <div class="container">
 <h1>Fast Any Moves Ltd</h1>
 <h2>Instant Moving Quote – UK Man &amp; Van</h2>
 
 <form id="quoteForm" novalidate>
+
 <label for="name">Name *</label>
 <input type="text" id="name" autocomplete="name" required>
 
@@ -222,12 +225,66 @@ const addressFields=[
 ];
 
 function initialiseAddressAutocomplete(){
- if(!window.google||!google.maps||!google.maps.places){
+
+ if(!window.google || !google.maps || !google.maps.places){
   console.error("Google Places did not load. Check API key, billing and Places API access.");
   return;
  }
 
+ const geocoder=new google.maps.Geocoder();
+
+ function extractPostcode(place){
+  const components=place.address_components||[];
+
+  const component=components.find(c=>
+   c.types.includes("postal_code")
+  );
+
+  if(component) return component.long_name.toUpperCase();
+
+  const address=place.formatted_address||"";
+
+  const match=address.match(
+   /[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}/i
+  );
+
+  return match?match[0].toUpperCase():"";
+ }
+
+ function applySelectedPlace(place,search,full){
+
+  if(!place||!place.place_id||!place.formatted_address){
+   search.classList.add("invalid");
+   alert("Please select a complete property address from the Google suggestions.");
+   return false;
+  }
+
+  const postcode=extractPostcode(place);
+
+  full.value=place.formatted_address;
+  full.dataset.placeId=place.place_id;
+  search.dataset.placeId=place.place_id;
+
+  if(postcode){
+   search.value=postcode;
+  }else{
+   const addressMatch=place.formatted_address.match(
+    /[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}/i
+   );
+
+   if(addressMatch){
+    search.value=addressMatch[0].toUpperCase();
+   }
+  }
+
+  search.classList.remove("invalid");
+  full.classList.remove("invalid");
+
+  return true;
+ }
+
  addressFields.forEach(({postcode,address})=>{
+
   const search=$(postcode);
   const full=$(address);
 
@@ -238,37 +295,60 @@ function initialiseAddressAutocomplete(){
   });
 
   autocomplete.addListener("place_changed",()=>{
+
    const place=autocomplete.getPlace();
 
-   if(!place.place_id||!place.formatted_address){
+   if(!place||!place.place_id){
     full.value="";
     full.dataset.placeId="";
     search.dataset.placeId="";
     search.classList.add("invalid");
-    alert("Please select a complete property address from the suggestions.");
+    alert("Please select a complete property address from the Google suggestions.");
     return;
    }
 
-   full.value=place.formatted_address;
-   full.dataset.placeId=place.place_id;
-   search.dataset.placeId=place.place_id;
+   if(place.formatted_address){
+    applySelectedPlace(place,search,full);
+    return;
+   }
 
-   const pc=(place.address_components||[]).find(
-    c=>c.types.includes("postal_code")
+   geocoder.geocode(
+    {placeId:place.place_id},
+    (results,status)=>{
+
+     if(status==="OK"&&results&&results[0]){
+
+      const result=results[0];
+
+      applySelectedPlace({
+       place_id:place.place_id,
+       formatted_address:result.formatted_address,
+       address_components:result.address_components
+      },search,full);
+
+     }else{
+
+      full.value="";
+      full.dataset.placeId="";
+      search.dataset.placeId="";
+      search.classList.add("invalid");
+
+      alert("The full address could not be retrieved. Please select the address again.");
+     }
+    }
    );
+  });
 
-   if(pc) search.value=pc.long_name;
+  search.addEventListener("input",()=>{
+
+   full.value="";
+   full.dataset.placeId="";
+   search.dataset.placeId="";
 
    search.classList.remove("invalid");
    full.classList.remove("invalid");
   });
 
-  search.addEventListener("input",()=>{
-   full.value="";
-   full.dataset.placeId="";
-   search.dataset.placeId="";
-   search.classList.remove("invalid");
-  });
  });
 }
 
@@ -286,6 +366,7 @@ function formatDateUK(value){
 
 /* Small and Medium rates updated using the latest supplied pricing.
    Large and Luton rates retained from the original code. */
+
 function getRate(van,men){
  const rates={
   small:[40,45,60,90],
@@ -293,10 +374,12 @@ function getRate(van,men){
   large:[40,50,70,100],
   luton:[40,50,70,100]
  };
+
  return rates[van][men];
 }
 
 function validateForm(){
+
  const ids=[
   "name","email","phone","moveDate","van","help",
   "collectionPostcode","collection",
@@ -309,6 +392,7 @@ function validateForm(){
  $("termsError").style.display="none";
 
  ids.forEach(id=>{
+
   const el=$(id);
   el.classList.remove("invalid");
 
@@ -319,7 +403,9 @@ function validateForm(){
   }
 
   if(id==="moveDate"&&ok){
+
    const selected=new Date(el.value).getTime();
+
    ok=Number.isFinite(selected)&&selected>Date.now();
 
    if(!ok) $("dateError").style.display="block";
@@ -329,24 +415,33 @@ function validateForm(){
  });
 
  for(const f of addressFields){
+
   if(f.required&&!$(f.address).dataset.placeId){
+
    $(f.postcode).classList.add("invalid");
+
    if(!first) first=$(f.postcode);
   }
 
   if(!f.required&&$(f.postcode).value.trim()&&!$(f.address).dataset.placeId){
+
    $(f.postcode).classList.add("invalid");
+
    alert("Please select the full address for the additional stop, or clear its postcode.");
+
    if(!first) first=$(f.postcode);
   }
  }
 
  if(!$("termsAccepted").checked){
+
   $("termsError").style.display="block";
+
   if(!first) first=$("termsAccepted");
  }
 
  if(first){
+
   const y=first.getBoundingClientRect().top+window.pageYOffset-110;
 
   window.scrollTo({
@@ -355,6 +450,7 @@ function validateForm(){
   });
 
   setTimeout(()=>first.focus(),350);
+
   return false;
  }
 
@@ -362,18 +458,23 @@ function validateForm(){
 }
 
 function getRoute(origin,destination){
+
  return new Promise((resolve,reject)=>{
+
   if(!window.google||!google.maps||!google.maps.DistanceMatrixService){
    reject(new Error("Google Maps route service unavailable"));
    return;
   }
 
   new google.maps.DistanceMatrixService().getDistanceMatrix({
+
    origins:[origin],
    destinations:[destination],
    travelMode:google.maps.TravelMode.DRIVING,
    unitSystem:google.maps.UnitSystem.IMPERIAL
+
   },(response,status)=>{
+
    const el=response?.rows?.[0]?.elements?.[0];
 
    if(status!=="OK"||!el||el.status!=="OK"){
@@ -387,15 +488,18 @@ function getRoute(origin,destination){
 }
 
 $("quoteForm").addEventListener("submit",async e=>{
+
  e.preventDefault();
 
  if(!validateForm()) return;
 
  const button=$("quoteBtn");
+
  button.disabled=true;
  button.textContent="Calculating your quote...";
 
  try{
+
   const collection=$("collection").value.trim();
   const via=$("via").value.trim();
   const delivery=$("delivery").value.trim();
@@ -403,9 +507,12 @@ $("quoteForm").addEventListener("submit",async e=>{
   const legs=[];
 
   if(via){
+
    legs.push(await getRoute(collection,via));
    legs.push(await getRoute(via,delivery));
+
   }else{
+
    legs.push(await getRoute(collection,delivery));
   }
 
@@ -436,6 +543,7 @@ $("quoteForm").addEventListener("submit",async e=>{
   const costMiles=miles*1.5;
 
   const addresses=(collection+" "+via+" "+delivery).toUpperCase();
+
   const congestion=/(EC|WC|W1|SW1|SE1)/.test(addresses)?18:0;
 
   const total=costHours+costMiles+costStairs+congestion;
@@ -502,21 +610,31 @@ Customer accepted the Terms & Conditions link: Yes.`;
 
   $("result").textContent=quote;
   $("bookingButtons").style.display="block";
-  $("result").scrollIntoView({behavior:"smooth",block:"start"});
+
+  $("result").scrollIntoView({
+   behavior:"smooth",
+   block:"start"
+  });
 
  }catch(error){
+
   console.error(error);
+
   alert("We could not calculate the route. Please check the selected addresses and try again, or contact us directly.");
+
  }finally{
+
   button.disabled=false;
   button.textContent="Get My Instant Quote";
  }
 });
 
 $("emailBtn").addEventListener("click",async()=>{
+
  if(!fullMessage) return;
 
  try{
+
   if(!window.emailjs) throw new Error("EmailJS unavailable");
 
   await emailjs.send(
@@ -531,12 +649,15 @@ $("emailBtn").addEventListener("click",async()=>{
   alert("Quote details sent to Fast Any Moves Ltd.");
 
  }catch(error){
+
   console.error(error);
+
   alert("Email could not be sent. Please use WhatsApp instead.");
  }
 });
 
 $("whatsappBtn").addEventListener("click",()=>{
+
  if(!fullMessage) return;
 
  window.open(
